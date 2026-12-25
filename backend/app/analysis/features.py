@@ -9,6 +9,21 @@ from ..services.store import MarketStore
 LIMIT = {"HOSE": 0.07, "HNX": 0.10, "UPCOM": 0.15}
 
 
+def price_step(exchange: str, price: float) -> float:
+    """Bước giá cổ phiếu (đồng). HOSE: dưới 10.000 là 10; 10.000–49.950 là 50; từ 50.000 là 100. HNX, UPCoM: 100."""
+    if exchange == "HOSE":
+        return 10.0 if price < 10_000 else 50.0 if price < 50_000 else 100.0
+    return 100.0
+
+
+def price_limits(exchange: str, ref: float) -> tuple[float, float]:
+    """(giá trần, giá sàn) từ giá tham chiếu: biên độ theo sàn, trần làm tròn xuống và sàn làm tròn lên theo bước giá."""
+    limit = LIMIT.get(exchange, 0.07)
+    up, down = ref * (1 + limit), ref * (1 - limit)
+    return (float(np.floor(up / price_step(exchange, up) + 1e-9) * price_step(exchange, up)),
+            float(np.ceil(down / price_step(exchange, down) - 1e-9) * price_step(exchange, down)))
+
+
 def _sign(x) -> bool | None:
     """Dương/âm của một chỉ tiêu; None khi nguồn không có số liệu (để nơi dùng không coi "thiếu" là "âm")."""
     if x is None or (isinstance(x, float) and np.isnan(x)):
@@ -76,7 +91,7 @@ def build_feature_table(store: MarketStore) -> pd.DataFrame:
         ev = cap + debt
         ev_ebitda = ev / ebitda if ebitda and ebitda > 0 else None
         dps = ttm.get("dividend_per_share")
-        limit = LIMIT.get(inst.exchange, 0.07)
+        ceiling, floor = price_limits(inst.exchange, float(prev["close"]))
         rs20 = last["ret20"] - idx["ret20"].iloc[-1] if idx is not None else last["ret20"]
         rs60 = last["ret60"] - idx["ret60"].iloc[-1] if idx is not None else last["ret60"]
         obv_slope = (df["obv"].iloc[-1] - df["obv"].iloc[-20]) / (abs(df["obv"].iloc[-20]) + 1e-9)
@@ -86,8 +101,7 @@ def build_feature_table(store: MarketStore) -> pd.DataFrame:
         row = {
             "ticker": inst.ticker, "name": inst.name, "sector": inst.sector, "exchange": inst.exchange,
             "close": _f(last["close"], 0), "ref": _f(prev["close"], 0),
-            "ceiling": _f(np.floor(prev["close"] * (1 + limit) / 10) * 10, 0),
-            "floor": _f(np.ceil(prev["close"] * (1 - limit) / 10) * 10, 0),
+            "ceiling": _f(ceiling, 0), "floor": _f(floor, 0),
             "change": _f(last["close"] - prev["close"], 0), "change_pct": _f(last["ret1"] * 100, 2),
             "volume": _f(last["volume"], 0), "value": _f(last["value"], 0), "market_cap": _f(cap, 0),
             "ma20": _f(last["ma20"], 0), "ma50": _f(last["ma50"], 0), "ma200": _f(last["ma200"], 0),

@@ -31,7 +31,7 @@ Adapter `backend/app/providers/public_provider.py`. Không cần cài thêm gì 
 - Đây là những địa chỉ mà **chính trang web của họ gọi**, không phải API có tài liệu hay cam kết. Nguồn có thể đổi định dạng hoặc chặn truy cập bất cứ lúc nào. Khi đó ứng dụng **báo lỗi nguồn và giữ dữ liệu cũ**, không bao giờ rơi về dữ liệu mô phỏng.
 - Không nguồn nào ở đây công bố điều khoản cho phép phát lại dữ liệu cho người khác → **chỉ nên dùng cá nhân**. Máy chủ mở ra Internet nên đặt `ALLOW_REGISTRATION=false` (đóng đăng ký tài khoản mới, tài khoản đã có vẫn dùng bình thường).
 - Adapter gọi thưa và không giả làm trình duyệt: nghỉ giữa các lượt gọi, thử lại có giãn cách, tạm ngừng 90 giây với máy chủ đang lỗi. Đo ngày 25/12/2026: lần nạp đầu khoảng 500 lượt gọi trong 2,5 phút; mỗi ngày sau đó khoảng 450 lượt. VNDirect và TCBS chặn truy cập tự động nên không dùng.
-- **Chỉ có dữ liệu cuối ngày**: nến ngày của hôm nay chỉ được lưu sau 15:00. Trong giờ giao dịch ứng dụng hiển thị phiên liền trước.
+- **Chỉ có dữ liệu cuối ngày**: nến ngày của hôm nay chỉ được lưu sau 15:00, khi nguồn đã có (ngày 25/12/2026: 15:07 chưa có, 15:11 đã có; ứng dụng nạp lúc 15:27). Trong giờ giao dịch ứng dụng hiển thị phiên liền trước.
 
 ### 1.3 Thử nguồn trước khi chuyển ứng dụng
 Chạy được khi `DATA_PROVIDER` còn là `demo`; chỉ đọc, không ghi gì vào cơ sở dữ liệu:
@@ -58,7 +58,7 @@ Dòng 2 (VN-Index) và 3 (cổ phiếu, kiểm luôn đơn vị giá và độ m
 - **Ngày công bố báo cáo** nguồn không cho → ước lượng cuối quý + 30 ngày. **EPS từng quý** tính theo số cổ phiếu lưu hành hiện tại.
 - **Chỉ số**: có VNINDEX, VN30, HNXINDEX, UPCOM, VN100, VN30F1M; không có VNMID, VNSML. VN100 chỉ có khoảng 330 phiên, UPCoM thiếu khoảng 200 phiên trong 3 năm.
 - **Giá điều chỉnh**: chuỗi 3 năm của 62 mã không có phiên nào nhảy quá 16% nên nhiều khả năng đã điều chỉnh chia tách/cổ tức, nhưng nguồn không công bố cách điều chỉnh. Mỗi lần đồng bộ, hệ thống tải lại 7 ngày cuối đã lưu và so với nguồn: giá đóng cửa lệch quá 0,2% (hoặc giá trị giao dịch lệch quá 2 lần) nghĩa là nguồn đã điều chỉnh lại quá khứ → **nạp lại toàn bộ lịch sử giá của mã đó** (nếu không, chuỗi cũ nối với nến mới sẽ tạo một phiên "sụt giá" giả và tín hiệu sai). Tín hiệu và lịch sử điểm đã ghi trước đó của mã không được tính lại.
-- **Số liệu công bố muộn**: cũng nhờ bước tải lại 7 ngày cuối, khối ngoại của phiên mới nhất (nếu lúc nạp nguồn chưa có, đang lưu 0) được bù ở lần đồng bộ kế tiếp – tức là có thể trễ tới một ngày. Chưa đo được CafeF công bố khối ngoại sớm hay muộn hơn lúc DNSE có nến ngày.
+- **Số liệu công bố muộn**: CafeF công bố khối ngoại sau khi DNSE có nến ngày (đo ngày 25/12/2026: nến ngày có lúc ~15:10, khối ngoại ~15:32), nên lúc nạp phiên mới cột khối ngoại của phiên đó còn bằng 0. Tác vụ nền nhận ra tình huống này (phiên mới nhất không mã nào có khối ngoại trong khi các phiên trước có), 20 phút một lần hỏi nguồn về 3 mã giao dịch nhiều nhất, tối đa 12 lần; nguồn có số thì đồng bộ thêm một lượt – bước tải lại 7 ngày cuối sẽ bù khối ngoại và thay giá trị giao dịch ước lượng của chỉ số bằng số thật. Trong khoảng chờ đó (thường dưới 1 giờ sau khi nạp phiên) khối ngoại của phiên mới nhất hiển thị 0.
 - **Ngày nghỉ lễ**: hệ thống không có lịch nghỉ; ngày lễ rơi vào thứ Hai–thứ Sáu sẽ hiện "dữ liệu trễ" cho tới phiên kế tiếp.
 - Phiên mà một sàn không có giao dịch (ví dụ HNX ngày 24/12/2026 trên cả hai nguồn) thì các mã sàn đó dừng ở phiên trước.
 
@@ -150,9 +150,9 @@ Tạo `backend/app/providers/ten_nguon.py` kế thừa `DataProvider` (`provider
 `/ws/quotes` phát lại nến phút của phiên gần nhất. Với nguồn có WebSocket (SSI FastConnect streaming, DNSE Lightspeed, hoặc `vnstock_pipeline[stream]`), thay thân hàm `ws_quotes` trong `main.py` bằng việc đăng ký kênh của nhà cung cấp và chuyển tiếp từng tick; giữ nguyên định dạng gói `{ticker, time, price, volume, change_pct}` để frontend không đổi.
 
 ## 5. Lịch đồng bộ
-Với nguồn thật, `main.py::_scheduler` (5 phút một lần) gọi `bootstrap.refresh_if_new_session()`: khi phiên gần nhất đã đóng cửa (sau 15:00, thứ Hai–thứ Sáu) mà cơ sở dữ liệu chưa có phiên đó, nó hỏi nguồn **một lượt** về VN-Index; nguồn đã có nến mới thì nạp phần còn thiếu và tính lại, chưa có thì 20 phút sau hỏi lại. Không cần khởi động lại máy chủ mỗi ngày. Quản trị viên vẫn có thể bấm **Cài đặt → Quản trị → Đồng bộ dữ liệu**. Nguồn `tcbs` của vnstock cần OTP mỗi phiên nên không hợp với lịch tự động.
+Với nguồn thật, `main.py::_scheduler` (5 phút một lần) gọi `bootstrap.refresh_if_new_session()`: khi phiên gần nhất đã đóng cửa (sau 15:00, thứ Hai–thứ Sáu) mà cơ sở dữ liệu chưa có phiên đó, nó hỏi nguồn **một lượt** về VN-Index; nguồn đã có nến mới thì nạp phần còn thiếu và tính lại, chưa có thì 20 phút sau hỏi lại. Sau khi nạp, nó tiếp tục hỏi (thưa, có giới hạn) cho tới khi nguồn công bố nốt khối ngoại của phiên đó rồi đồng bộ thêm một lượt để bù. Không cần khởi động lại máy chủ mỗi ngày. Quản trị viên vẫn có thể bấm **Cài đặt → Quản trị → Đồng bộ dữ liệu**. Nguồn `tcbs` của vnstock cần OTP mỗi phiên nên không hợp với lịch tự động.
 
-Chưa kiểm chứng: đường tự nạp này có kiểm thử với nguồn giả (`tests/test_source_switch.py`); chưa quan sát nó tự chạy qua một lần đóng cửa thật trên máy chủ.
+Đã quan sát trên máy chủ thật ngày 25/12/2026: 15:07 hỏi nguồn – chưa có nến hôm nay; 15:27 hỏi lại – đã có, nạp 63 nến của phiên 25/12 (khoảng 380 lượt gọi trong 1,5 phút), tính lại trong 18 giây, không cảnh báo. Mới quan sát một phiên; chưa biết nguồn có ngày nào công bố nến muộn hơn nhiều không. Ngoài ra có kiểm thử với nguồn giả (`tests/test_source_switch.py`).
 
 ## 6. Kiểm tra sau khi kết nối
 1. `GET /api/system` → `data.mode == "REAL"`, `data.error == null`, `freshness.stale == false`.

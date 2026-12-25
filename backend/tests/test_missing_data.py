@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
-from app.analysis.features import _sign
+from app.analysis.features import _sign, price_limits
 from app.analysis.rating import MAX_POINTS, rate
 from app.analysis.screener import PRESETS
 from app.analysis.valuation import value_company
@@ -34,6 +34,22 @@ def test_rating_does_not_call_missing_cash_flow_negative():
     assert "dòng tiền KD dương" in quality(positive)["why"] and "dòng tiền KD âm" in quality(negative)["why"]
     assert quality(negative)["points"] < quality(unknown)["points"] < quality(positive)["points"]   # thiếu = trung tính
     assert abs(quality(positive)["points"] - quality(negative)["points"] - MAX_POINTS["quality"] * 0.15) <= 0.11  # điểm làm tròn 1 chữ số
+
+
+def test_growth_text_says_what_each_number_is():
+    """Lợi nhuận là 4 quý gần nhất, doanh thu là quý gần nhất so với cùng kỳ – không gộp chung nhãn, không viết "tăng -19.8%"."""
+    why = next(c for c in rate(pd.Series({**BASE, "profit_growth": 14.8, "revenue_growth": -19.8}), 50)["components"] if c["key"] == "growth")["why"]
+    assert why == "LNST 4 quý gần nhất +14.8%, doanh thu quý gần nhất -19.8% so với cùng kỳ"
+    assert "chưa có số liệu" in next(c for c in rate(pd.Series({**BASE, "revenue_growth": None}), 50)["components"] if c["key"] == "growth")["why"]
+
+
+def test_price_limits_follow_exchange_band_and_tick_size():
+    assert price_limits("HOSE", 45_500) == (48_650, 42_350)      # ±7%, bước 50 đ: 48.685 -> 48.650; 42.315 -> 42.350
+    assert price_limits("HOSE", 8_000) == (8_560, 7_440)         # dưới 10.000: bước 10 đ
+    assert price_limits("HOSE", 60_000) == (64_200, 55_800)      # từ 50.000: bước 100 đ
+    assert price_limits("HOSE", 47_000) == (50_200, 43_750)      # trần vượt 50.000 dùng bước 100 đ, sàn còn dưới 50.000 dùng bước 50 đ
+    assert price_limits("HNX", 25_300) == (27_800, 22_800)       # ±10%, bước 100 đ: 27.830 -> 27.800; 22.770 -> 22.800
+    assert price_limits("UPCOM", 10_000) == (11_500, 8_500)      # ±15%
 
 
 def test_cash_flow_screen_ignores_unknown_values():

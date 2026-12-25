@@ -49,7 +49,9 @@ def rate(row: pd.Series, sector_score: float, weights: dict | None = None) -> di
     # 2) Tăng trưởng
     g = _lin(row.get("profit_growth"), -10, 40, mp["growth"] * 0.65) + _lin(row.get("revenue_growth"), -10, 30, mp["growth"] * 0.35)
     parts["growth"] = g
-    why["growth"] = f"LNST tăng {row.get('profit_growth')}%, doanh thu tăng {row.get('revenue_growth')}% (TTM)"
+    # profit_growth: lợi nhuận 4 quý gần nhất so với 4 quý liền trước; revenue_growth: doanh thu quý gần nhất so với cùng kỳ.
+    signed = lambda v: "chưa có số liệu" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:+.1f}%"  # noqa: E731
+    why["growth"] = f"LNST 4 quý gần nhất {signed(row.get('profit_growth'))}, doanh thu quý gần nhất {signed(row.get('revenue_growth'))} so với cùng kỳ"
     # 3) Định giá
     v = _lin(-(row.get("pe_vs_sector") if row.get("pe_vs_sector") is not None else 0), -40, 30, mp["valuation"] * 0.5)
     v += _lin(-(row.get("pb_vs_sector") if row.get("pb_vs_sector") is not None else 0), -40, 30, mp["valuation"] * 0.3)

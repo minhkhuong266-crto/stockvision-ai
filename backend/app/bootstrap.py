@@ -76,15 +76,44 @@ def ensure_test_accounts(db) -> None:
 
 _last_refresh_try: float | None = None  # None = chưa hỏi lần nào (đồng hồ monotonic có thể rất nhỏ trên máy vừa khởi động)
 REFRESH_RETRY_SECONDS = 20 * 60
+LATE_DATA_MAX_TRIES = 12                 # hỏi lại số liệu công bố muộn tối đa 12 lần (khoảng 4 giờ) cho mỗi phiên
+_late_tries: dict = {}                   # {ngày phiên: số lần đã hỏi}
+
+
+def _foreign_flow_pending(db, session_day) -> bool:
+    """Phiên mới nhất chưa có khối ngoại ở mã nào trong khi các phiên ngay trước có: nguồn công bố khối ngoại muộn hơn giá
+    (đo ngày 25/12/2026: nến ngày có lúc ~15:10, khối ngoại ~15:32) nên lúc nạp phiên mới cột này còn bằng 0."""
+    from datetime import timedelta
+    from sqlalchemy import func
+    from .models import PriceBar
+    count = lambda *cond: db.scalar(select(func.count()).select_from(PriceBar).where(PriceBar.foreign_net != 0, *cond))  # noqa: E731
+    return not count(PriceBar.date == session_day) and bool(count(PriceBar.date < session_day, PriceBar.date >= session_day - timedelta(days=10)))
+
+
+def _foreign_flow_published(db, prov, session_day) -> bool:
+    """Hỏi nguồn về 3 mã giao dịch nhiều nhất của phiên: có mã nào đã có khối ngoại chưa (vài lượt gọi)."""
+    from .models import Instrument, PriceBar
+    stocks = select(Instrument.ticker).where(Instrument.is_index.is_(False))
+    tickers = db.scalars(select(PriceBar.ticker).where(PriceBar.date == session_day, PriceBar.ticker.in_(stocks)).order_by(PriceBar.value.desc()).limit(3)).all()
+    for t in tickers:
+        try:
+            df = prov.get_daily_bars(t, session_day, session_day)
+        except Exception as exc:
+            log.warning("Chưa hỏi được nguồn về khối ngoại của phiên %s: %s", session_day, exc)
+            return False
+        if df is not None and not df.empty and float(df["foreign_net"].abs().sum()) > 0:
+            return True
+    return False
 
 
 def refresh_if_new_session(force: bool = False) -> dict | None:
-    """Nguồn thật: khi nguồn đã có nến của một phiên chưa lưu thì nạp phần còn thiếu và tính lại.
+    """Nguồn thật: khi nguồn đã có nến của một phiên chưa lưu thì nạp phần còn thiếu và tính lại; sau đó, khi nguồn công bố
+    nốt khối ngoại của phiên ấy thì đồng bộ thêm một lượt để bù.
 
-    Gọi định kỳ từ tác vụ nền. Trả None khi chưa có gì mới (hoặc đang dùng dữ liệu mô phỏng). Mỗi lần chỉ tốn một
-    lượt hỏi chỉ số; hỏi lại sớm nhất sau 20 phút để ngày nghỉ lễ không gọi nguồn liên tục.
+    Gọi định kỳ từ tác vụ nền. Trả None khi chưa có gì mới (hoặc đang dùng dữ liệu mô phỏng). Mỗi lần chỉ tốn vài
+    lượt hỏi; hỏi lại sớm nhất sau 20 phút để ngày nghỉ lễ không gọi nguồn liên tục.
     """
-    global _last_refresh_try
+    global _last_refresh_try, _late_tries
     import time as _time
     from datetime import timedelta
     from sqlalchemy import func
@@ -98,12 +127,17 @@ def refresh_if_new_session(force: bool = False) -> dict | None:
     db = SessionLocal()
     try:
         last = db.scalar(select(func.max(PriceBar.date)).where(PriceBar.ticker == "VNINDEX"))
-        if last is not None and last >= last_closed_session():
+        late = last is not None and last >= last_closed_session()   # đã có phiên mới nhất: chỉ còn việc bù số liệu công bố muộn
+        if late and (not _foreign_flow_pending(db, last) or _late_tries.get(last, 0) >= LATE_DATA_MAX_TRIES):
             return None
         if not force and _last_refresh_try is not None and _time.monotonic() - _last_refresh_try < REFRESH_RETRY_SECONDS:
             return None
         _last_refresh_try = _time.monotonic()
-        if last is not None:
+        if late:
+            _late_tries = {last: _late_tries.get(last, 0) + 1}
+            if not _foreign_flow_published(db, prov, last):
+                return None
+        elif last is not None:
             try:
                 fresh = prov.get_daily_bars("VNINDEX", last + timedelta(days=1), last_closed_session())
             except Exception as exc:
@@ -121,7 +155,8 @@ def refresh_if_new_session(force: bool = False) -> dict | None:
             return None
         store.load_from_db(db)
         calc = recompute_all(db) if store.state.raw else None
-        log.info("Đã nạp phiên mới: %s", {k: stats.get(k) for k in ("bars_added", "fundamentals", "news")})
+        log.info("Đã bổ sung số liệu công bố muộn của phiên %s: %s" if late else "Đã nạp phiên mới%s: %s", last if late else "",
+                 {k: stats.get(k) for k in ("bars_added", "bars_updated", "fundamentals", "news")})
         return {"sync": stats, "compute": calc}
     finally:
         db.close()

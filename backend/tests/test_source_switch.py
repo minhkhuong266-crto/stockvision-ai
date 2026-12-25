@@ -22,6 +22,7 @@ class FakeReal(DataProvider):
     def __init__(self, fail: bool = False, close: float = 10.5, foreign: float = 5.0, fail_history: bool = False, latest: int = 1, value_scale: float = 1.0):
         self.fail, self.close, self.foreign, self.fail_history, self.value_scale = fail, close, foreign, fail_history, value_scale
         self.latest = latest  # nến mới nhất nguồn đang có: hôm nay trừ từng này ngày
+        self.foreign_pending = False  # True = nguồn đã có nến của phiên mới nhất nhưng chưa công bố khối ngoại của phiên đó
         self.calls = 0
 
     def list_instruments(self):
@@ -33,7 +34,8 @@ class FakeReal(DataProvider):
             raise RuntimeError("nguồn không trả lời")
         days = [d for d in (date.today() - timedelta(days=i) for i in range(self.latest + 5, self.latest - 1, -1)) if start <= d <= end]
         return pd.DataFrame({"date": days, "open": 10.0, "high": 11.0, "low": 9.0, "close": self.close, "volume": 1000.0,
-                             "value": 1000.0 * self.close * self.value_scale, "foreign_net": self.foreign})
+                             "value": 1000.0 * self.close * self.value_scale,
+                             "foreign_net": [0.0 if self.foreign_pending and d == date.today() - timedelta(days=self.latest) else self.foreign for d in days]})
 
     def get_intraday(self, ticker, session_date):
         return pd.DataFrame()
@@ -170,6 +172,44 @@ def test_background_refresh_loads_a_new_session_once_the_source_has_it(monkeypat
     prov.mode = "DEMO"
     monkeypatch.setattr(data_sync, "last_closed_session", lambda now=None: today)
     assert bootstrap.refresh_if_new_session(force=True) is None and prov.calls == before
+
+
+def test_background_refresh_follows_up_until_late_foreign_flow_is_published(monkeypatch):
+    """Nguồn công bố khối ngoại muộn hơn giá: phiên mới được nạp với khối ngoại bằng 0, tác vụ nền phải hỏi lại (thưa, có giới
+    hạn) và đồng bộ thêm một lượt khi nguồn đã có – không để số 0 nằm đó tới hôm sau."""
+    from types import SimpleNamespace
+    from app import bootstrap
+
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    Session = sessionmaker(bind=engine)
+    prov = FakeReal(latest=1)
+    prov.foreign_pending = True
+    newest = date.today() - timedelta(days=1)
+    computed = []
+    monkeypatch.setattr(data_sync, "get_provider", lambda: prov)
+    monkeypatch.setattr("app.providers.get_provider", lambda: prov)
+    monkeypatch.setattr(data_sync, "last_closed_session", lambda now=None: newest)
+    monkeypatch.setattr(bootstrap, "SessionLocal", Session)
+    monkeypatch.setattr(bootstrap, "store", SimpleNamespace(error=None, state=SimpleNamespace(raw={"VNINDEX": 1}), load_from_db=lambda db: None))
+    monkeypatch.setattr(bootstrap, "recompute_all", lambda db, **kw: computed.append(1) or {"ok": True})
+    monkeypatch.setattr(bootstrap, "_last_refresh_try", None)
+    with Session() as s:
+        data_sync.sync_all(s)                                           # đã có phiên mới nhất, khối ngoại của phiên đó còn 0
+    foreign = lambda: Session().scalar(select(PriceBar.foreign_net).where(PriceBar.ticker == "AAA", PriceBar.date == newest))  # noqa: E731
+    assert foreign() == 0.0
+
+    before = prov.calls
+    monkeypatch.setattr(bootstrap, "_late_tries", {newest: bootstrap.LATE_DATA_MAX_TRIES})
+    assert bootstrap.refresh_if_new_session(force=True) is None and prov.calls == before      # đã hỏi đủ số lần cho phiên này -> thôi
+    monkeypatch.setattr(bootstrap, "_late_tries", {})
+    assert bootstrap.refresh_if_new_session() is None and prov.calls == before + 1 and not computed   # hỏi mã giao dịch nhiều nhất: chưa có
+    assert bootstrap.refresh_if_new_session() is None and prov.calls == before + 1                    # chưa tới 20 phút -> không hỏi lại
+    prov.foreign_pending = False                                                                      # nguồn công bố khối ngoại
+    out = bootstrap.refresh_if_new_session(force=True)
+    assert out["sync"]["bars_added"] == 0 and out["sync"]["bars_updated"] == 2 and computed == [1] and foreign() == 5.0
+    before = prov.calls
+    assert bootstrap.refresh_if_new_session(force=True) is None and prov.calls == before      # đã đủ -> không gọi nguồn nữa
 
 
 def test_failing_real_source_keeps_old_data_untouched(db, monkeypatch):
