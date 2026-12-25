@@ -81,11 +81,13 @@ Khác biệt của bản tĩnh so với bản chạy `npm run dev`: trang cổ p
 - Chạy thử ở khung 375×812 (cỡ iPhone) trên trình duyệt máy tính: đăng ký → mã xác thực email → vào ứng dụng → menu *Thêm* → trang Tài khoản (hồ sơ, 2FA có mã QR, danh sách thiết bị) → đăng xuất → đăng nhập bằng số điện thoại → xóa tài khoản.
 
 - Ngày 25/12/2026, trên kho GitHub thật: workflow **Phát hành ứng dụng lên GitHub Pages** (build 32 giây, phát hành 11 giây) và workflow **Kiểm thử** đều chạy đạt ngay lần đầu.
-- Link đang chạy: trang chủ, `/login/`, `/install/`, `/stock/`, manifest, biểu tượng và `sw.js` đều trả mã 200. Mở bằng Microsoft Edge (khung cỡ điện thoại): service worker đăng ký và kích hoạt đúng phạm vi `/stockvision-ai/`, đã lưu cache khung giao diện, không có lỗi trên console; ứng dụng hiện màn hình *Kết nối máy chủ* như thiết kế vì chưa gắn `API_URL`.
+- Link đang chạy: trang chủ, `/login/`, `/install/`, `/stock/`, manifest, biểu tượng và `sw.js` đều trả mã 200. Mở bằng Microsoft Edge (khung cỡ điện thoại): service worker đăng ký và kích hoạt đúng phạm vi `/stockvision-ai/`, đã lưu cache khung giao diện, không có lỗi trên console; ứng dụng hiện màn hình *Kết nối máy chủ* như thiết kế vì lúc đó chưa gắn `API_URL`.
+- Sau khi gắn `API_URL` (cùng ngày): mở link bằng Edge với hồ sơ trình duyệt trắng, ứng dụng tự gọi máy chủ và hiện dữ liệu, không phải nhập địa chỉ; trình duyệt từng nhập tay địa chỉ cũ tự bỏ địa chỉ đó.
+- **Trên iPhone thật (25/12/2026):** người dùng mở link, ứng dụng tự kết nối máy chủ và đăng ký được tài khoản. Phía máy chủ ghi nhận đúng một tài khoản mới, phiên đăng nhập đến từ iPhone (iOS 18.7) qua đường hầm Cloudflare.
 
 **Chưa kiểm thử được:**
-- Cài thật trên một chiếc iPhone (Safari dùng nhân trình duyệt khác với Edge).
-- Link đang chạy nối với một máy chủ API công khai – chưa có máy chủ nào, nên trên điện thoại chưa đăng nhập được.
+- Rà lần lượt 20 màn hình trên iPhone (Safari dùng nhân trình duyệt khác với Edge) – mới thử luồng mở ứng dụng và đăng ký.
+- Trên iPhone: chế độ ngoại tuyến, việc tự nhận bản mới sau khi phát hành lại, và việc tự nhận địa chỉ máy chủ mới sau khi khởi động lại máy chủ.
 
 ## 6. Giới hạn hiện tại
 

@@ -56,7 +56,7 @@ Lưu ý:
 - Các biến không có trong `.env.production` (SMTP, Google, nguồn dữ liệu...) lấy từ `backend\.env`.
 - Sao lưu: tài khoản và dữ liệu người dùng nằm trong `data\stockvision-prod.db`.
 
-Đã kiểm thử ngày 25/12/2026 trên máy phát triển: qua địa chỉ đường hầm, vòng đăng ký → đăng nhập → xem dữ liệu → xóa tài khoản chạy đúng; tài khoản thử mặc định bị từ chối; IP ghi nhận là IP thật của người dùng; mở link GitHub Pages bằng Edge và trỏ vào địa chỉ đường hầm thì trang tổng quan, đăng nhập và trang cổ phiếu tải được dữ liệu, không có lỗi CORS. Chưa thử từ iPhone thật.
+Đã kiểm thử ngày 25/12/2026 trên máy phát triển: qua địa chỉ đường hầm, vòng đăng ký → đăng nhập → xem dữ liệu → xóa tài khoản chạy đúng; tài khoản thử mặc định bị từ chối; IP ghi nhận là IP thật của người dùng; mở link GitHub Pages bằng Edge và trỏ vào địa chỉ đường hầm thì trang tổng quan, đăng nhập và trang cổ phiếu tải được dữ liệu, không có lỗi CORS. Cùng ngày, người dùng đăng ký được tài khoản từ iPhone thật qua link GitHub Pages (máy chủ ghi nhận phiên từ iPhone, IP công khai). Chưa thử: khởi động lại máy chủ rồi để ứng dụng trên iPhone tự nhận địa chỉ mới.
 
 ## Cách 2 – Render (máy chủ) + Neon (cơ sở dữ liệu)
 
