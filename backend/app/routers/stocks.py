@@ -188,7 +188,7 @@ def fundamentals(ticker: str):
         annual[y]["revenue"] += f["data"].get("revenue") or 0
         annual[y]["net_profit"] += f["data"].get("net_profit") or 0
         annual[y]["quarters"] += 1
-    kind = "bank" if ttm.get("nim") is not None else "securities" if inst.sector == "Chứng khoán" else "insurance" if inst.sector == "Bảo hiểm" else "general"
+    kind = "bank" if ttm.get("nim") is not None or ttm.get("is_bank") else "securities" if inst.sector == "Chứng khoán" else "insurance" if inst.sector == "Bảo hiểm" else "general"
     return wrap({"ticker": t, "kind": kind, "ttm": {k: v for k, v in ttm.items() if k not in ("shareholders", "dividend_history")}, "quarters": quarters, "yoy": yoy,
                  "annual": [{"year": y, **v} for y, v in sorted(annual.items())], "shareholders": ttm.get("shareholders"), "dividend_history": ttm.get("dividend_history"),
                  "peers": peers.to_dict(orient="records"), "sector_median": {"pe": float(peers["pe"].median()) if peers["pe"].notna().any() else None, "pb": float(peers["pb"].median()) if peers["pb"].notna().any() else None, "roe": float(peers["roe"].median())}})

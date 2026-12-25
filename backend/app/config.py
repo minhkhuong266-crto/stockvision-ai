@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./stockvision.db"
     redis_url: str | None = None
 
-    # Nguồn dữ liệu: demo | vnstock
+    # Nguồn dữ liệu: demo (mô phỏng) | public (thật, nguồn công khai không cần khóa) | vnstock (thật, cần khóa Open API)
     data_provider: str = "demo"
     demo_seed: int = 99
     demo_years: int = 3
@@ -51,6 +51,7 @@ class Settings(BaseSettings):
     auth_rate_per_minute: int = 30        # giới hạn riêng cho các endpoint đăng nhập/đăng ký/OTP theo IP
     admin_emails: str = ""                # danh sách email (phẩy) tự được cấp quyền quản trị khi đăng ký/đăng nhập
     seed_test_accounts: str = "auto"      # auto = chỉ tạo tài khoản thử khi ENVIRONMENT != production | true | false
+    allow_registration: bool = True       # false = đóng đăng ký tài khoản mới (kể cả qua Google); tài khoản đã có vẫn đăng nhập bình thường
     google_client_id: str | None = None   # OAuth Client ID (Web) để bật "Đăng nhập với Google"
     frontend_url: str = "http://localhost:3000"
     trust_proxy: bool = False             # true khi chạy sau proxy (Render, Nginx...) để lấy IP thật từ X-Forwarded-For

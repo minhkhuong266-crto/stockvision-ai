@@ -32,7 +32,27 @@ def _login(http, identifier, password=PW, **extra):
 def test_config_public(client):
     c = client.get("/api/auth/config").json()
     assert c["verification_required"] is True and c["dev_codes"] is True and c["email_enabled"] is False
-    assert c["google_client_id"] is None and c["test_accounts"] is True
+    assert c["google_client_id"] is None and c["test_accounts"] is True and c["registration_open"] is True
+
+
+def test_registration_can_be_closed(client, monkeypatch):
+    """ALLOW_REGISTRATION=false: không ai tạo được tài khoản mới (kể cả qua Google); tài khoản đã có vẫn dùng bình thường."""
+    from app.config import get_settings
+    from app.routers import auth as auth_router
+
+    existing = "cu-truoc-khi-dong@example.com"
+    _signup(client, existing)
+    monkeypatch.setattr(auth_router, "verify_google_credential", lambda cred: {"sub": "g-" + cred, "email": cred + "@example.com", "name": "G"})
+    monkeypatch.setattr(get_settings(), "allow_registration", False)
+    assert client.get("/api/auth/config").json()["registration_open"] is False
+    r = _register(client, "moi-sau-khi-dong@example.com")
+    assert r.status_code == 403 and "đóng đăng ký" in r.json()["detail"]
+    assert _login(client, "moi-sau-khi-dong@example.com").status_code == 401
+    assert _login(client, existing).status_code == 200
+    assert client.post("/api/auth/google", json={"credential": "nguoi-la"}).status_code == 403
+    assert client.post("/api/auth/google", json={"credential": "cu-truoc-khi-dong"}).status_code == 200   # Google của tài khoản đã có
+    monkeypatch.setattr(get_settings(), "allow_registration", True)
+    assert _register(client, "nguoi-la@example.com").status_code == 200   # lần Google bị từ chối không để lại tài khoản giữ chỗ
 
 
 def test_register_validation(client):
@@ -200,7 +220,9 @@ def test_two_factor(client):
     secret = r.json()["secret"]
     assert r.json()["otpauth_uri"].startswith("otpauth://totp/StockVision%20AI:hailop%40example.com?secret=" + secret)
     assert client.post("/api/auth/2fa/enable", headers=_h(a), json={"code": "000000"}).status_code == 400
-    r = client.post("/api/auth/2fa/enable", headers=_h(a), json={"code": totp_now(secret)})
+    t0 = time.time()
+    used = totp_now(secret, t0)  # giữ lại đúng mã đã dùng: tính lại theo đồng hồ sẽ ra mã khác nếu vừa qua mốc 30 giây
+    r = client.post("/api/auth/2fa/enable", headers=_h(a), json={"code": used})
     assert r.status_code == 200, r.text
     backup = r.json()["backup_codes"]
     assert len(backup) == 8 and len(set(backup)) == 8 and r.json()["user"]["totp_enabled"] is True
@@ -211,8 +233,8 @@ def test_two_factor(client):
     assert client.get("/api/auth/me", headers={"Authorization": f"Bearer {ch}"}).status_code == 401  # challenge không phải token truy cập
     assert client.post("/api/auth/2fa/login", json={"challenge": ch, "code": "123456"}).status_code == 401
     # mã vừa dùng để bật không dùng lại được (chống phát lại); mã của bước kế tiếp thì được
-    assert client.post("/api/auth/2fa/login", json={"challenge": ch, "code": totp_now(secret)}).status_code == 401
-    r = client.post("/api/auth/2fa/login", json={"challenge": ch, "code": totp_now(secret, time.time() + 30)})
+    assert client.post("/api/auth/2fa/login", json={"challenge": ch, "code": used}).status_code == 401
+    r = client.post("/api/auth/2fa/login", json={"challenge": ch, "code": totp_now(secret, t0 + 30)})
     assert r.status_code == 200 and r.json()["user"]["email"] == email
     # mã dự phòng: dùng một lần
     ch = _login(client, email).json()["challenge"]

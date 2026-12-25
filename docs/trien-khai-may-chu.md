@@ -54,6 +54,8 @@ Lưu ý:
 - **Địa chỉ đổi mỗi lần chạy lại script** – phải nhập lại trong ứng dụng (hoặc dùng `-Publish`). Khi dùng `-Publish`, ứng dụng đã cài tự nhận địa chỉ mới ở lần mở kế tiếp sau khi GitHub build xong (1–2 phút); địa chỉ từng nhập tay trước đó tự bị bỏ. Muốn địa chỉ cố định cần tài khoản Cloudflare và một tên miền, hoặc dùng cách 2.
 - Máy tính phải bật và có mạng; gập màn hình laptop vẫn có thể làm máy ngủ.
 - Các biến không có trong `.env.production` (SMTP, Google, nguồn dữ liệu...) lấy từ `backend\.env`.
+- **Dữ liệu thật**: thêm `DATA_PROVIDER=public` vào `.env.production` (xem [ket-noi-du-lieu-thuc.md](ket-noi-du-lieu-thuc.md)). Script chờ máy chủ nạp xong dữ liệu rồi mới mở đường hầm – lần đầu khoảng 3 phút. Sau đó máy chủ tự nạp phiên mới mỗi ngày sau giờ đóng cửa, không cần chạy lại.
+- **Đóng đăng ký**: nguồn công khai chỉ nên dùng cá nhân, mà link ứng dụng thì ai cũng mở được → sau khi bạn đã có tài khoản, thêm `ALLOW_REGISTRATION=false` vào `.env.production` và chạy lại script.
 - Sao lưu: tài khoản và dữ liệu người dùng nằm trong `data\stockvision-prod.db`.
 
 Đã kiểm thử ngày 25/12/2026 trên máy phát triển: qua địa chỉ đường hầm, vòng đăng ký → đăng nhập → xem dữ liệu → xóa tài khoản chạy đúng; tài khoản thử mặc định bị từ chối; IP ghi nhận là IP thật của người dùng; mở link GitHub Pages bằng Edge và trỏ vào địa chỉ đường hầm thì trang tổng quan, đăng nhập và trang cổ phiếu tải được dữ liệu, không có lỗi CORS. Cùng ngày, người dùng đăng ký được tài khoản từ iPhone thật qua link GitHub Pages (máy chủ ghi nhận phiên từ iPhone, IP công khai). Chưa thử: khởi động lại máy chủ rồi để ứng dụng trên iPhone tự nhận địa chỉ mới.

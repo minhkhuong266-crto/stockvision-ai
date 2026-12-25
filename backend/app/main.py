@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import get_settings
 from .database import SessionLocal
 from .security import rate_limiter
-from .bootstrap import init_db, startup
+from .bootstrap import init_db, refresh_if_new_session, startup
 from .services.store import store
 from .services.alerts import run_alert_cycle
 from .routers import auth, market, sectors, stocks, signals, portfolio, misc
@@ -26,9 +26,13 @@ settings = get_settings()
 
 
 async def _scheduler():
-    """Tác vụ nền: chạy chu kỳ cảnh báo mỗi 5 phút (đồng bộ dữ liệu thật sẽ gắn vào đây)."""
+    """Tác vụ nền mỗi 5 phút: với nguồn thật, nạp phiên mới khi nguồn đã có; rồi chạy chu kỳ cảnh báo."""
     while True:
         await asyncio.sleep(300)
+        try:
+            await asyncio.to_thread(refresh_if_new_session)
+        except Exception as exc:  # pragma: no cover
+            log.warning("Lỗi tự đồng bộ phiên mới: %s", exc)
         try:
             db = SessionLocal()
             run_alert_cycle(db)

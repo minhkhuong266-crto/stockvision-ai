@@ -108,7 +108,9 @@ try {
         -ArgumentList @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "$Port", "--proxy-headers", "--forwarded-allow-ips", "127.0.0.1") `
         -RedirectStandardOutput "$serverLog.out" -RedirectStandardError $serverLog
     $ready = $false
-    for ($i = 0; $i -lt 90 -and -not $server.HasExited; $i++) {
+    # Máy chủ chỉ mở cổng sau khi nạp và tính xong dữ liệu. Với dữ liệu thật, lần đầu mất khoảng 3 phút (tải 3 năm lịch sử) -> chờ tối đa 10 phút.
+    Write-Host "  Đang nạp dữ liệu (dữ liệu thật: lần đầu khoảng 3 phút, các lần sau khoảng 2 phút)..." -ForegroundColor DarkGray
+    for ($i = 0; $i -lt 300 -and -not $server.HasExited; $i++) {
         Start-Sleep -Seconds 2
         try {
             $h = Invoke-RestMethod -Uri "http://127.0.0.1:$Port/api/health" -TimeoutSec 5
@@ -120,7 +122,8 @@ try {
         Show-LogTail $serverLog
         exit 1
     }
-    Write-Host "  Máy chủ API đã sẵn sàng (dữ liệu: $($h.data.mode))." -ForegroundColor Green
+    Write-Host "  Máy chủ API đã sẵn sàng (dữ liệu: $($h.data.mode), đến ngày $($h.data.as_of))." -ForegroundColor Green
+    if ($h.data.error) { Write-Fail "Nguồn dữ liệu đang lỗi, máy chủ giữ dữ liệu cũ: $($h.data.error)" }
 
     # ------------------------------------------------------------ đường hầm
     Write-Step "Mở đường hầm Cloudflare..."

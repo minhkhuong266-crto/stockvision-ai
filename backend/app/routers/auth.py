@@ -203,6 +203,9 @@ async def _login_payload(request: Request) -> dict:
     return data
 
 
+REGISTRATION_CLOSED = "Máy chủ này đang đóng đăng ký tài khoản mới. Tài khoản đã có vẫn đăng nhập bình thường."
+
+
 # ------------------------------------------------------------------ cấu hình công khai
 @router.get("/config")
 def auth_config():
@@ -210,6 +213,7 @@ def auth_config():
     s = get_settings()
     return {"google_client_id": (s.google_client_id or "").strip() or None, "email_enabled": s.email_enabled, "verification_required": s.verification_required,
             "password_reset": s.email_enabled or s.dev_codes, "dev_codes": s.dev_codes, "test_accounts": s.should_seed_test_accounts,
+            "registration_open": s.allow_registration,
             "otp_resend_seconds": s.otp_resend_seconds, "environment": "production" if s.is_production else "development"}
 
 
@@ -217,6 +221,8 @@ def auth_config():
 @router.post("/register", dependencies=[Depends(auth_limiter)])
 def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     s = get_settings()
+    if not s.allow_registration:
+        raise HTTPException(403, REGISTRATION_CLOSED)
     if not body.accept_terms:
         raise HTTPException(400, "Bạn cần đồng ý với Điều khoản sử dụng và Chính sách bảo mật")
     phone = normalize_phone(body.phone)
@@ -321,6 +327,9 @@ def two_factor_login(body: TwoFactorLoginIn, request: Request, db: Session = Dep
 def google_login(body: GoogleIn, request: Request, db: Session = Depends(get_db)):
     data = verify_google_credential(body.credential)
     u, created = google_find_or_create(db, data)
+    if created and not get_settings().allow_registration:
+        db.rollback()  # tài khoản vừa tạo chưa được ghi -> bỏ hẳn
+        raise HTTPException(403, REGISTRATION_CLOSED)
     if not u.is_active:
         raise HTTPException(403, "Tài khoản đã bị khóa. Liên hệ quản trị viên.")
     apply_admin_list(u)

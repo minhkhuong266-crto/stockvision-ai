@@ -38,10 +38,14 @@ def rate(row: pd.Series, sector_score: float, weights: dict | None = None) -> di
     why = {}
     # 1) Chất lượng
     q = _lin(row.get("roe"), 5, 25, mp["quality"] * 0.5) + _lin(row.get("net_margin"), 2, 20, mp["quality"] * 0.25)
-    q += mp["quality"] * 0.15 if row.get("ocf_positive") else 0
+    ocf = row.get("ocf_positive")
+    ocf = None if ocf is None or (isinstance(ocf, float) and np.isnan(ocf)) else bool(ocf)
+    # Chưa có số liệu dòng tiền: chấm mức trung tính như mọi chỉ tiêu thiếu khác, không coi là âm.
+    q += mp["quality"] * 0.15 * (0.4 if ocf is None else 1.0 if ocf else 0.0)
     q += _lin(-(row.get("debt_to_equity") or 0.8), -2.0, 0, mp["quality"] * 0.10)
     parts["quality"] = q
-    why["quality"] = f"ROE {row.get('roe')}%, biên ròng {row.get('net_margin')}%, dòng tiền KD {'dương' if row.get('ocf_positive') else 'âm'}"
+    ocf_text = "chưa có số liệu dòng tiền KD" if ocf is None else f"dòng tiền KD {'dương' if ocf else 'âm'}"
+    why["quality"] = f"ROE {row.get('roe')}%, biên ròng {row.get('net_margin')}%, {ocf_text}"
     # 2) Tăng trưởng
     g = _lin(row.get("profit_growth"), -10, 40, mp["growth"] * 0.65) + _lin(row.get("revenue_growth"), -10, 30, mp["growth"] * 0.35)
     parts["growth"] = g

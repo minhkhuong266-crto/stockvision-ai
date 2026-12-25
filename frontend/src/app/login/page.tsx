@@ -107,7 +107,13 @@ function LoginForm() {
   }
 
   return (
-    <AuthShell title="Đăng nhập" subtitle="Chào mừng bạn quay lại." footer={<>Chưa có tài khoản? <Link href="/register" className="font-medium text-brand hover:underline">Đăng ký tại đây</Link></>}>
+    <AuthShell
+      title="Đăng nhập"
+      subtitle="Chào mừng bạn quay lại."
+      footer={cfg.data?.registration_open === false
+        ? <>Máy chủ này đang đóng đăng ký tài khoản mới.</>
+        : <>Chưa có tài khoản? <Link href="/register" className="font-medium text-brand hover:underline">Đăng ký tại đây</Link></>}
+    >
       <form onSubmit={submit} className="space-y-3">
         <Field label="Email hoặc số điện thoại">
           <input className="input" autoComplete="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} inputMode="email" placeholder="ban@email.com hoặc 09xxxxxxxx" value={identifier} onChange={(e) => setIdentifier(e.target.value)} required />

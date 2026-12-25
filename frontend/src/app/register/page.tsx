@@ -72,6 +72,14 @@ export default function RegisterPage() {
     );
   }
 
+  if (cfg.data?.registration_open === false) {
+    return (
+      <AuthShell title="Đăng ký đang đóng" subtitle="Máy chủ này hiện không nhận tài khoản mới." footer={<>Đã có tài khoản? <Link href="/login" className="font-medium text-brand hover:underline">Đăng nhập</Link></>}>
+        <Notice kind="info">Chủ máy chủ đã tắt việc tạo tài khoản mới. Tài khoản đã có vẫn đăng nhập và dùng bình thường.</Notice>
+      </AuthShell>
+    );
+  }
+
   return (
     <AuthShell title="Tạo tài khoản" subtitle="Miễn phí. Chỉ mất một phút." footer={<>Đã có tài khoản? <Link href="/login" className="font-medium text-brand hover:underline">Đăng nhập</Link></>}>
       <form onSubmit={submit} className="space-y-3">

@@ -13,6 +13,8 @@ export type AuthConfig = {
   dev_codes: boolean;
   /** Máy chủ có sẵn tài khoản thử nghiệm (chỉ ở môi trường phát triển). */
   test_accounts: boolean;
+  /** false = máy chủ đã đóng đăng ký tài khoản mới (máy chủ bản cũ không gửi trường này -> coi như đang mở). */
+  registration_open?: boolean;
   otp_resend_seconds: number;
   environment: string;
 };

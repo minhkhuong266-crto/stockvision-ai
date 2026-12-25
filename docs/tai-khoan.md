@@ -27,6 +27,7 @@ Giao diện: `/login`, `/register`, `/forgot-password`, `/account` (4 tab), `/te
 | `LOGIN_MAX_FAILURES` / `LOGIN_LOCK_MINUTES` | `5` / `15` | Khóa tạm sau N lần sai mật khẩu |
 | `ADMIN_EMAILS` | trống | Email tự thành quản trị viên sau khi xác thực |
 | `SEED_TEST_ACCOUNTS` | `auto` | Tạo `demo@`/`admin@stockvision.local`; `auto` = chỉ khi không phải production |
+| `ALLOW_REGISTRATION` | `true` | `false` = đóng đăng ký tài khoản mới (kể cả tài khoản mới qua Google). Tài khoản đã có vẫn đăng nhập, đổi/đặt lại mật khẩu bình thường; màn hình Đăng nhập và Đăng ký báo "đang đóng đăng ký". Muốn thêm người: đặt lại `true`, khởi động lại, cho họ đăng ký, rồi đóng lại |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `SMTP_TLS` | trống | Gửi email |
 | `GOOGLE_CLIENT_ID` | trống | Bật nút Google |
 | `TRUST_PROXY` | `false` | `true` khi chạy sau proxy (Render, Nginx) |

@@ -2,11 +2,64 @@
 
 Hệ thống dùng lớp **Data Provider Adapter** (`backend/app/providers/`). Mọi phần còn lại (đồng bộ, phân tích, API, giao diện) không phụ thuộc nguồn; khi đổi nguồn, nhãn `meta.mode` tự chuyển từ `DEMO` sang `REAL`.
 
-> Cập nhật 24/12/2026: adapter viết lại cho **vnstock thế hệ 6**. Các bản vnstock cũ (3.x, 5.x) đã ngừng hoạt động từ 10/11/2026 và **không còn trên PyPI**; `pip install vnstock` sẽ báo "No matching distribution".
+Có hai đường tới dữ liệu thật:
 
-## 1. Cách nhanh nhất: thư viện `vnstock` thế hệ 6
+| | `DATA_PROVIDER=public` (mục 1) | `DATA_PROVIDER=vnstock` (mục 2) |
+|---|---|---|
+| Cần khóa / đăng ký | Không | Có – khóa Open API của một công ty chứng khoán |
+| Tính chính thức | **Không chính thức**, có thể bị đổi hoặc chặn bất cứ lúc nào | Chính thức, theo điều khoản của nguồn |
+| Đã chạy trên dữ liệu thật | Có (25/12/2026) | Chưa – chưa có khóa để thử |
 
-### 1.1 Điều cần biết trước
+> Cập nhật 24/12/2026: adapter vnstock viết lại cho **vnstock thế hệ 6**. Các bản vnstock cũ (3.x, 5.x) đã ngừng hoạt động từ 10/11/2026 và **không còn trên PyPI**; `pip install vnstock` sẽ báo "No matching distribution".
+
+## 1. Cách nhanh nhất: nguồn công khai, không cần khóa
+
+Adapter `backend/app/providers/public_provider.py`. Không cần cài thêm gì (dùng `httpx` đã có sẵn).
+
+### 1.1 Lấy gì, từ đâu
+
+| Dữ liệu | Nguồn |
+|---|---|
+| Nến ngày và nến 1 phút của cổ phiếu, chỉ số, hợp đồng VN30F1M | Biểu đồ của DNSE Entrade (`services.entrade.com.vn/chart-api`) |
+| Khối ngoại mua/bán ròng theo phiên | CafeF (`cafef.vn/du-lieu/Ajax/PageNew`) |
+| Báo cáo tài chính 12 quý gần nhất (kết quả kinh doanh + cân đối kế toán rút gọn) | CafeF |
+| Số cổ phiếu lưu hành, sàn niêm yết hiện tại | CafeF |
+| Tin công bố của doanh nghiệp (tiêu đề, tóm tắt, đường dẫn về bài gốc) | CafeF |
+
+### 1.2 Điều cần biết trước
+- Đây là những địa chỉ mà **chính trang web của họ gọi**, không phải API có tài liệu hay cam kết. Nguồn có thể đổi định dạng hoặc chặn truy cập bất cứ lúc nào. Khi đó ứng dụng **báo lỗi nguồn và giữ dữ liệu cũ**, không bao giờ rơi về dữ liệu mô phỏng.
+- Không nguồn nào ở đây công bố điều khoản cho phép phát lại dữ liệu cho người khác → **chỉ nên dùng cá nhân**. Máy chủ mở ra Internet nên đặt `ALLOW_REGISTRATION=false` (đóng đăng ký tài khoản mới, tài khoản đã có vẫn dùng bình thường).
+- Adapter gọi thưa và không giả làm trình duyệt: nghỉ giữa các lượt gọi, thử lại có giãn cách, tạm ngừng 90 giây với máy chủ đang lỗi. Đo ngày 25/12/2026: lần nạp đầu khoảng 500 lượt gọi trong 2,5 phút; mỗi ngày sau đó khoảng 400 lượt. VNDirect và TCBS chặn truy cập tự động nên không dùng.
+- **Chỉ có dữ liệu cuối ngày**: nến ngày của hôm nay chỉ được lưu sau 15:00. Trong giờ giao dịch ứng dụng hiển thị phiên liền trước.
+
+### 1.3 Thử nguồn trước khi chuyển ứng dụng
+Chạy được khi `DATA_PROVIDER` còn là `demo`; chỉ đọc, không ghi gì vào cơ sở dữ liệu:
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m app.manage check-data public        # thêm mã để thử mã khác: check-data VCB public
+```
+Dòng 2 (VN-Index) và 3 (cổ phiếu, kiểm luôn đơn vị giá và độ mới) phải **ĐẠT**.
+
+### 1.4 Bật
+Đặt `DATA_PROVIDER=public` trong `backend/.env` (máy chủ công khai: `backend/.env.production`) rồi khởi động lại backend.
+- Lần đầu sau khi đổi nguồn, hệ thống xóa dữ liệu thị trường mô phỏng **và mọi kết quả tính từ nó** (tín hiệu, lịch sử điểm, kết quả backtest, thông báo đã phát) rồi nạp 3 năm dữ liệu thật. Dữ liệu người dùng tự nhập (danh mục, giao dịch, lệnh giả lập, danh sách theo dõi, quy tắc cảnh báo, nhật ký) **giữ nguyên** – lệnh giả lập khớp lúc còn dữ liệu mô phỏng vẫn mang giá mô phỏng; đặt lại ở màn hình Giao dịch giả lập nếu cần.
+- Nguồn lỗi lúc khởi động: không xóa gì, `/api/health` và `/api/system` trả `data.error`, giao diện hiện hộp đỏ "Nguồn dữ liệu thật đang lỗi".
+- Gõ sai tên nguồn (ví dụ `DATA_PROVIDER=pubic`): backend từ chối chạy thay vì lặng lẽ dùng dữ liệu mô phỏng.
+
+### 1.5 Giới hạn (đo ngày 25/12/2026 – ghi rõ để không hiểu nhầm)
+- **Không có**: dòng tiền kinh doanh, dòng tiền tự do, cổ tức, NIM/nợ xấu/CASA của ngân hàng, cơ cấu cổ đông, giao dịch tự doanh. Hệ quả: các ô này để trống; định giá DCF và chiết khấu cổ tức ghi "Không áp dụng"; điểm chất lượng chấm mức trung tính cho phần dòng tiền và ghi "chưa có số liệu dòng tiền KD"; chiến lược cổ tức không phát tín hiệu; chiến lược giá trị bỏ điều kiện dòng tiền và nói rõ trong lý do; bộ lọc "Dòng tiền kinh doanh tốt" và "Trả cổ tức cao" trả về rỗng.
+- **Nợ/Vốn chủ** tính bằng tổng nợ phải trả (nguồn không tách nợ vay) nên cao hơn tỷ lệ nợ vay thông thường.
+- **Tổng tài sản** của nguồn sai với nhiều mã (nhỏ hơn cả vốn chủ) → adapter dùng nợ phải trả + vốn chủ.
+- **Ngày công bố báo cáo** nguồn không cho → ước lượng cuối quý + 30 ngày. **EPS từng quý** tính theo số cổ phiếu lưu hành hiện tại.
+- **Chỉ số**: có VNINDEX, VN30, HNXINDEX, UPCOM, VN100, VN30F1M; không có VNMID, VNSML. VN100 chỉ có khoảng 330 phiên, UPCoM thiếu khoảng 200 phiên trong 3 năm.
+- **Giá điều chỉnh**: chuỗi 3 năm của 62 mã không có phiên nào nhảy quá 16% nên nhiều khả năng đã điều chỉnh chia tách/cổ tức, nhưng nguồn không công bố cách điều chỉnh. Mỗi lần đồng bộ, hệ thống tải lại 7 ngày cuối đã lưu và so với nguồn: giá đóng cửa lệch quá 0,2% nghĩa là nguồn đã điều chỉnh lại quá khứ → **nạp lại toàn bộ lịch sử giá của mã đó** (nếu không, chuỗi cũ nối với nến mới sẽ tạo một phiên "sụt giá" giả và tín hiệu sai). Tín hiệu và lịch sử điểm đã ghi trước đó của mã không được tính lại.
+- **Số liệu công bố muộn**: cũng nhờ bước tải lại 7 ngày cuối, khối ngoại của phiên mới nhất (nếu lúc nạp nguồn chưa có, đang lưu 0) được bù ở lần đồng bộ kế tiếp – tức là có thể trễ tới một ngày. Chưa đo được CafeF công bố khối ngoại sớm hay muộn hơn lúc DNSE có nến ngày.
+- **Ngày nghỉ lễ**: hệ thống không có lịch nghỉ; ngày lễ rơi vào thứ Hai–thứ Sáu sẽ hiện "dữ liệu trễ" cho tới phiên kế tiếp.
+- Phiên mà một sàn không có giao dịch (ví dụ HNX ngày 24/12/2026 trên cả hai nguồn) thì các mã sàn đó dừng ở phiên trước.
+
+## 2. Nguồn có khóa: thư viện `vnstock` thế hệ 6
+
+### 2.1 Điều cần biết trước
 - vnstock 6 **không tự chọn nguồn** và **không còn nguồn công khai miễn khóa**. Mỗi lời gọi đi qua cổng Open API của một công ty chứng khoán và cần **khóa Open API của chính bạn** ở nguồn đó. Bản Cộng đồng của vnstock miễn phí cho cá nhân; khóa nguồn do nguồn cấp theo điều khoản của họ.
 - Nguồn có nến lịch sử cổ phiếu + chỉ số Việt Nam: `ssi`, `dnse`, `tcbs`, `fhsc`. Báo cáo tài chính/chỉ số tài chính chỉ có ở `fhsc`.
 - Cách lấy khóa (theo tài liệu vnstock, https://vnstocks.com/docs/vnstock/v6/tham-khao/lay-khoa-open-api):
@@ -20,7 +73,7 @@ Hệ thống dùng lớp **Data Provider Adapter** (`backend/app/providers/`). M
 
 Khuyến nghị cho máy cá nhân chạy cuối ngày: `ssi` cho giá (không OTP) và `fhsc` cho báo cáo tài chính nếu cần tab Cơ bản/Định giá.
 
-### 1.2 Cài đặt
+### 2.2 Cài đặt
 ```powershell
 cd backend; .\.venv\Scripts\Activate.ps1
 pip install -U --extra-index-url https://vnstocks.com/api/packages "vnstock>=6.0.0,<7" "vnstock-oapi>=0.1.0,<1"
@@ -28,7 +81,7 @@ vnstock doctor
 ```
 (`vnstock doctor` liệt kê nguồn nào đã có khóa; dòng "Chưa có khoá" ở nguồn bạn không dùng chỉ là thông tin.)
 
-### 1.3 Khai báo khóa
+### 2.3 Khai báo khóa
 Chọn **một** trong hai cách:
 
 **Cách A – điền vào `backend/.env`** (adapter nạp các biến `*_API_KEY`, `*_API_SECRET` vào môi trường khi khởi động):
@@ -49,23 +102,23 @@ vnstock keys check ssi      # gửi một yêu cầu nhẹ để xác nhận kh�
 ```
 Rồi chỉ cần `DATA_PROVIDER=vnstock` và `VNSTOCK_SOURCE=ssi` trong `.env`.
 
-### 1.4 Thử khóa trước khi chuyển ứng dụng
+### 2.4 Thử khóa trước khi chuyển ứng dụng
 Chạy được ngay cả khi `DATA_PROVIDER` còn là `demo` – lệnh gọi thẳng adapter vnstock, chỉ đọc, không ghi vào cơ sở dữ liệu và không in giá trị khóa:
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m app.manage check-data        # thêm mã ở cuối để thử mã khác, mặc định FPT
+.\.venv\Scripts\python.exe -m app.manage check-data vnstock        # thêm mã để thử mã khác: check-data VCB vnstock
 ```
 Lệnh in lần lượt: biến khóa nào đã điền, VN-Index 14 ngày, một cổ phiếu 30 ngày (kiểm tra luôn đơn vị giá và độ mới), khối ngoại, nến phút, báo cáo tài chính. Dòng 2 và 3 phải **ĐẠT**; dòng 4–6 không bắt buộc – thiếu mục nào thì màn hình tương ứng thiếu số liệu. Khi chưa có khóa, dòng 2–3 báo `Chưa có khoá: ... code=VNSTOCK_CREDENTIAL_MISSING`.
 
-### 1.5 Khởi động và kiểm tra
-Khi bước 1.4 đạt, đặt `DATA_PROVIDER=vnstock` rồi khởi động lại backend. Khi khởi động, `data_sync` **gọi thử nến 14 ngày của VN-Index trước**; nếu thiếu khóa/mất mạng thì:
+### 2.5 Khởi động và kiểm tra
+Khi bước 2.4 đạt, đặt `DATA_PROVIDER=vnstock` rồi khởi động lại backend. Khi khởi động, `data_sync` **gọi thử nến 14 ngày của VN-Index trước**; nếu thiếu khóa/mất mạng thì:
 - không xóa dữ liệu cũ, không rơi về dữ liệu mô phỏng;
 - `GET /api/system` và `/api/health` trả `data.error` ghi rõ nguyên nhân (ví dụ `Chưa có khoá: SSI_API_KEY, SSI_API_SECRET ... code=VNSTOCK_CREDENTIAL_MISSING`);
 - Tổng quan và Cài đặt → Hệ thống hiện hộp đỏ "Nguồn dữ liệu thật đang lỗi".
 
 Khi khóa hợp lệ, lần đầu sẽ tải lịch sử giá ngày cho 62 mã trong `providers/universe.py` + 8 chỉ số và BCTC quý (nếu có khóa fhsc); mất vài phút tùy hạn mức nguồn. Các lần sau chỉ tải phần thiếu. Admin có thể bấm **Cài đặt → Quản trị → Đồng bộ dữ liệu**.
 
-### 1.6 Giới hạn của adapter vnstock 6 (ghi rõ để không hiểu nhầm)
+### 2.6 Giới hạn của adapter vnstock 6 (ghi rõ để không hiểu nhầm)
 - **Khối ngoại ròng theo phiên**: lấy qua `equity(...).foreign_flow(interval="1D")` ở nguồn `dnse`/`fhsc`/`ssi`; nguồn `tcbs` không có → bằng 0.
 - **Nến trong phiên** (`interval=1m`): phụ thuộc nguồn; nếu nguồn không có, Radar dùng nến ngày.
 - **Báo cáo tài chính**: chỉ `fhsc`; adapter dùng bảng `ratio(period="quarter")` (40 chỉ số nguồn tính sẵn). Thiếu khóa fhsc → tab Cơ bản/Định giá thiếu số liệu, log cảnh báo một lần.
@@ -74,8 +127,8 @@ Khi khóa hợp lệ, lần đầu sẽ tải lịch sử giá ngày cho 62 mã 
 - Hạn mức tần suất do nguồn đặt; vũ trụ 62 mã + 8 chỉ số mỗi ngày nằm trong mức cá nhân thông thường. Không mở rộng toàn sàn khi chưa kiểm tra hạn mức (`vnstock keys check <nguồn>`).
 - Người dùng tự chịu trách nhiệm về điều khoản Open API của nguồn (`vnstock-oapi terms <nguồn>`).
 
-## 2. Viết adapter cho nhà cung cấp khác (SSI FastConnect trực tiếp, FireAnt, Vietstock…)
-Tạo `backend/app/providers/ten_nguon.py` kế thừa `DataProvider` (`providers/base.py`) và cài đủ:
+## 3. Viết adapter cho nhà cung cấp khác (SSI FastConnect trực tiếp, FireAnt, Vietstock…)
+Tạo `backend/app/providers/ten_nguon.py` kế thừa `DataProvider` (`providers/base.py`) và cài đủ (`public_provider.py` là ví dụ đầy đủ, có kiểm thử bằng máy chủ giả trong `tests/test_public_provider.py`):
 
 | Phương thức | Trả về |
 |---|---|
@@ -86,15 +139,17 @@ Tạo `backend/app/providers/ten_nguon.py` kế thừa `DataProvider` (`provider
 | `get_news(since)` | list `NewsRecord(title, summary, source, url, published_at, tickers, sectors)` |
 | `meta()` | `ProviderMeta(name, mode="REAL", description, as_of)` |
 
-Đăng ký trong `providers/__init__.py::get_provider()` theo giá trị `DATA_PROVIDER`, thêm biến khóa API vào `config.py` và `.env.example`. Nguyên tắc: khi lỗi mạng/khóa sai phải **ném lỗi rõ ràng**, không được âm thầm rơi về dữ liệu mô phỏng (bước kiểm tra trước trong `data_sync.sync_all` áp dụng cho mọi provider `mode="REAL"`).
+Đăng ký trong `providers/__init__.py::get_provider()` theo giá trị `DATA_PROVIDER`, thêm biến khóa API vào `config.py` và `.env.example`. Nguyên tắc: khi lỗi mạng/khóa sai phải **ném lỗi rõ ràng**, không được âm thầm rơi về dữ liệu mô phỏng (bước kiểm tra trước trong `data_sync.sync_all` áp dụng cho mọi provider `mode="REAL"`). Chỉ tiêu nào nguồn không có thì trả `None` – đừng điền 0: phần phân tích phân biệt "thiếu" với "bằng 0/âm" (`tests/test_missing_data.py`).
 
-## 3. Dữ liệu thời gian thực
-`/ws/quotes` hiện phát lại nến phút (DEMO). Với nguồn có WebSocket (SSI FastConnect streaming, DNSE Lightspeed, hoặc `vnstock_pipeline[stream]`), thay thân hàm `ws_quotes` trong `main.py` bằng việc đăng ký kênh của nhà cung cấp và chuyển tiếp từng tick; giữ nguyên định dạng gói `{ticker, time, price, volume, change_pct}` để frontend không đổi.
+## 4. Dữ liệu thời gian thực
+`/ws/quotes` phát lại nến phút của phiên gần nhất. Với nguồn có WebSocket (SSI FastConnect streaming, DNSE Lightspeed, hoặc `vnstock_pipeline[stream]`), thay thân hàm `ws_quotes` trong `main.py` bằng việc đăng ký kênh của nhà cung cấp và chuyển tiếp từng tick; giữ nguyên định dạng gói `{ticker, time, price, volume, change_pct}` để frontend không đổi.
 
-## 4. Lịch đồng bộ
-`main.py::_scheduler` chạy mỗi 5 phút (hiện chỉ chu kỳ cảnh báo). Để tự đồng bộ cuối ngày, thêm vào vòng lặp: nếu giờ hiện tại ≥ 15:15 và chưa đồng bộ hôm nay → `sync_all(db)` rồi `recompute_all(db)`. Lưu ý nguồn `tcbs` cần OTP mỗi phiên nên không hợp với lịch tự động.
+## 5. Lịch đồng bộ
+Với nguồn thật, `main.py::_scheduler` (5 phút một lần) gọi `bootstrap.refresh_if_new_session()`: khi phiên gần nhất đã đóng cửa (sau 15:00, thứ Hai–thứ Sáu) mà cơ sở dữ liệu chưa có phiên đó, nó hỏi nguồn **một lượt** về VN-Index; nguồn đã có nến mới thì nạp phần còn thiếu và tính lại, chưa có thì 20 phút sau hỏi lại. Không cần khởi động lại máy chủ mỗi ngày. Quản trị viên vẫn có thể bấm **Cài đặt → Quản trị → Đồng bộ dữ liệu**. Nguồn `tcbs` của vnstock cần OTP mỗi phiên nên không hợp với lịch tự động.
 
-## 5. Kiểm tra sau khi kết nối
+Chưa kiểm chứng: đường tự nạp này có kiểm thử với nguồn giả (`tests/test_source_switch.py`); chưa quan sát nó tự chạy qua một lần đóng cửa thật trên máy chủ.
+
+## 6. Kiểm tra sau khi kết nối
 1. `GET /api/system` → `data.mode == "REAL"`, `data.error == null`, `freshness.stale == false`.
 2. Giao diện không còn nhãn DEMO; nhãn REAL kèm ngày dữ liệu; không có hộp đỏ lỗi nguồn.
-3. Chạy `pytest` với `DATA_PROVIDER=vnstock` để xác nhận toàn bộ API vẫn 200.
+3. So vài con số với một bảng giá bất kỳ: giá đóng cửa và khối lượng phiên gần nhất của 2–3 mã, điểm VN-Index.

@@ -33,7 +33,7 @@ def value_company(ttm: dict, price: float, shares: float, assump: dict, peers: p
     npat = ttm.get("net_profit") or 0
     dps = (ttm.get("dividend_per_share") or 0)
     debt = (ttm.get("debt_to_equity") or 0) * equity
-    is_bank = ttm.get("nim") is not None
+    is_bank = ttm.get("nim") is not None or bool(ttm.get("is_bank"))  # nguồn công khai không có NIM nên gắn cờ riêng
     methods = {}
     # P/E
     methods["pe"] = {"name": "P/E mục tiêu", "value": eps * (1 + assump["growth_5y"]) * assump["target_pe"] if eps > 0 else None,
@@ -55,12 +55,13 @@ def value_company(ttm: dict, price: float, shares: float, assump: dict, peers: p
         tv = cf * (1 + gt) / (r - gt)
         return pv + tv / (1 + r) ** years
     if not is_bank:
-        ev = dcf(fcf * assump["fcf_margin_adj"], assump["discount_rate"], assump["growth_5y"], assump["terminal_growth"])
+        no_fcf = ttm.get("free_cash_flow") is None  # nguồn không có dòng tiền tự do: không tính DCF, không hiện số 0 giả
+        ev = None if no_fcf else dcf(fcf * assump["fcf_margin_adj"], assump["discount_rate"], assump["growth_5y"], assump["terminal_growth"])
         methods["dcf_fcff"] = {"name": "DCF (FCFF)", "value": (ev - debt) / shares if ev and shares else None,
-                               "inputs": {"FCF năm 0": fcf, "WACC": assump["discount_rate"], "Tăng trưởng 5 năm": assump["growth_5y"], "Tăng trưởng dài hạn": assump["terminal_growth"], "Nợ ròng": debt}}
+                               "inputs": {"FCF năm 0": None if no_fcf else fcf, "WACC": assump["discount_rate"], "Tăng trưởng 5 năm": assump["growth_5y"], "Tăng trưởng dài hạn": assump["terminal_growth"], "Nợ ròng": debt}}
         fcfe = fcf - debt * 0.05 + debt * assump["growth_5y"] * 0.3
-        eq = dcf(fcfe, assump["cost_of_equity"], assump["growth_5y"], assump["terminal_growth"])
-        methods["dcf_fcfe"] = {"name": "DCF (FCFE)", "value": eq / shares if eq and shares else None, "inputs": {"FCFE năm 0": fcfe, "Ke": assump["cost_of_equity"]}}
+        eq = None if no_fcf else dcf(fcfe, assump["cost_of_equity"], assump["growth_5y"], assump["terminal_growth"])
+        methods["dcf_fcfe"] = {"name": "DCF (FCFE)", "value": eq / shares if eq and shares else None, "inputs": {"FCFE năm 0": None if no_fcf else fcfe, "Ke": assump["cost_of_equity"]}}
         ebitda = npat * 1.45
         methods["ev_ebitda"] = {"name": "EV/EBITDA", "value": (ebitda * assump["ev_ebitda_multiple"] - debt) / shares if ebitda > 0 and shares else None,
                                 "inputs": {"EBITDA (ước)": ebitda, "Bội số": assump["ev_ebitda_multiple"]}}

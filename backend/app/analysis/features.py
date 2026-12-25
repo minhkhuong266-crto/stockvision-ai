@@ -9,6 +9,13 @@ from ..services.store import MarketStore
 LIMIT = {"HOSE": 0.07, "HNX": 0.10, "UPCOM": 0.15}
 
 
+def _sign(x) -> bool | None:
+    """Dương/âm của một chỉ tiêu; None khi nguồn không có số liệu (để nơi dùng không coi "thiếu" là "âm")."""
+    if x is None or (isinstance(x, float) and np.isnan(x)):
+        return None
+    return bool(x > 0)
+
+
 def _f(x, nd: int = 4):
     try:
         if x is None or (isinstance(x, float) and (np.isnan(x) or np.isinf(x))):
@@ -106,9 +113,10 @@ def build_feature_table(store: MarketStore) -> pd.DataFrame:
             "profit_growth": _f((ttm.get("ttm_profit_growth") or 0) * 100, 1),
             "revenue_growth": _f((ttm.get("yoy_revenue_growth") or 0) * 100, 1),
             "net_margin": _f((ttm.get("net_margin") or 0) * 100, 1), "pe": _f(pe, 1), "pb": _f(pb, 2), "ev_ebitda": _f(ev_ebitda, 1),
-            "eps": _f(eps, 0), "dividend_yield": _f((dps or 0) / last["close"] * 100, 2),
-            "debt_to_equity": _f(ttm.get("debt_to_equity"), 2), "ocf_positive": bool((ttm.get("operating_cash_flow") or 0) > 0),
-            "fcf_positive": bool((ttm.get("free_cash_flow") or 0) > 0),
+            # Nguồn không có cổ tức/dòng tiền -> để trống (None), không ghi 0 hay "âm" như thể đã có số liệu.
+            "eps": _f(eps, 0), "dividend_yield": _f(dps / last["close"] * 100, 2) if dps is not None else None,
+            "debt_to_equity": _f(ttm.get("debt_to_equity"), 2), "ocf_positive": _sign(ttm.get("operating_cash_flow")),
+            "fcf_positive": _sign(ttm.get("free_cash_flow")),
             "current_ratio": _f(ttm.get("current_ratio"), 2),
             "dist_to_resistance": None,  # được điền ở engine (S/R)
         }

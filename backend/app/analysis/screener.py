@@ -26,7 +26,7 @@ PRESETS: dict[int, tuple[str, str, callable]] = {
     17: ("Tăng trưởng lợi nhuận", "fundamental", lambda f: f["profit_growth"] > 20),
     18: ("ROE cao", "fundamental", lambda f: f["roe"] > 18),
     19: ("Định giá thấp theo ngành", "fundamental", lambda f: (f["pe_vs_sector"] < -15) & (f["pe"] > 0)),
-    20: ("Dòng tiền kinh doanh tốt", "fundamental", lambda f: f["ocf_positive"] & f["fcf_positive"]),
+    20: ("Dòng tiền kinh doanh tốt", "fundamental", lambda f: f["ocf_positive"].eq(True) & f["fcf_positive"].eq(True)),
     21: ("Trả cổ tức cao", "fundamental", lambda f: f["dividend_yield"] > 5),
     22: ("Được khối ngoại mua ròng", "flow", lambda f: (f["foreign_net_5d"] > 0) & (f["foreign_net_20d"] > 0)),
     23: ("Được tự doanh mua ròng", "flow", lambda f: f["prop_net_5d"] > 0),

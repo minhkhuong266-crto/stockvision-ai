@@ -6,7 +6,10 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 
 ### Hạ tầng
 - [x] Monorepo `backend/` (FastAPI, SQLAlchemy 2, pandas/numpy/scikit-learn), `frontend/` (Next.js 16, React 19, TypeScript, Tailwind 4, Lightweight Charts 5, ECharts 6, Zustand, TanStack Query), `docs/`, `scripts/`.
-- [x] Data Provider Adapter: `DemoProvider` (mô phỏng có nhãn DEMO) và `VnstockProvider` (dữ liệu thật qua vnstock thế hệ 6: `Market(source).equity/index(...).ohlcv`, `foreign_flow`, `Fundamental(fhsc).ratio`).
+- [x] Data Provider Adapter: `DemoProvider` (mô phỏng có nhãn DEMO), `PublicProvider` (dữ liệu thật từ nguồn công khai không cần khóa: giá từ biểu đồ DNSE Entrade; khối ngoại, BCTC quý, số cổ phiếu, sàn, tin từ CafeF – **đã chạy trên dữ liệu thật 25/12/2026**) và `VnstockProvider` (dữ liệu thật qua vnstock thế hệ 6, cần khóa – chưa thử được trên dữ liệu thật).
+- [x] Tự nạp phiên mới với nguồn thật: tác vụ nền hỏi nguồn sau giờ đóng cửa, có phiên mới thì nạp phần thiếu và tính lại (có kiểm thử với nguồn giả; chưa quan sát nó tự chạy qua một lần đóng cửa thật).
+- [x] Đổi nguồn dữ liệu thì xóa cả kết quả tính từ nguồn cũ (tín hiệu, lịch sử điểm, backtest, thông báo); dữ liệu người dùng tự nhập giữ nguyên. Chỉ tiêu nguồn không có (dòng tiền, cổ tức…) để trống thay vì ghi 0 hay "âm".
+- [x] Mỗi lần đồng bộ với nguồn thật, 7 ngày cuối đã lưu được tải lại và đối chiếu: bù khối ngoại công bố muộn, sửa lệch nhỏ, và nạp lại toàn bộ lịch sử của mã khi nguồn điều chỉnh lại giá quá khứ.
 - [x] Nguồn thật lỗi (thiếu khóa, mất mạng) → kiểm tra trước khi đồng bộ, không xóa dữ liệu cũ, không rơi về DEMO; `meta.error` + hộp cảnh báo đỏ trên Tổng quan/Cài đặt.
 - [x] CSDL 20 bảng + Alembic migration `0001_initial` (đã chạy thử trên SQLite; nhánh TimescaleDB hypertable cho PostgreSQL).
 - [x] `docker-compose.yml` (TimescaleDB/PG16, Redis, backend, frontend), 2 Dockerfile, `.env.example` (gốc + backend), `db/init/01-extensions.sql`.
@@ -33,7 +36,7 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - [x] Cảnh báo 12 loại: chống trùng, giới hạn tần suất, giờ yên lặng, ưu tiên, trong ứng dụng + Telegram.
 - [x] Trợ lý AI: lớp quy tắc + dữ liệu (11 ý định) và lớp LLM có thể đổi nhà cung cấp, 7 quy định bắt buộc.
 - [x] Bản tin AI theo 5 phiên, màn hình "Hôm nay nên làm gì?" (12 dòng + 5 Top 10).
-- [x] WebSocket `/ws/quotes` (phát lại nến phút ở DEMO).
+- [x] WebSocket `/ws/quotes` (phát lại nến phút của phiên gần nhất).
 
 ### Giao diện (20 màn hình)
 - [x] Tổng quan, Thị trường, Dòng tiền, Sóng ngành, Radar AI, Tín hiệu, Bộ lọc, Biểu đồ, Doanh nghiệp, Định giá, Danh mục, Quản trị vốn, Tin tức, Trợ lý AI, Backtest, Giao dịch ảo, Nhật ký, Cảnh báo, Hiệu suất AI, Cài đặt (gồm trang Quản trị), Đăng nhập/Đăng ký, trang cổ phiếu 7 tab.
@@ -43,6 +46,7 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - [x] Phiên đăng nhập: access token 60 phút + refresh token xoay vòng (bảng `auth_sessions`), danh sách thiết bị, đăng xuất từ xa, khóa tạm sau 5 lần sai, giới hạn tần suất theo IP.
 - [x] Xác thực hai lớp TOTP (QR + 8 mã dự phòng). Đăng nhập với Google (mã đã viết, cần `GOOGLE_CLIENT_ID`).
 - [x] Quản trị: gán gói Free/Pro, khóa/mở, cấp mật khẩu tạm; `ADMIN_EMAILS`; production tắt/khóa tài khoản thử và bắt buộc `JWT_SECRET` mạnh.
+- [x] Đóng đăng ký tài khoản mới bằng `ALLOW_REGISTRATION=false` (chặn cả đăng ký qua Google; tài khoản đã có vẫn đăng nhập; màn hình Đăng nhập/Đăng ký báo rõ).
 - [x] Gửi email qua SMTP (mã xác thực, thông báo bảo mật); chưa có SMTP thì chế độ phát triển hiện mã trên màn hình.
 - [x] PWA cho iPhone: manifest, biểu tượng + 11 ảnh khởi động, service worker, vùng an toàn (tai thỏ), menu dưới + ngăn kéo đủ 20 màn hình, trang hướng dẫn `/install`, `/terms`, `/privacy`.
 - [x] Xuất tĩnh cho GitHub Pages (`npm run build:pages`), workflow `deploy-pages.yml` + `ci.yml`; địa chỉ máy chủ API đổi được ngay trong ứng dụng.
@@ -51,8 +55,8 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - [x] Migration `0002_accounts` + tự nâng cấp CSDL cũ khi khởi động.
 
 ### Kiểm thử và tài liệu
-- [x] 60 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 23 ca cho tài khoản, 3 ca cho lệnh thử nguồn dữ liệu) – đạt 60/60.
-- [x] Lệnh `python -m app.manage check-data`: thử khóa nguồn dữ liệu thật từng bước (chỉ số, cổ phiếu, đơn vị giá, khối ngoại, nến phút, BCTC) mà không ghi vào CSDL, không in khóa.
+- [x] 84 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 24 ca cho tài khoản, 3 ca cho lệnh thử nguồn dữ liệu, 12 ca cho adapter nguồn công khai chạy với máy chủ giả, 6 ca cho số liệu thiếu, 5 ca cho đổi nguồn/đối chiếu ngày cuối/tự nạp phiên mới) – đạt 84/84.
+- [x] Lệnh `python -m app.manage check-data [MÃ] [public|vnstock]`: thử nguồn dữ liệu thật từng bước (chỉ số, cổ phiếu, đơn vị giá, khối ngoại, nến phút, BCTC) mà không ghi vào CSDL, không in khóa.
 - [x] Máy chủ công khai trên máy cá nhân: `scripts\start-public-server.ps1` (production + đường hầm Cloudflare, cấu hình và CSDL riêng), công cụ `python -m app.manage make-admin`, lấy IP thật qua `CF-Connecting-IP`.
 - [x] Kiểm thử thủ công giao diện trên trình duyệt (xem `docs/bao-cao-kiem-thu.md`); luồng tài khoản chạy thử ở khung 375×812.
 - [x] 15 tài liệu trong `docs/` + README cài đặt Windows 11.
@@ -77,9 +81,10 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 | shadcn/ui | Thay bằng bộ thành phần Tailwind tự viết (`components/ui`) | Có thể thay dần; không ảnh hưởng chức năng. |
 | Kiểm thử Playwright / Vitest | Chưa viết | Đã kiểm thử thủ công; cần thêm kịch bản e2e cho 20 trang. |
 | Docker chạy thử | Chưa chạy được | Máy phát triển không cài Docker; cấu hình viết theo chuẩn, cần chạy `docker compose up -d --build` trên máy có Docker và báo lỗi nếu có. |
-| **Dữ liệu thật** | **Chờ khóa Open API của người dùng** | Adapter vnstock 6 đã viết và chạy tới bước xác thực (báo đúng `VNSTOCK_CREDENTIAL_MISSING`). Cần người dùng đăng ký khóa ở một nguồn (`ssi`/`dnse`/`tcbs`/`fhsc`), điền vào `backend/.env`, đặt `DATA_PROVIDER=vnstock`. Chưa kiểm thử được trên dữ liệu thật vì chưa có khóa. Xem `docs/ket-noi-du-lieu-thuc.md`. |
-| Dữ liệu thật đầy đủ | Phụ thuộc nguồn | vnstock 6: BCTC chỉ ở `fhsc`; tin tức không có (trang Tin tức trống ở chế độ REAL); tự doanh, lệnh lớn, dữ liệu toàn sàn không có. |
-| Nến trong phiên nhiều phiên | DEMO chỉ sinh phiên gần nhất | Nguồn thật cần cung cấp lịch sử nến phút. |
+| **Dữ liệu thật** | **Chạy được qua nguồn công khai (không chính thức)** | `DATA_PROVIDER=public`: ngày 25/12/2026 nạp 3 năm dữ liệu thật cho 62 mã + 6 chỉ số vào CSDL tạm (khoảng 500 lượt gọi, 2,5 phút), 72/72 endpoint trả 200 với nhãn REAL. Nguồn không có cam kết, có thể bị đổi/chặn; chỉ nên dùng cá nhân. Đường chính thức (`DATA_PROVIDER=vnstock` hoặc SSI FastConnect) vẫn chờ khóa của người dùng – SSI yêu cầu đăng ký trải nghiệm FastConnect v3 và chờ duyệt. Xem `docs/ket-noi-du-lieu-thuc.md`. |
+| Dữ liệu thật đầy đủ | Phụ thuộc nguồn | Nguồn công khai **không có**: dòng tiền kinh doanh/tự do, cổ tức, NIM/nợ xấu/CASA, cơ cấu cổ đông, tự doanh, chỉ số VNMID/VNSML, lịch nghỉ lễ; chỉ cập nhật sau khi đóng cửa (chưa có giá trong phiên); vũ trụ vẫn là 62 mã cố định. vnstock 6: BCTC chỉ ở `fhsc`, không có tin tức. |
+| Đối chiếu số liệu thật với nguồn thứ ba | Mới đối chiếu chéo một phần | Giá đóng cửa và khối lượng FPT/PVS 4 phiên gần nhất khớp giữa DNSE và CafeF; EPS 4 quý của FPT tính ra 5.452 đ so với 5.480 đ CafeF công bố. Chưa đối chiếu hệ thống cho cả 62 mã, chưa so với bảng giá của sở. |
+| Nến trong phiên nhiều phiên | Chỉ phiên gần nhất | Nguồn công khai có nến phút nhiều phiên nhưng ứng dụng mới dùng phiên gần nhất. |
 | `/api/market/forecast` theo chỉ số khác | Chỉ VN-Index | Mở rộng vòng lặp `run_forecast` cho VN30/HNX. |
 | Độ rộng thị trường theo lịch sử | Chỉ snapshot hiện tại | Lưu `breadth` theo phiên vào bảng mới. |
 | Sửa bản ghi nhật ký / sửa luật cảnh báo | Chỉ thêm/xóa/bật-tắt | Thêm PATCH tương ứng. |
@@ -101,3 +106,4 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - 2026-12-25 (trưa): người dùng đồng ý gắn địa chỉ máy chủ vào ứng dụng – đặt biến `API_URL` của kho và phát hành lại; ứng dụng tự bỏ địa chỉ nhập tay cũ khi địa chỉ mặc định của bản build đổi (`sv-api-url-base` trong `frontend/src/lib/config.ts`); script nhận `PUBLISH_API_URL=true` trong `.env.production` để bấm đúp cũng tự gắn địa chỉ.
 - 2026-12-25 (trưa, tiếp): người dùng thử trên iPhone thật và báo chạy được – mở link GitHub Pages, ứng dụng tự kết nối máy chủ (không phải nhập địa chỉ), đăng ký tài khoản thành công; CSDL máy chủ có đúng một tài khoản, tạo lúc 11:07 từ iPhone (iOS 18.7) qua đường hầm Cloudflare. Chưa rà từng màn hình trên iPhone.
 - 2026-12-25 (chiều): quay lại phần dữ liệu thật – thêm lệnh `python -m app.manage check-data` để thử khóa từng bước trước khi chuyển ứng dụng (bắt lỗi sai đơn vị giá và dữ liệu cũ, che giá trị khóa trong thông báo lỗi); chạy khi chưa có khóa báo đúng `VNSTOCK_CREDENTIAL_MISSING`. pytest 60/60. Vẫn chờ người dùng lấy khóa Open API.
+- 2026-12-25 (chiều, tiếp): SSI chưa cấp khóa ngay (phải đăng ký trải nghiệm FastConnect v3 và chờ duyệt; điều khoản cấm đưa dữ liệu cho bên thứ ba) → người dùng chọn **nguồn công khai**. Thêm `providers/public_provider.py` (`DATA_PROVIDER=public`: giá từ biểu đồ DNSE Entrade; khối ngoại, BCTC 12 quý, số cổ phiếu, sàn, tin từ CafeF; VNDirect và TCBS chặn truy cập tự động nên không dùng). Chạy thử trên CSDL tạm với dữ liệu thật: 62 mã + 6 chỉ số, 3 năm, khoảng 500 lượt gọi trong 2,5 phút, 72/72 endpoint trả 200 nhãn REAL. Sửa những chỗ dữ liệu thật làm lộ ra: chỉ tiêu thiếu (dòng tiền, cổ tức) bị hiểu thành 0/"âm" trong xếp hạng, bộ lọc, chiến lược, DCF; sàn niêm yết lỗi thời trong danh mục tĩnh (BSR đã lên HOSE) → đọc từ nguồn; nến phẳng giả của chỉ số ở phiên không có số liệu; độ tươi dữ liệu báo trễ vào sáng thứ Hai; tín hiệu/lịch sử điểm mô phỏng lẫn vào thống kê sau khi đổi nguồn. Thêm tự nạp phiên mới sau giờ đóng cửa, đối chiếu 7 ngày cuối ở mỗi lần đồng bộ, `ALLOW_REGISTRATION` (đóng đăng ký), `DATA_PROVIDER` sai tên thì từ chối chạy. pytest 84/84, tsc + eslint sạch.

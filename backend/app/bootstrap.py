@@ -74,6 +74,59 @@ def ensure_test_accounts(db) -> None:
     db.commit()
 
 
+_last_refresh_try = 0.0
+REFRESH_RETRY_SECONDS = 20 * 60
+
+
+def refresh_if_new_session(force: bool = False) -> dict | None:
+    """Nguồn thật: khi nguồn đã có nến của một phiên chưa lưu thì nạp phần còn thiếu và tính lại.
+
+    Gọi định kỳ từ tác vụ nền. Trả None khi chưa có gì mới (hoặc đang dùng dữ liệu mô phỏng). Mỗi lần chỉ tốn một
+    lượt hỏi chỉ số; hỏi lại sớm nhất sau 20 phút để ngày nghỉ lễ không gọi nguồn liên tục.
+    """
+    global _last_refresh_try
+    import time as _time
+    from datetime import timedelta
+    from sqlalchemy import func
+    from .models import PriceBar
+    from .providers import get_provider
+    from .services.data_sync import last_closed_session
+
+    prov = get_provider()
+    if prov.mode != "REAL":
+        return None
+    db = SessionLocal()
+    try:
+        last = db.scalar(select(func.max(PriceBar.date)).where(PriceBar.ticker == "VNINDEX"))
+        if last is not None and last >= last_closed_session():
+            return None
+        if not force and _time.monotonic() - _last_refresh_try < REFRESH_RETRY_SECONDS:
+            return None
+        _last_refresh_try = _time.monotonic()
+        if last is not None:
+            try:
+                fresh = prov.get_daily_bars("VNINDEX", last + timedelta(days=1), last_closed_session())
+            except Exception as exc:
+                log.warning("Chưa hỏi được nguồn về phiên mới: %s", exc)
+                return None
+            if fresh is None or fresh.empty:
+                return None  # nguồn chưa có phiên mới (chưa cập nhật hoặc ngày nghỉ)
+        try:
+            stats = sync_all(db)
+            store.error = None
+        except Exception as exc:
+            if not store.state.raw:
+                store.error = str(exc)
+            log.error("Tự đồng bộ phiên mới thất bại: %s", exc)
+            return None
+        store.load_from_db(db)
+        calc = recompute_all(db) if store.state.raw else None
+        log.info("Đã nạp phiên mới: %s", {k: stats.get(k) for k in ("bars_added", "fundamentals", "news")})
+        return {"sync": stats, "compute": calc}
+    finally:
+        db.close()
+
+
 def startup(scan_signals: bool = True) -> dict:
     init_db()
     db = SessionLocal()

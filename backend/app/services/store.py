@@ -121,7 +121,7 @@ class MarketStore:
         cur = last4[-1]
         out.update({k: cur.get(k) for k in ("equity", "total_assets", "roe", "roa", "roic", "debt_to_equity", "current_ratio",
                                            "net_margin", "gross_margin", "shares_outstanding", "yoy_profit_growth",
-                                           "yoy_revenue_growth", "nim", "npl_ratio", "casa", "shareholders", "dividend_history")})
+                                           "yoy_revenue_growth", "nim", "npl_ratio", "casa", "is_bank", "shareholders", "dividend_history")})
         # tăng trưởng LN TTM so với TTM trước
         if len(f) >= 8:
             prev4 = sum(x["data"].get("net_profit", 0) or 0 for x in f[-8:-4])

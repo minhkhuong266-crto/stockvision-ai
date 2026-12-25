@@ -231,14 +231,17 @@ def value_invest(a: Arr, i: int, fund: dict, ctx: dict) -> dict | None:
     pe = ctx.get("pe")
     pe_sec = ctx.get("pe_sector_median")
     cheap = pe and pe_sec and pe < pe_sec * 0.8 and (ctx.get("pb") or 9) < 1.5
-    qual = (fund.get("roe") or 0) > 0.12 and (fund.get("operating_cash_flow") or 0) > 0
+    # Nguồn không có số liệu dòng tiền (None): không kiểm được điều kiện này -> bỏ qua nó và nói rõ trong lý do, không ghi "dương".
+    ocf = fund.get("operating_cash_flow")
+    qual = (fund.get("roe") or 0) > 0.12 and (ocf is None or ocf > 0)
     bottoming = np.nanmin(a.rsi[i - 15:i]) < 35 and a.rsi[i] > 45 and a.close[i] > a.ma20[i]
     if cheap and qual and bottoming:
         entry = a.close[i]
         stop = np.min(a.low[i - 15:i + 1]) * 0.97
+        ocf_text = "chưa kiểm được dòng tiền KD (nguồn không có số liệu)" if ocf is None else "dòng tiền KD dương"
         return {"strategy": "value", "kind": "buy", "entry_low": round(entry * 0.97, 0), "entry_high": round(entry * 1.02, 0), "stop": stop,
-                "target1": entry * 1.15, "target2": entry * 1.30, "horizon": "60–250 phiên", "strength": 0.5,
-                "reasons": [f"P/E {pe:.1f} thấp hơn trung vị ngành {pe_sec:.1f}", f"P/B {ctx.get('pb')}, ROE {fund.get('roe', 0) * 100:.0f}%, dòng tiền KD dương", "Giá có dấu hiệu tạo đáy và vượt MA20"]}
+                "target1": entry * 1.15, "target2": entry * 1.30, "horizon": "60–250 phiên", "strength": 0.5 if ocf is not None else 0.4,
+                "reasons": [f"P/E {pe:.1f} thấp hơn trung vị ngành {pe_sec:.1f}", f"P/B {ctx.get('pb')}, ROE {fund.get('roe', 0) * 100:.0f}%, {ocf_text}", "Giá có dấu hiệu tạo đáy và vượt MA20"]}
     return None
 
 

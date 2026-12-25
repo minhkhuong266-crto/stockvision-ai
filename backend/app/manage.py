@@ -2,7 +2,7 @@
 
     python -m app.manage make-admin ban@example.com   # cấp quyền quản trị cho tài khoản đã đăng ký
     python -m app.manage list-users                   # liệt kê tài khoản
-    python -m app.manage check-data [MÃ]              # thử khóa nguồn dữ liệu thật từng bước (mặc định mã FPT)
+    python -m app.manage check-data [MÃ] [NGUỒN]      # thử nguồn dữ liệu thật từng bước (mặc định mã FPT)
 
 Dùng cùng cấu hình với máy chủ: backend/.env, cộng tệp trong biến môi trường SV_ENV_FILE nếu có
 (scripts/start-public-server.ps1 đặt biến này thành backend/.env.production).
@@ -10,8 +10,10 @@ Dùng cùng cấu hình với máy chủ: backend/.env, cộng tệp trong biế
 make-admin: cần vì khi chưa cấu hình SMTP, email không được xác thực nên ADMIN_EMAILS không tự cấp quyền
 (nếu tự cấp thì ai đăng ký trước bằng email đó sẽ chiếm quyền quản trị).
 
-check-data: gọi thẳng adapter vnstock dù DATA_PROVIDER đang là gì, chỉ đọc, không ghi vào cơ sở dữ liệu và
-không in giá trị khóa. Dùng để biết khóa đã dùng được chưa trước khi chuyển ứng dụng sang dữ liệu thật.
+check-data: gọi thẳng adapter dữ liệu thật dù DATA_PROVIDER đang là gì, chỉ đọc, không ghi vào cơ sở dữ liệu và
+không in giá trị khóa. NGUỒN là `public` (nguồn công khai, không cần khóa) hoặc `vnstock` (cần khóa Open API);
+bỏ trống thì lấy theo DATA_PROVIDER, còn nếu đang là demo thì thử `public`. Dùng để biết nguồn đã dùng được chưa
+trước khi chuyển ứng dụng sang dữ liệu thật.
 """
 from __future__ import annotations
 
@@ -43,29 +45,46 @@ def _vn(x: float, digits: int = 0) -> str:
     return f"{x:,.{digits}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-def check_data(provider=None, ticker: str = "FPT", out=print) -> int:
+def _real_provider(source: str | None, out):
+    """Tạo adapter dữ liệu thật theo tên nguồn và in dòng cấu hình. Trả None nếu tên nguồn sai hoặc khởi tạo lỗi."""
+    from .config import get_settings
+
+    s = get_settings()
+    name = (source or s.data_provider).strip().lower()
+    name = "public" if name == "demo" else name
+    try:
+        if name == "public":
+            from .providers.public_provider import PublicProvider
+
+            out("1. Cấu hình      nguồn công khai, không cần khóa (giá: DNSE Entrade · khối ngoại, báo cáo tài chính: CafeF)")
+            return PublicProvider()
+        if name == "vnstock":
+            from .providers import vnstock_provider as vp
+
+            vp._load_env_keys()
+            src, fsrc = s.vnstock_source.lower(), s.vnstock_fundamental_source.lower()
+            out(f"1. Cấu hình      vnstock · nguồn giá: {src} · nguồn báo cáo tài chính: {fsrc}")
+            for var in dict.fromkeys(vp.KEY_VARS.get(src, []) + vp.KEY_VARS.get(fsrc, [])):
+                state = "đã điền" if os.environ.get(var) else "chưa thấy trong backend/.env (bỏ qua nếu đã lưu bằng `vnstock keys set`)"
+                out(f"   {var}: {state}")
+            return vp.VnstockProvider()
+        out(f"1. Cấu hình      LỖI – không có nguồn {name!r}; dùng `public` hoặc `vnstock`")
+    except Exception as exc:
+        out(f"   LỖI khởi tạo – {_reason(exc)}")
+    return None
+
+
+def check_data(provider=None, ticker: str = "FPT", out=print, source: str | None = None) -> int:
     """Thử nguồn dữ liệu thật từng bước. Trả 0 khi phần bắt buộc (chỉ số + cổ phiếu, đúng đơn vị) đạt, ngược lại 1.
 
-    `provider` để trống thì dùng adapter vnstock theo cấu hình; kiểm thử truyền vào một provider giả.
+    `provider` để trống thì tạo adapter theo `source` (public | vnstock) hoặc theo cấu hình; kiểm thử truyền vào một provider giả.
     """
     ticker = ticker.strip().upper()
     today = date.today()
     out("Thử nguồn dữ liệu thật – chỉ đọc, không ghi gì vào cơ sở dữ liệu, không in giá trị khóa.")
     if provider is None:
-        from .config import get_settings
-        from .providers import vnstock_provider as vp
-
-        s = get_settings()
-        vp._load_env_keys()
-        src, fsrc = s.vnstock_source.lower(), s.vnstock_fundamental_source.lower()
-        out(f"1. Cấu hình      nguồn giá: {src} · nguồn báo cáo tài chính: {fsrc}")
-        for name in dict.fromkeys(vp.KEY_VARS.get(src, []) + vp.KEY_VARS.get(fsrc, [])):
-            state = "đã điền" if os.environ.get(name) else "chưa thấy trong backend/.env (bỏ qua nếu đã lưu bằng `vnstock keys set`)"
-            out(f"   {name}: {state}")
-        try:
-            provider = vp.VnstockProvider()
-        except Exception as exc:
-            out(f"   LỖI khởi tạo – {_reason(exc)}")
+        provider = _real_provider(source, out)
+        if provider is None:
             out("Kết luận: chưa dùng được.")
             return 1
 
@@ -110,7 +129,7 @@ def check_data(provider=None, ticker: str = "FPT", out=print) -> int:
     try:
         funds = provider.get_fundamentals(ticker)
         if funds:
-            keys = ", ".join(sorted(funds[-1]["data"])[:8])
+            keys = ", ".join(sorted(k for k, v in funds[-1]["data"].items() if v is not None)[:8])
             out(f"6. Báo cáo TC    CÓ – {len(funds)} quý, mới nhất {funds[-1]['period']} ({keys}…)")
         else:
             out("6. Báo cáo TC    KHÔNG CÓ – nguồn trả về rỗng")
@@ -118,7 +137,7 @@ def check_data(provider=None, ticker: str = "FPT", out=print) -> int:
         out(f"6. Báo cáo TC    KHÔNG CÓ – {_reason(exc)}")
 
     if ok:
-        out("Kết luận: khóa dùng được cho dữ liệu giá. Mục 4–6 không bắt buộc; thiếu mục nào thì màn hình tương ứng thiếu số liệu.")
+        out("Kết luận: nguồn dùng được cho dữ liệu giá. Mục 4–6 không bắt buộc; thiếu mục nào thì màn hình tương ứng thiếu số liệu.")
         return 0
     out("Kết luận: chưa dùng được – xem dòng LỖI/SAI ĐƠN VỊ/DỮ LIỆU CŨ ở trên.")
     return 1
@@ -140,12 +159,15 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")  # cửa sổ lệnh Windows không mặc định UTF-8
-    want = {"make-admin": (2, 2), "list-users": (1, 1), "check-data": (1, 2)}.get(args[0] if args else "")
+    want = {"make-admin": (2, 2), "list-users": (1, 1), "check-data": (1, 3)}.get(args[0] if args else "")
     if want is None or not want[0] <= len(args) <= want[1]:
         print(__doc__)
         return 2
     if args[0] == "check-data":
-        return check_data(ticker=args[1] if len(args) == 2 else "FPT")
+        # Tên nguồn có thể đứng ở bất kỳ vị trí nào sau lệnh: `check-data public`, `check-data VCB vnstock`...
+        sources = [a.lower() for a in args[1:] if a.lower() in ("public", "vnstock")]
+        tickers = [a for a in args[1:] if a.lower() not in ("public", "vnstock")]
+        return check_data(ticker=tickers[0] if tickers else "FPT", source=sources[0] if sources else None)
 
     from .database import SessionLocal
 

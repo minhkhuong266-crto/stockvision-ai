@@ -5,7 +5,9 @@
 Ứng dụng web phân tích, dự báo và hỗ trợ ra quyết định đầu tư chứng khoán Việt Nam, xây dựng theo đặc tả `StockVision_AI.docx`.
 Hệ thống gồm **backend FastAPI** (thu thập dữ liệu, 14 chiến lược, 11 loại tín hiệu, xếp hạng, radar, định giá, backtest, quản trị vốn, trợ lý AI) và **frontend Next.js** (20 màn hình tiếng Việt, giao diện tối, PWA).
 
-**Trạng thái dữ liệu:** mặc định chạy ở chế độ **DEMO** với dữ liệu *mô phỏng* (nhãn DEMO hiển thị ở mọi màn hình). Dữ liệu thật đi qua **vnstock thế hệ 6** và cần khóa Open API của một công ty chứng khoán (SSI/DNSE/TCBS/FHSC) do bạn tự đăng ký; xem [docs/ket-noi-du-lieu-thuc.md](docs/ket-noi-du-lieu-thuc.md).
+**Trạng thái dữ liệu:** mặc định chạy ở chế độ **DEMO** với dữ liệu *mô phỏng* (nhãn DEMO hiển thị ở mọi màn hình). Có hai đường tới dữ liệu thật, xem [docs/ket-noi-du-lieu-thuc.md](docs/ket-noi-du-lieu-thuc.md):
+- `DATA_PROVIDER=public` – nguồn công khai, **không cần khóa** (giá từ biểu đồ DNSE Entrade; khối ngoại, báo cáo tài chính, tin từ CafeF). Dữ liệu cuối ngày, không chính thức, có thể bị đổi hoặc chặn, chỉ nên dùng cá nhân. Đã chạy trên dữ liệu thật ngày 25/12/2026.
+- `DATA_PROVIDER=vnstock` – **vnstock thế hệ 6**, cần khóa Open API của một công ty chứng khoán (SSI/DNSE/TCBS/FHSC) do bạn tự đăng ký. Chưa thử được trên dữ liệu thật vì chưa có khóa.
 
 ---
 
@@ -37,7 +39,7 @@ stockvision-ai/
 │   │   ├── models.py     # 20 bảng CSDL
 │   │   └── main.py
 │   ├── alembic/          # migration CSDL
-│   ├── tests/            # pytest (60 kiểm thử)
+│   ├── tests/            # pytest (84 kiểm thử)
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/             # Next.js 16 + React 19 + Tailwind 4 + Lightweight Charts + ECharts
@@ -124,7 +126,7 @@ Tài khoản được tạo tự động khi khởi động lần đầu và **c
 ```powershell
 cd backend; .\.venv\Scripts\Activate.ps1; pytest
 ```
-Kết quả gần nhất: **60/60 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
+Kết quả gần nhất: **84/84 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
 Frontend: `npm run typecheck`, `npx eslint src scripts`, `npm run build` (máy chủ Next) hoặc `npm run build:pages` (bản tĩnh cho GitHub Pages), và kiểm thử thủ công theo kịch bản trong báo cáo.
 
 ## 6. Tài liệu bàn giao
@@ -136,7 +138,7 @@ Frontend: `npm run typecheck`, `npx eslint src scripts`, `npm run build` (máy c
 | [docs/tai-khoan.md](docs/tai-khoan.md) | Hệ thống tài khoản: tính năng, cấu hình email/Google, thiết kế bảo mật |
 | [docs/huong-dan-su-dung.md](docs/huong-dan-su-dung.md) | Hướng dẫn sử dụng tiếng Việt cho từng màn hình || [docs/thuat-toan.md](docs/thuat-toan.md) | Mô tả thuật toán: Market Health, chu kỳ, dự báo, Rating, Radar, tín hiệu, định giá, rủi ro, backtest |
 | [docs/api.md](docs/api.md) | Tài liệu API (REST + WebSocket) |
-| [docs/ket-noi-du-lieu-thuc.md](docs/ket-noi-du-lieu-thuc.md) | Kết nối dữ liệu thật (vnstock / API nhà cung cấp) |
+| [docs/ket-noi-du-lieu-thuc.md](docs/ket-noi-du-lieu-thuc.md) | Kết nối dữ liệu thật (nguồn công khai không cần khóa / vnstock / API nhà cung cấp) |
 | [docs/doi-nha-cung-cap-ai.md](docs/doi-nha-cung-cap-ai.md) | Đổi nhà cung cấp mô hình ngôn ngữ (Anthropic / OpenAI / tương thích OpenAI / cục bộ) |
 | [docs/trien-khai-vps.md](docs/trien-khai-vps.md) | Triển khai lên VPS với Docker, HTTPS, tên miền |
 | [docs/sao-luu-phuc-hoi.md](docs/sao-luu-phuc-hoi.md) | Sao lưu và phục hồi dữ liệu |
