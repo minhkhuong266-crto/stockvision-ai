@@ -22,6 +22,7 @@ Adapter `backend/app/providers/public_provider.py`. Không cần cài thêm gì 
 |---|---|
 | Nến ngày và nến 1 phút của cổ phiếu, chỉ số, hợp đồng VN30F1M | Biểu đồ của DNSE Entrade (`services.entrade.com.vn/chart-api`) |
 | Khối ngoại mua/bán ròng theo phiên | CafeF (`cafef.vn/du-lieu/Ajax/PageNew`) |
+| Giá trị giao dịch theo phiên của chỉ số (khớp lệnh + thỏa thuận) | CafeF (lịch sử giá chỉ số, khoảng một năm gần nhất) |
 | Báo cáo tài chính 12 quý gần nhất (kết quả kinh doanh + cân đối kế toán rút gọn) | CafeF |
 | Số cổ phiếu lưu hành, sàn niêm yết hiện tại | CafeF |
 | Tin công bố của doanh nghiệp (tiêu đề, tóm tắt, đường dẫn về bài gốc) | CafeF |
@@ -29,7 +30,7 @@ Adapter `backend/app/providers/public_provider.py`. Không cần cài thêm gì 
 ### 1.2 Điều cần biết trước
 - Đây là những địa chỉ mà **chính trang web của họ gọi**, không phải API có tài liệu hay cam kết. Nguồn có thể đổi định dạng hoặc chặn truy cập bất cứ lúc nào. Khi đó ứng dụng **báo lỗi nguồn và giữ dữ liệu cũ**, không bao giờ rơi về dữ liệu mô phỏng.
 - Không nguồn nào ở đây công bố điều khoản cho phép phát lại dữ liệu cho người khác → **chỉ nên dùng cá nhân**. Máy chủ mở ra Internet nên đặt `ALLOW_REGISTRATION=false` (đóng đăng ký tài khoản mới, tài khoản đã có vẫn dùng bình thường).
-- Adapter gọi thưa và không giả làm trình duyệt: nghỉ giữa các lượt gọi, thử lại có giãn cách, tạm ngừng 90 giây với máy chủ đang lỗi. Đo ngày 25/12/2026: lần nạp đầu khoảng 500 lượt gọi trong 2,5 phút; mỗi ngày sau đó khoảng 400 lượt. VNDirect và TCBS chặn truy cập tự động nên không dùng.
+- Adapter gọi thưa và không giả làm trình duyệt: nghỉ giữa các lượt gọi, thử lại có giãn cách, tạm ngừng 90 giây với máy chủ đang lỗi. Đo ngày 25/12/2026: lần nạp đầu khoảng 500 lượt gọi trong 2,5 phút; mỗi ngày sau đó khoảng 450 lượt. VNDirect và TCBS chặn truy cập tự động nên không dùng.
 - **Chỉ có dữ liệu cuối ngày**: nến ngày của hôm nay chỉ được lưu sau 15:00. Trong giờ giao dịch ứng dụng hiển thị phiên liền trước.
 
 ### 1.3 Thử nguồn trước khi chuyển ứng dụng
@@ -48,11 +49,15 @@ Dòng 2 (VN-Index) và 3 (cổ phiếu, kiểm luôn đơn vị giá và độ m
 
 ### 1.5 Giới hạn (đo ngày 25/12/2026 – ghi rõ để không hiểu nhầm)
 - **Không có**: dòng tiền kinh doanh, dòng tiền tự do, cổ tức, NIM/nợ xấu/CASA của ngân hàng, cơ cấu cổ đông, giao dịch tự doanh. Hệ quả: các ô này để trống; định giá DCF và chiết khấu cổ tức ghi "Không áp dụng"; điểm chất lượng chấm mức trung tính cho phần dòng tiền và ghi "chưa có số liệu dòng tiền KD"; chiến lược cổ tức không phát tín hiệu; chiến lược giá trị bỏ điều kiện dòng tiền và nói rõ trong lý do; bộ lọc "Dòng tiền kinh doanh tốt" và "Trả cổ tức cao" trả về rỗng.
+- **Giá trị giao dịch (GTGD)**: nguồn giá chỉ cho khối lượng.
+  - Cổ phiếu: GTGD = khối lượng khớp lệnh × giá đóng cửa – xấp xỉ, lệch vài phần trăm so với số của sở và không gồm giao dịch thỏa thuận (FPT 24/12/2026: 339 tỷ so với 350 tỷ khớp lệnh thật).
+  - Chỉ số: số thật của CafeF cho khoảng một năm gần nhất (VN-Index 24/12/2026: 13,06 nghìn tỷ). Phiên cũ hơn, phiên CafeF để trống và phiên vừa đóng cửa mà CafeF chưa kịp cập nhật là **số ước lượng** (khối lượng × điểm chỉ số × hệ số đo từ các phiên có số thật), được thay bằng số thật ở lần đồng bộ sau.
+  - VN30F1M: số hợp đồng × điểm × 100.000 đ.
 - **Nợ/Vốn chủ** tính bằng tổng nợ phải trả (nguồn không tách nợ vay) nên cao hơn tỷ lệ nợ vay thông thường.
 - **Tổng tài sản** của nguồn sai với nhiều mã (nhỏ hơn cả vốn chủ) → adapter dùng nợ phải trả + vốn chủ.
 - **Ngày công bố báo cáo** nguồn không cho → ước lượng cuối quý + 30 ngày. **EPS từng quý** tính theo số cổ phiếu lưu hành hiện tại.
 - **Chỉ số**: có VNINDEX, VN30, HNXINDEX, UPCOM, VN100, VN30F1M; không có VNMID, VNSML. VN100 chỉ có khoảng 330 phiên, UPCoM thiếu khoảng 200 phiên trong 3 năm.
-- **Giá điều chỉnh**: chuỗi 3 năm của 62 mã không có phiên nào nhảy quá 16% nên nhiều khả năng đã điều chỉnh chia tách/cổ tức, nhưng nguồn không công bố cách điều chỉnh. Mỗi lần đồng bộ, hệ thống tải lại 7 ngày cuối đã lưu và so với nguồn: giá đóng cửa lệch quá 0,2% nghĩa là nguồn đã điều chỉnh lại quá khứ → **nạp lại toàn bộ lịch sử giá của mã đó** (nếu không, chuỗi cũ nối với nến mới sẽ tạo một phiên "sụt giá" giả và tín hiệu sai). Tín hiệu và lịch sử điểm đã ghi trước đó của mã không được tính lại.
+- **Giá điều chỉnh**: chuỗi 3 năm của 62 mã không có phiên nào nhảy quá 16% nên nhiều khả năng đã điều chỉnh chia tách/cổ tức, nhưng nguồn không công bố cách điều chỉnh. Mỗi lần đồng bộ, hệ thống tải lại 7 ngày cuối đã lưu và so với nguồn: giá đóng cửa lệch quá 0,2% (hoặc giá trị giao dịch lệch quá 2 lần) nghĩa là nguồn đã điều chỉnh lại quá khứ → **nạp lại toàn bộ lịch sử giá của mã đó** (nếu không, chuỗi cũ nối với nến mới sẽ tạo một phiên "sụt giá" giả và tín hiệu sai). Tín hiệu và lịch sử điểm đã ghi trước đó của mã không được tính lại.
 - **Số liệu công bố muộn**: cũng nhờ bước tải lại 7 ngày cuối, khối ngoại của phiên mới nhất (nếu lúc nạp nguồn chưa có, đang lưu 0) được bù ở lần đồng bộ kế tiếp – tức là có thể trễ tới một ngày. Chưa đo được CafeF công bố khối ngoại sớm hay muộn hơn lúc DNSE có nến ngày.
 - **Ngày nghỉ lễ**: hệ thống không có lịch nghỉ; ngày lễ rơi vào thứ Hai–thứ Sáu sẽ hiện "dữ liệu trễ" cho tới phiên kế tiếp.
 - Phiên mà một sàn không có giao dịch (ví dụ HNX ngày 24/12/2026 trên cả hai nguồn) thì các mã sàn đó dừng ở phiên trước.

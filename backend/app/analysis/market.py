@@ -73,7 +73,8 @@ def compute_health(store: MarketStore, sector_table: pd.DataFrame | None, weight
     mf = _clip(50 + (r["cmf"] * 150 if not np.isnan(r["cmf"]) else 0) + ((r["mfi"] - 50) * 0.6 if not np.isnan(r["mfi"]) else 0)
                + np.sign(idx["foreign_net"].iloc[i - 4:i + 1 if i != -1 else None].sum()) * 8)
     # 4) Thanh khoản so với trung bình 20 phiên
-    liq_ratio = idx["value"].iloc[i] / idx["val_ma20"].iloc[i] if not np.isnan(idx["val_ma20"].iloc[i]) else 1
+    val_ma20 = idx["val_ma20"].iloc[i]
+    liq_ratio = idx["value"].iloc[i] / val_ma20 if not np.isnan(val_ma20) and val_ma20 > 0 else 1   # chưa có số -> trung tính
     liq = _clip(50 + (liq_ratio - 1) * 120)
     # 5) Sức mạnh nhóm ngành: trung bình top 5 ngành theo điểm
     sec = _clip(float(sector_table["score"].head(5).mean())) if sector_table is not None and len(sector_table) else 50

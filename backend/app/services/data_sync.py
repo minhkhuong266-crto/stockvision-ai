@@ -164,6 +164,7 @@ def _reconcile_recent(db: Session, prov, ticker: str, df, last: date, start_defa
 
     - Giá đóng cửa lệch quá ngưỡng: nguồn đã điều chỉnh lại giá quá khứ (cổ tức, chia tách). Giữ chuỗi cũ nối với nến
       mới sẽ tạo một phiên "sụt giá" giả -> nạp lại toàn bộ lịch sử của mã. Tải lại không được thì giữ nguyên dữ liệu cũ.
+      Giá trị giao dịch lệch quá 2 lần (đổi thang đo) cũng xử lý như vậy, nếu không thanh khoản so với trung bình sẽ sai.
     - Lệch nhỏ: cập nhật theo nguồn (nến lưu lúc nguồn chưa chốt xong). Khối ngoại công bố muộn (đang lưu 0) được bù;
       nguồn trả 0 thì không ghi đè số đã có.
     """
@@ -171,7 +172,12 @@ def _reconcile_recent(db: Session, prov, ticker: str, df, last: date, start_defa
     overlap = df[df["date"] <= last]
     stored = {b.date: b for b in db.scalars(select(PriceBar).where(PriceBar.ticker == ticker, PriceBar.date >= overlap["date"].min())).all()} if len(overlap) else {}
     pairs = [(stored[r.date], r) for r in overlap.itertuples(index=False) if r.date in stored]
-    if any(b.close and abs(float(r.close) / b.close - 1) > REBASE_TOLERANCE for b, r in pairs):
+
+    def rescaled(old: float, new: float) -> bool:
+        """Giá trị giao dịch của cùng một phiên lệch quá 2 lần: thang đo ở nguồn/adapter đã đổi, không phải sửa số lẻ."""
+        return old > 0 and new > 0 and not 0.5 <= new / old <= 2.0
+
+    if any((b.close and abs(float(r.close) / b.close - 1) > REBASE_TOLERANCE) or rescaled(b.value or 0.0, float(getattr(r, "value", 0) or 0)) for b, r in pairs):
         try:
             full = prov.get_daily_bars(ticker, start_default, end)
         except Exception as exc:
@@ -182,7 +188,7 @@ def _reconcile_recent(db: Session, prov, ticker: str, df, last: date, start_defa
             return None
         db.execute(delete(PriceBar).where(PriceBar.ticker == ticker))
         stats.setdefault("rebased", []).append(ticker)
-        log.warning("%s: nguồn đã điều chỉnh lại giá quá khứ -> nạp lại toàn bộ lịch sử giá của mã.", ticker)
+        log.warning("%s: số liệu quá khứ ở nguồn đã đổi (điều chỉnh giá hoặc đổi thang đo giá trị) -> nạp lại toàn bộ lịch sử giá của mã.", ticker)
         return full.drop_duplicates(subset=["date"]).sort_values("date")
     for b, r in pairs:
         new = {c: float(getattr(r, c)) for c in ("open", "high", "low", "close", "volume")}

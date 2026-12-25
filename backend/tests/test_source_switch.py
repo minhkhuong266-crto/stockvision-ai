@@ -19,8 +19,8 @@ from app.services import data_sync
 class FakeReal(DataProvider):
     name, mode = "fake-real", "REAL"
 
-    def __init__(self, fail: bool = False, close: float = 10.5, foreign: float = 5.0, fail_history: bool = False, latest: int = 1):
-        self.fail, self.close, self.foreign, self.fail_history = fail, close, foreign, fail_history
+    def __init__(self, fail: bool = False, close: float = 10.5, foreign: float = 5.0, fail_history: bool = False, latest: int = 1, value_scale: float = 1.0):
+        self.fail, self.close, self.foreign, self.fail_history, self.value_scale = fail, close, foreign, fail_history, value_scale
         self.latest = latest  # nến mới nhất nguồn đang có: hôm nay trừ từng này ngày
         self.calls = 0
 
@@ -33,7 +33,7 @@ class FakeReal(DataProvider):
             raise RuntimeError("nguồn không trả lời")
         days = [d for d in (date.today() - timedelta(days=i) for i in range(self.latest + 5, self.latest - 1, -1)) if start <= d <= end]
         return pd.DataFrame({"date": days, "open": 10.0, "high": 11.0, "low": 9.0, "close": self.close, "volume": 1000.0,
-                             "value": 1000.0 * self.close, "foreign_net": self.foreign})
+                             "value": 1000.0 * self.close * self.value_scale, "foreign_net": self.foreign})
 
     def get_intraday(self, ticker, session_date):
         return pd.DataFrame()
@@ -121,6 +121,13 @@ def test_readjusted_history_is_reloaded_whole_or_left_untouched(db, monkeypatch)
     stats = _sync_with(db, monkeypatch, close=8.0, fail_history=True)
     assert "rebased" not in stats and stats["bars_added"] == 0 and len(stats["warnings"]) == 2 and "điều chỉnh lại giá" in stats["warnings"][0]
     assert _count(db, PriceBar) == 12 and set(db.scalars(select(PriceBar.close)).all()) == {9.0}
+    # Giá không đổi nhưng giá trị giao dịch đổi thang đo (vd. chỉ số: từ khối lượng × điểm sang tiền thật) -> cũng nạp lại cả chuỗi,
+    # nếu không trung bình 20 phiên sẽ trộn hai thang đo; lệch nhỏ (10%) thì chỉ sửa tại chỗ
+    stats = _sync_with(db, monkeypatch, close=9.0, value_scale=12.0)
+    assert stats["rebased"] == ["VNINDEX", "AAA"] and set(db.scalars(select(PriceBar.value)).all()) == {1000.0 * 9.0 * 12.0}
+    stats = _sync_with(db, monkeypatch, close=9.0, value_scale=13.2)
+    assert "rebased" not in stats and stats["bars_updated"] == 12
+    assert db.scalars(select(PriceBar.value)).all() == [pytest.approx(1000.0 * 9.0 * 13.2)] * 12
 
 
 def test_background_refresh_loads_a_new_session_once_the_source_has_it(monkeypatch):

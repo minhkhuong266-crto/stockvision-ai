@@ -48,6 +48,14 @@ INDEX_MAP = {
 }
 EXCHANGE_CODES = {1: "HOSE", 2: "HNX", 9: "UPCOM"}  # trường CenterId của CafeF
 
+# Giá trị giao dịch của chỉ số: biểu đồ Entrade chỉ có khối lượng (khối lượng × điểm số không phải là tiền). Số thật – khớp lệnh
+# + thỏa thuận theo phiên – lấy từ lịch sử giá của CafeF (khoảng một năm gần nhất). Phiên CafeF không có số (cũ hơn, bị trống,
+# chưa cập nhật) được ước lượng = khối lượng × điểm chỉ số × hệ số; hệ số là trung vị trên các phiên có số thật, và khi
+# CafeF không trả lời thì dùng hệ số đo ngày 24/12/2026 bên dưới để chuỗi không đổi thang đo.
+INDEX_HISTORY = {"VNINDEX": "VNINDEX", "VN30": "VN30INDEX", "HNXINDEX": "HNX-INDEX", "UPCOM": "UPCOM-INDEX", "VN100": "VN100-INDEX"}
+INDEX_VALUE_FACTOR = {"VNINDEX": 12.1, "VN30": 15.6, "HNXINDEX": 57.7, "UPCOM": 154.0, "VN100": 12.7}
+FUTURES_MULTIPLIER = 100_000.0  # hợp đồng tương lai VN30: 100.000 đồng cho mỗi điểm chỉ số
+
 
 class SourceError(RuntimeError):
     """Nguồn công khai không trả được dữ liệu (mạng, bị chặn, đổi định dạng)."""
@@ -225,11 +233,50 @@ class PublicProvider(DataProvider):
         mult = 1000.0 if kind == "stock" else 1.0
         out = pd.DataFrame({"date": df["date"].values, "open": df["open"].values * mult, "high": df["high"].values * mult,
                             "low": df["low"].values * mult, "close": df["close"].values * mult, "volume": df["volume"].values})
-        out["value"] = out["volume"] * out["close"]
+        out["value"] = out["volume"] * out["close"]   # cổ phiếu: xấp xỉ giá trị khớp lệnh (nguồn giá không cho giá trị giao dịch)
         out["foreign_net"] = 0.0
         if kind == "stock":
             out = self._attach_foreign(ticker.upper(), start, end, out)
+        elif kind == "derivative":
+            out["value"] = out["volume"] * out["close"] * FUTURES_MULTIPLIER
+        else:
+            known, factor = self._index_values(ticker.upper(), int((end - start).days * 5 / 7) + 10)
+            out["value"] = [known.get(d) or v * c * factor for d, v, c in zip(out["date"], out["volume"], out["close"])]
         return out
+
+    def _index_values(self, ticker: str, sessions: int) -> tuple[dict[date, float], float]:
+        """Giá trị giao dịch thật theo phiên của một chỉ số (đồng) từ CafeF, kèm hệ số để ước lượng những phiên không có số."""
+        factor = INDEX_VALUE_FACTOR.get(ticker, 0.0)
+        symbol = INDEX_HISTORY.get(ticker)
+        if not symbol:
+            return {}, factor
+        try:
+            data = self._get(f"{CAFEF}/DataHistory/PriceHistory.ashx", {"Symbol": symbol, "StartDate": "", "EndDate": "", "PageIndex": 1,
+                                                                         "PageSize": min(1000, max(60, sessions))})
+            rows = ((data or {}).get("Data") or {}).get("Data") or []
+        except SourceError as exc:
+            self._warn_once("index_value", f"Không lấy được giá trị giao dịch của chỉ số từ CafeF ({exc}); dùng số ước lượng từ khối lượng.")
+            return {}, factor
+        known: dict[date, float] = {}
+        ratios: list[float] = []
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            try:
+                day = datetime.strptime(str(r.get("Ngay")), "%d/%m/%Y").date()
+            except ValueError:
+                continue
+            matched = _num(r.get("GiaTriKhopLenh")) or 0.0   # tỷ đồng; 0 = nguồn để trống phiên này
+            if matched <= 0:
+                continue
+            known[day] = (matched + (_num(r.get("GtThoaThuan")) or 0.0)) * 1e9
+            volume = (_num(r.get("KhoiLuongKhopLenh")) or 0.0) + (_num(r.get("KLThoaThuan")) or 0.0)
+            close = _num(r.get("GiaDongCua")) or 0.0
+            if volume > 0 and close > 0:
+                ratios.append(known[day] / (volume * close))
+        if len(ratios) >= 5:
+            factor = float(pd.Series(ratios).median())
+        return known, factor
 
     def _attach_foreign(self, symbol: str, start: date, end: date, out: pd.DataFrame) -> pd.DataFrame:
         """Giá trị mua ròng của khối ngoại theo phiên (đồng) từ CafeF. Lỗi -> giữ 0 và cảnh báo một lần."""

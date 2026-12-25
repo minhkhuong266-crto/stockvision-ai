@@ -39,7 +39,7 @@ stockvision-ai/
 │   │   ├── models.py     # 20 bảng CSDL
 │   │   └── main.py
 │   ├── alembic/          # migration CSDL
-│   ├── tests/            # pytest (84 kiểm thử)
+│   ├── tests/            # pytest (85 kiểm thử)
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/             # Next.js 16 + React 19 + Tailwind 4 + Lightweight Charts + ECharts
@@ -126,7 +126,7 @@ Tài khoản được tạo tự động khi khởi động lần đầu và **c
 ```powershell
 cd backend; .\.venv\Scripts\Activate.ps1; pytest
 ```
-Kết quả gần nhất: **84/84 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
+Kết quả gần nhất: **85/85 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
 Frontend: `npm run typecheck`, `npx eslint src scripts`, `npm run build` (máy chủ Next) hoặc `npm run build:pages` (bản tĩnh cho GitHub Pages), và kiểm thử thủ công theo kịch bản trong báo cáo.
 
 ## 6. Tài liệu bàn giao

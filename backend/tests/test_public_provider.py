@@ -58,6 +58,13 @@ class FakeWeb:
                 {"Symbol": q["Symbol"], "TradeDate": _ms(2026, 12, 24), "NetValue": 43686185000, "NetVolume": 935100},
                 {"Symbol": q["Symbol"], "TradeDate": _ms(2026, 12, 23), "NetValue": -10110630000, "NetVolume": -213500},
                 {"Symbol": q["Symbol"], "TradeDate": _ms(2026, 12, 1), "NetValue": 5e9, "NetVolume": 1}]}})
+        if path.endswith("/DataHistory/PriceHistory.ashx"):
+            # Giá trị giao dịch của chỉ số (tỷ đồng). 23/12: nguồn để trống giá trị (lỗ hổng có thật ở VNINDEX); 22/12 trở về trước: có số.
+            rows = [{"Symbol": q["Symbol"], "Ngay": "24/12/2026", "GiaDongCua": 1571.11, "KhoiLuongKhopLenh": 558352200, "GiaTriKhopLenh": 10409.92, "KLThoaThuan": 126605092, "GtThoaThuan": 2650.02},
+                    {"Symbol": q["Symbol"], "Ngay": "23/12/2026", "GiaDongCua": 1594.53, "KhoiLuongKhopLenh": 506009027, "GiaTriKhopLenh": 0, "KLThoaThuan": 0, "GtThoaThuan": 0}]
+            rows += [{"Symbol": q["Symbol"], "Ngay": f"{d:02d}/12/2026", "GiaDongCua": 1600.0, "KhoiLuongKhopLenh": 5e8, "GiaTriKhopLenh": 9600.0, "KLThoaThuan": 1e8, "GtThoaThuan": 0}
+                     for d in (22, 21, 18, 17, 16)]          # mỗi phiên: 9.600 tỷ / (6e8 cp × 1600 điểm) -> hệ số 10
+            return httpx.Response(200, json={"Data": {"TotalCount": len(rows), "Data": rows}, "Success": True})
         if path.endswith("/CompanyIntro.ashx"):
             # BSR đã chuyển sang HOSE (danh mục tĩnh còn ghi UPCOM); mã lạ -> mã sàn không biết
             return httpx.Response(200, json={"Data": {"Symbol": q["Symbol"], "CenterId": {"BSR": 1, "PVS": 2, "ACV": 9}.get(q["Symbol"], 1 if q["Symbol"] != "TNG" else 77)}})
@@ -140,13 +147,31 @@ def test_index_mapping_points_and_placeholder_bar():
     web = FakeWeb()
     p = _provider(web, AFTER_CLOSE)
     df = p.get_daily_bars("HNXINDEX", date(2026, 12, 1), date(2026, 12, 25))
-    assert web.calls[-1][0].endswith("/ohlcs/index") and web.calls[-1][1]["symbol"] == "HNX"
+    assert web.calls[0][0].endswith("/ohlcs/index") and web.calls[0][1]["symbol"] == "HNX"
+    assert web.calls[1][0].endswith("/PriceHistory.ashx") and web.calls[1][1]["Symbol"] == "HNX-INDEX"
     assert list(df["date"])[-1] == date(2026, 12, 24)            # nến phẳng không khối lượng của hôm nay bị bỏ
     assert df.iloc[-1]["close"] == 1571.11                       # chỉ số giữ nguyên điểm, không nhân 1000
     assert (df["foreign_net"] == 0).all()
     assert not any("GetDataNDTNN" in c[0] for c in web.calls)    # không hỏi khối ngoại cho chỉ số
-    p.get_daily_bars("VN30F1M", date(2026, 12, 1), date(2026, 12, 25))
+    fut = p.get_daily_bars("VN30F1M", date(2026, 12, 1), date(2026, 12, 25))
     assert web.calls[-1][0].endswith("/ohlcs/derivative")
+    assert fut.iloc[2]["value"] == pytest.approx(7456900 * 45.5 * 100_000)   # hợp đồng tương lai: số hợp đồng × điểm × 100.000 đ
+
+
+def test_index_trading_value_is_real_money_not_volume_times_points():
+    """Biểu đồ chỉ cho khối lượng của chỉ số. Giá trị giao dịch phải là tiền thật (CafeF: khớp lệnh + thỏa thuận);
+    phiên CafeF để trống thì ước lượng cùng thang đo; CafeF lỗi thì vẫn cùng thang đo nhờ hệ số dự phòng."""
+    web = FakeWeb()
+    df = _provider(web, AFTER_CLOSE).get_daily_bars("VNINDEX", date(2026, 12, 1), date(2026, 12, 25)).set_index("date")
+    assert df.loc[date(2026, 12, 24), "value"] == pytest.approx((10409.92 + 2650.02) * 1e9)            # số thật, khoảng 13 nghìn tỷ
+    assert df.loc[date(2026, 12, 22), "value"] == pytest.approx(9600e9)
+    # 23/12 nguồn để trống -> khối lượng × điểm × hệ số trung vị (10) đo từ các phiên có số
+    assert df.loc[date(2026, 12, 23), "value"] == pytest.approx(6.5e8 * 1594.53 * 10)
+    assert df.loc[date(2026, 12, 24), "value"] > 10 * 6.7e8 * 1571.11 * 0.9                             # không còn là khối lượng × điểm
+    # CafeF lỗi: không làm hỏng việc tải giá; giá trị ước lượng bằng hệ số dự phòng của chỉ số đó
+    web.fail["PriceHistory"] = 500
+    df = _provider(web, AFTER_CLOSE).get_daily_bars("VNINDEX", date(2026, 12, 1), date(2026, 12, 25)).set_index("date")
+    assert df.loc[date(2026, 12, 24), "value"] == pytest.approx(6.7e8 * 1571.11 * 12.1) and len(df) == 3
 
 
 def test_instruments_use_real_share_count_and_only_supported_indices():
