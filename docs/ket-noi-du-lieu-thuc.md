@@ -49,20 +49,23 @@ vnstock keys check ssi      # gửi một yêu cầu nhẹ để xác nhận kh�
 ```
 Rồi chỉ cần `DATA_PROVIDER=vnstock` và `VNSTOCK_SOURCE=ssi` trong `.env`.
 
-### 1.4 Khởi động và kiểm tra
-Khởi động lại backend. Khi khởi động, `data_sync` **gọi thử nến 14 ngày của VN-Index trước**; nếu thiếu khóa/mất mạng thì:
+### 1.4 Thử khóa trước khi chuyển ứng dụng
+Chạy được ngay cả khi `DATA_PROVIDER` còn là `demo` – lệnh gọi thẳng adapter vnstock, chỉ đọc, không ghi vào cơ sở dữ liệu và không in giá trị khóa:
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m app.manage check-data        # thêm mã ở cuối để thử mã khác, mặc định FPT
+```
+Lệnh in lần lượt: biến khóa nào đã điền, VN-Index 14 ngày, một cổ phiếu 30 ngày (kiểm tra luôn đơn vị giá và độ mới), khối ngoại, nến phút, báo cáo tài chính. Dòng 2 và 3 phải **ĐẠT**; dòng 4–6 không bắt buộc – thiếu mục nào thì màn hình tương ứng thiếu số liệu. Khi chưa có khóa, dòng 2–3 báo `Chưa có khoá: ... code=VNSTOCK_CREDENTIAL_MISSING`.
+
+### 1.5 Khởi động và kiểm tra
+Khi bước 1.4 đạt, đặt `DATA_PROVIDER=vnstock` rồi khởi động lại backend. Khi khởi động, `data_sync` **gọi thử nến 14 ngày của VN-Index trước**; nếu thiếu khóa/mất mạng thì:
 - không xóa dữ liệu cũ, không rơi về dữ liệu mô phỏng;
 - `GET /api/system` và `/api/health` trả `data.error` ghi rõ nguyên nhân (ví dụ `Chưa có khoá: SSI_API_KEY, SSI_API_SECRET ... code=VNSTOCK_CREDENTIAL_MISSING`);
 - Tổng quan và Cài đặt → Hệ thống hiện hộp đỏ "Nguồn dữ liệu thật đang lỗi".
 
 Khi khóa hợp lệ, lần đầu sẽ tải lịch sử giá ngày cho 62 mã trong `providers/universe.py` + 8 chỉ số và BCTC quý (nếu có khóa fhsc); mất vài phút tùy hạn mức nguồn. Các lần sau chỉ tải phần thiếu. Admin có thể bấm **Cài đặt → Quản trị → Đồng bộ dữ liệu**.
 
-Kiểm tra nhanh bằng dòng lệnh (trong `backend/`, đã kích hoạt venv):
-```powershell
-python -c "from datetime import date, timedelta; from app.providers.vnstock_provider import VnstockProvider as P; p=P(); print(p.get_daily_bars('FPT', date.today()-timedelta(days=20), date.today()).tail(3))"
-```
-
-### 1.5 Giới hạn của adapter vnstock 6 (ghi rõ để không hiểu nhầm)
+### 1.6 Giới hạn của adapter vnstock 6 (ghi rõ để không hiểu nhầm)
 - **Khối ngoại ròng theo phiên**: lấy qua `equity(...).foreign_flow(interval="1D")` ở nguồn `dnse`/`fhsc`/`ssi`; nguồn `tcbs` không có → bằng 0.
 - **Nến trong phiên** (`interval=1m`): phụ thuộc nguồn; nếu nguồn không có, Radar dùng nến ngày.
 - **Báo cáo tài chính**: chỉ `fhsc`; adapter dùng bảng `ratio(period="quarter")` (40 chỉ số nguồn tính sẵn). Thiếu khóa fhsc → tab Cơ bản/Định giá thiếu số liệu, log cảnh báo một lần.

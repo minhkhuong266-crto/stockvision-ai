@@ -51,7 +51,8 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - [x] Migration `0002_accounts` + tự nâng cấp CSDL cũ khi khởi động.
 
 ### Kiểm thử và tài liệu
-- [x] 57 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 23 ca cho tài khoản) – đạt 57/57.
+- [x] 60 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 23 ca cho tài khoản, 3 ca cho lệnh thử nguồn dữ liệu) – đạt 60/60.
+- [x] Lệnh `python -m app.manage check-data`: thử khóa nguồn dữ liệu thật từng bước (chỉ số, cổ phiếu, đơn vị giá, khối ngoại, nến phút, BCTC) mà không ghi vào CSDL, không in khóa.
 - [x] Máy chủ công khai trên máy cá nhân: `scripts\start-public-server.ps1` (production + đường hầm Cloudflare, cấu hình và CSDL riêng), công cụ `python -m app.manage make-admin`, lấy IP thật qua `CF-Connecting-IP`.
 - [x] Kiểm thử thủ công giao diện trên trình duyệt (xem `docs/bao-cao-kiem-thu.md`); luồng tài khoản chạy thử ở khung 375×812.
 - [x] 15 tài liệu trong `docs/` + README cài đặt Windows 11.
@@ -99,3 +100,4 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - 2026-12-25 (sáng): máy chủ API công khai trên máy người dùng – cài cloudflared; thêm `scripts/start-public-server.ps1` + `.cmd` (tạo `backend/.env.production` với khóa ký ngẫu nhiên, CSDL riêng `data/stockvision-prod.db`, chạy uvicorn cổng 8010 chỉ nghe nội bộ, mở quick tunnel, tùy chọn `-Publish`/`-Admin`); backend đọc thêm tệp cấu hình qua `SV_ENV_FILE`; `client_ip` ưu tiên `CF-Connecting-IP` (phần đầu `X-Forwarded-For` giả mạo được); thêm `app/manage.py` (cấp quyền quản trị khi chưa có SMTP); thêm BOM cho các tệp `.ps1` để PowerShell 5.1 hiện đúng tiếng Việt. Kiểm thử qua đường hầm: vòng tài khoản đầy đủ + trang GitHub Pages thật tải dữ liệu, không lỗi CORS. pytest 57/57.
 - 2026-12-25 (trưa): người dùng đồng ý gắn địa chỉ máy chủ vào ứng dụng – đặt biến `API_URL` của kho và phát hành lại; ứng dụng tự bỏ địa chỉ nhập tay cũ khi địa chỉ mặc định của bản build đổi (`sv-api-url-base` trong `frontend/src/lib/config.ts`); script nhận `PUBLISH_API_URL=true` trong `.env.production` để bấm đúp cũng tự gắn địa chỉ.
 - 2026-12-25 (trưa, tiếp): người dùng thử trên iPhone thật và báo chạy được – mở link GitHub Pages, ứng dụng tự kết nối máy chủ (không phải nhập địa chỉ), đăng ký tài khoản thành công; CSDL máy chủ có đúng một tài khoản, tạo lúc 11:07 từ iPhone (iOS 18.7) qua đường hầm Cloudflare. Chưa rà từng màn hình trên iPhone.
+- 2026-12-25 (chiều): quay lại phần dữ liệu thật – thêm lệnh `python -m app.manage check-data` để thử khóa từng bước trước khi chuyển ứng dụng (bắt lỗi sai đơn vị giá và dữ liệu cũ, che giá trị khóa trong thông báo lỗi); chạy khi chưa có khóa báo đúng `VNSTOCK_CREDENTIAL_MISSING`. pytest 60/60. Vẫn chờ người dùng lấy khóa Open API.
