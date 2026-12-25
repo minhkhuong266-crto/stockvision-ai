@@ -1,0 +1,131 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/alerts",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "rules": [
+    {
+     "id": 3,
+     "name": "Bộ lọc: Lọc của tôi",
+     "kind": "screen",
+     "ticker": null,
+     "params": {
+      "screen_id": 1
+     },
+     "channels": [
+      "in_app"
+     ],
+     "priority": "normal",
+     "quiet_from": null,
+     "quiet_to": null,
+     "cooldown_minutes": 60,
+     "enabled": true,
+     "last_fired_at": null
+    },
+    {
+     "id": 2,
+     "name": "Thị trường phân phối",
+     "kind": "market_distribution",
+     "ticker": null,
+     "params": {},
+     "channels": [
+      "in_app"
+     ],
+     "priority": "high",
+     "quiet_from": null,
+     "quiet_to": null,
+     "cooldown_minutes": 60,
+     "enabled": true,
+     "last_fired_at": null
+    },
+    {
+     "id": 1,
+     "name": "Tín hiệu mới",
+     "kind": "signal",
+     "ticker": null,
+     "params": {},
+     "channels": [
+      "in_app"
+     ],
+     "priority": "normal",
+     "quiet_from": null,
+     "quiet_to": null,
+     "cooldown_minutes": 60,
+     "enabled": true,
+     "last_fired_at": "2026-12-24T00:48:46.342982"
+    }
+   ],
+   "events": [
+    {
+     "id": 15,
+     "title": "HVN: Quản trị rủi ro – canh_bao_rui_ro",
+     "body": "Giá 5,190; vùng mua 0–0; dừng lỗ 0.",
+     "priority": "normal",
+     "channels_sent": [
+      "in_app"
+     ],
+     "read": false,
+     "created_at": "2026-12-23T17:48:46.357625"
+    },
+    {
+     "id": 14,
+     "title": "SAB: Mean Reversion – Hồi quy về trung bình – mua_tham_do",
+     "body": "Giá 38,850; vùng mua 38,267–39,044; dừng lỗ 36,652.",
+     "priority": "normal",
+     "channels_sent": [
+      "in_app"
+     ],
+     "read": false,
+     "created_at": "2026-12-23T17:48:46.357620"
+    },
+    {
+     "id": 13,
+     "title": "VNM: Pullback – Điều chỉnh trong xu hướng tăng – mua_tham_do",
+     "body": "Giá 80,700; vùng mua 79,096–81,507; dừng lỗ 77,121.",
+     "priority": "normal",
+     "channels_sent": [
+      "in_app"
+     ],
+     "read": false,
+     "created_at": "2026-12-23T17:48:46.357616"
+    },
+    "... (15 phần tử)"
+   ],
+   "kinds": {
+    "price_above": "Giá vượt ngưỡng",
+    "price_below": "Giá giảm dưới ngưỡng",
+    "volume_spike": "Khối lượng đột biến",
+    "signal": "Xuất hiện tín hiệu mua/bán",
+    "stop_hit": "Vi phạm ngưỡng cắt lỗ",
+    "target_hit": "Đạt mục tiêu lợi nhuận",
+    "ai_score_change": "Điểm AI thay đổi mạnh",
+    "sector_flow": "Dòng tiền ngành đảo chiều",
+    "market_distribution": "Thị trường có dấu hiệu phân phối",
+    "news": "Tin tức quan trọng",
+    "screen": "Cổ phiếu mới đáp ứng bộ lọc",
+    "portfolio_risk": "Danh mục vượt giới hạn rủi ro"
+   },
+   "channels": {
+    "in_app": true,
+    "telegram": false,
+    "email": false,
+    "zalo": false,
+    "push": false
+   },
+   "unread": 15
+  }
+ }
+}

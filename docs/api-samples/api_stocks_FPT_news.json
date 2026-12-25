@@ -1,0 +1,54 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/news",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "id": 113,
+    "title": "[DEMO] FPT công bố KQKD 2026Q3: lợi nhuận tăng 23% so với cùng kỳ",
+    "summary": "FPT ghi nhận LNST 2,272 tỷ đồng trong 2026Q3, tăng 23% cùng kỳ. ROE 23.2%. Số liệu mô phỏng DEMO.",
+    "source": "DEMO IR",
+    "url": null,
+    "published_at": "2026-10-20T17:00:00",
+    "tickers": [
+     "FPT"
+    ],
+    "sectors": [
+     "Công nghệ"
+    ],
+    "sentiment": "positive",
+    "impact": 2,
+    "category": "bao_cao_tai_chinh",
+    "analysis": {
+     "sentiment": "positive",
+     "impact": 2,
+     "sectors": [
+      "Công nghệ"
+     ],
+     "tickers": [
+      "FPT"
+     ],
+     "policy_impact": [],
+     "short_term": "Tích cực ngắn hạn: giá có thể phản ứng ngay trong 1–3 phiên.",
+     "long_term": "Ít tác động dài hạn.",
+     "loai": "du_kien",
+     "ghi_chu": "Phân loại bằng từ điển quy tắc; kết quả là nhận định tự động, không phải khuyến nghị."
+    },
+    "is_demo": true
+   }
+  ]
+ }
+}

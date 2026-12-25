@@ -1,0 +1,27 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/reversal",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "type": "phan_phoi",
+    "severity": "medium",
+    "title": "4 phiên phân phối trong 25 phiên",
+    "detail": "Phiên giảm với khối lượng cao hơn phiên trước lặp lại nhiều lần."
+   }
+  ]
+ }
+}

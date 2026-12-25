@@ -1,0 +1,84 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/sectors/waves",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "sector": "Thực phẩm",
+    "score": 62,
+    "phase": "Tích lũy",
+    "criteria_met": 5,
+    "criteria": {
+     "tich_luy_dai": true,
+     "thanh_khoan_tang": false,
+     "suc_manh_tuong_doi_cai_thien": true,
+     "nhieu_ma_vuot_nen": false,
+     "co_phieu_dan_dat_tich_cuc": true,
+     "ty_trong_gtgd_tang": true,
+     "ho_tro_vi_mo": true
+    },
+    "watch": [
+     "MSN",
+     "VNM",
+     "SAB"
+    ],
+    "explanation": "5/7 tiêu chí đạt: tich luy dai, suc manh tuong doi cai thien, co phieu dan dat tich cuc, ty trong gtgd tang, ho tro vi mo"
+   },
+   {
+    "sector": "Cảng biển",
+    "score": 72,
+    "phase": "Đi ngang",
+    "criteria_met": 4,
+    "criteria": {
+     "tich_luy_dai": false,
+     "thanh_khoan_tang": false,
+     "suc_manh_tuong_doi_cai_thien": true,
+     "nhieu_ma_vuot_nen": false,
+     "co_phieu_dan_dat_tich_cuc": true,
+     "ty_trong_gtgd_tang": true,
+     "ho_tro_vi_mo": true
+    },
+    "watch": [
+     "GMD",
+     "VSC"
+    ],
+    "explanation": "4/7 tiêu chí đạt: suc manh tuong doi cai thien, co phieu dan dat tich cuc, ty trong gtgd tang, ho tro vi mo"
+   },
+   {
+    "sector": "Điện",
+    "score": 62,
+    "phase": "Tích lũy",
+    "criteria_met": 4,
+    "criteria": {
+     "tich_luy_dai": true,
+     "thanh_khoan_tang": false,
+     "suc_manh_tuong_doi_cai_thien": true,
+     "nhieu_ma_vuot_nen": false,
+     "co_phieu_dan_dat_tich_cuc": false,
+     "ty_trong_gtgd_tang": true,
+     "ho_tro_vi_mo": true
+    },
+    "watch": [
+     "REE",
+     "NT2",
+     "POW"
+    ],
+    "explanation": "4/7 tiêu chí đạt: tich luy dai, suc manh tuong doi cai thien, ty trong gtgd tang, ho tro vi mo"
+   },
+   "... (5 phần tử)"
+  ]
+ }
+}

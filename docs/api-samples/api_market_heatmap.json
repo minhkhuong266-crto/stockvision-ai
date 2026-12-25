@@ -1,0 +1,150 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/heatmap?period=1d",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "period": "1d",
+   "sectors": [
+    {
+     "sector": "Ngân hàng",
+     "market_cap": 1595818900000000.0,
+     "change_pct": 0.3,
+     "value": 9026635740564.348,
+     "children": [
+      {
+       "ticker": "VCB",
+       "name": "Ngân hàng Ngoại thương",
+       "market_cap": 447678900000000.0,
+       "value": 1114239474803.9304,
+       "change_pct": 0.25,
+       "foreign_net": 53510655170.57666,
+       "ai_score": 56.8,
+       "close": 80100.0,
+       "index_contribution": 0.031
+      },
+      {
+       "ticker": "BID",
+       "name": "Ngân hàng Đầu tư và Phát triển",
+       "market_cap": 424080000000000.0,
+       "value": 1111136040132.2307,
+       "change_pct": -1.85,
+       "foreign_net": 34219270713.92153,
+       "ai_score": 29.8,
+       "close": 74400.0,
+       "index_contribution": -0.216
+      },
+      {
+       "ticker": "TCB",
+       "name": "Ngân hàng Kỹ thương",
+       "market_cap": 281295000000000.0,
+       "value": 5580418278159.278,
+       "change_pct": 3.64,
+       "foreign_net": -160155586554.61734,
+       "ai_score": 71.3,
+       "close": 39900.0,
+       "index_contribution": 0.282
+      },
+      "... (7 phần tử)"
+     ]
+    },
+    {
+     "sector": "Bất động sản",
+     "market_cap": 655091800000000.0,
+     "change_pct": 2.19,
+     "value": 4798192501759.74,
+     "children": [
+      {
+       "ticker": "VHM",
+       "name": "Vinhomes",
+       "market_cap": 340482800000000.0,
+       "value": 1648668709172.5432,
+       "change_pct": 2.49,
+       "foreign_net": 102864789213.26085,
+       "ai_score": 77.9,
+       "close": 78200.0,
+       "index_contribution": 0.233
+      },
+      {
+       "ticker": "VIC",
+       "name": "Vingroup",
+       "market_cap": 257850000000000.0,
+       "value": 2665604971087.123,
+       "change_pct": 1.81,
+       "foreign_net": -66783224434.78014,
+       "ai_score": 63.2,
+       "close": 67500.0,
+       "index_contribution": 0.128
+      },
+      {
+       "ticker": "NLG",
+       "name": "Nam Long",
+       "market_cap": 25487000000000.0,
+       "value": 52490430110.60219,
+       "change_pct": 0.61,
+       "foreign_net": 815020164.331805,
+       "ai_score": 72.6,
+       "close": 66200.0,
+       "index_contribution": 0.004
+      },
+      "... (5 phần tử)"
+     ]
+    },
+    {
+     "sector": "Thực phẩm",
+     "market_cap": 354929550000000.0,
+     "change_pct": 1.35,
+     "value": 4768707242691.907,
+     "children": [
+      {
+       "ticker": "VNM",
+       "name": "Vinamilk",
+       "market_cap": 168663000000000.0,
+       "value": 3202350007028.932,
+       "change_pct": 1.89,
+       "foreign_net": 148704753552.9446,
+       "ai_score": 71.2,
+       "close": 80700.0,
+       "index_contribution": 0.088
+      },
+      {
+       "ticker": "MSN",
+       "name": "Masan",
+       "market_cap": 136422000000000.0,
+       "value": 603297950078.8358,
+       "change_pct": 0.42,
+       "foreign_net": 15334621811.492281,
+       "ai_score": 74.7,
+       "close": 95400.0,
+       "index_contribution": 0.016
+      },
+      {
+       "ticker": "SAB",
+       "name": "Sabeco",
+       "market_cap": 49844550000000.0,
+       "value": 963059285584.139,
+       "change_pct": 2.1,
+       "foreign_net": -22015957137.100197,
+       "ai_score": 45.0,
+       "close": 38850.0,
+       "index_contribution": 0.029
+      }
+     ]
+    },
+    "... (24 phần tử)"
+   ]
+  }
+ }
+}

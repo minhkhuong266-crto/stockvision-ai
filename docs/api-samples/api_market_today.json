@@ -1,0 +1,191 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/today",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "as_of": "2026-12-24",
+   "is_demo": true,
+   "rows": [
+    {
+     "label": "Sức khỏe thị trường",
+     "value": "72/100",
+     "note": "Tăng trưởng mạnh"
+    },
+    {
+     "label": "Xu hướng ngắn hạn",
+     "value": "Đi ngang",
+     "note": ""
+    },
+    {
+     "label": "Xu hướng trung hạn",
+     "value": "Tăng",
+     "note": ""
+    },
+    "... (12 phần tử)"
+   ],
+   "top_lists": [
+    {
+     "key": "manh_nhat",
+     "title": "Mạnh nhất thị trường",
+     "items": [
+      {
+       "ticker": "DXG",
+       "name": "Đất Xanh",
+       "sector": "Bất động sản",
+       "close": 20900.0,
+       "change_pct": 0.97,
+       "ai_score": 76.2,
+       "grade": "B+",
+       "radar_score": 66.0,
+       "smart_money_score": 91.2,
+       "rs20": 23.27,
+       "pe": 16.8,
+       "signal_type": "mua_xac_nhan"
+      },
+      {
+       "ticker": "NVL",
+       "name": "Novaland",
+       "sector": "Bất động sản",
+       "close": 8320.0,
+       "change_pct": 5.45,
+       "ai_score": 78.3,
+       "grade": "B+",
+       "radar_score": 63.6,
+       "smart_money_score": 85.3,
+       "rs20": 22.12,
+       "pe": 11.6,
+       "signal_type": "mua_xac_nhan"
+      },
+      {
+       "ticker": "GVR",
+       "name": "Cao su Việt Nam",
+       "sector": "Cao su",
+       "close": 16500.0,
+       "change_pct": -1.2,
+       "ai_score": 71.4,
+       "grade": "B+",
+       "radar_score": 67.2,
+       "smart_money_score": 72.8,
+       "rs20": 14.25,
+       "pe": 8.7,
+       "signal_type": "mua_xac_nhan"
+      },
+      "... (10 phần tử)"
+     ]
+    },
+    {
+     "key": "chuan_bi_bung_no",
+     "title": "Có dấu hiệu chuẩn bị bùng nổ",
+     "items": [
+      {
+       "ticker": "NT2",
+       "name": "Điện lực Dầu khí Nhơn Trạch 2",
+       "sector": "Điện",
+       "close": 19450.0,
+       "change_pct": 0.78,
+       "ai_score": 68.1,
+       "grade": "B",
+       "radar_score": 72.2,
+       "smart_money_score": 72.3,
+       "rs20": 6.32,
+       "pe": 8.2,
+       "signal_type": "mua_tham_do"
+      },
+      {
+       "ticker": "VHC",
+       "name": "Vĩnh Hoàn",
+       "sector": "Thủy sản",
+       "close": 45250.0,
+       "change_pct": 0.78,
+       "ai_score": 81.6,
+       "grade": "A",
+       "radar_score": 71.7,
+       "smart_money_score": 80.8,
+       "rs20": 8.29,
+       "pe": 9.1,
+       "signal_type": "mua_xac_nhan"
+      },
+      {
+       "ticker": "GEG",
+       "name": "Điện Gia Lai",
+       "sector": "Năng lượng",
+       "close": 14000.0,
+       "change_pct": -0.71,
+       "ai_score": 67.0,
+       "grade": "B",
+       "radar_score": 71.6,
+       "smart_money_score": 84.3,
+       "rs20": 10.41,
+       "pe": 16.6,
+       "signal_type": "mua_xac_nhan"
+      },
+      "... (10 phần tử)"
+     ]
+    },
+    {
+     "key": "thu_hut_dong_tien",
+     "title": "Đang thu hút dòng tiền",
+     "items": [
+      {
+       "ticker": "DXG",
+       "name": "Đất Xanh",
+       "sector": "Bất động sản",
+       "close": 20900.0,
+       "change_pct": 0.97,
+       "ai_score": 76.2,
+       "grade": "B+",
+       "radar_score": 66.0,
+       "smart_money_score": 91.2,
+       "rs20": 23.27,
+       "pe": 16.8,
+       "signal_type": "mua_xac_nhan"
+      },
+      {
+       "ticker": "VHM",
+       "name": "Vinhomes",
+       "sector": "Bất động sản",
+       "close": 78200.0,
+       "change_pct": 2.49,
+       "ai_score": 77.9,
+       "grade": "B+",
+       "radar_score": 70.1,
+       "smart_money_score": 90.8,
+       "rs20": 11.54,
+       "pe": 38.0,
+       "signal_type": "mua_xac_nhan"
+      },
+      {
+       "ticker": "NLG",
+       "name": "Nam Long",
+       "sector": "Bất động sản",
+       "close": 66200.0,
+       "change_pct": 0.61,
+       "ai_score": 72.6,
+       "grade": "B+",
+       "radar_score": 64.6,
+       "smart_money_score": 86.5,
+       "rs20": 12.02,
+       "pe": 26.6,
+       "signal_type": "mua_xac_nhan"
+      },
+      "... (10 phần tử)"
+     ]
+    },
+    "... (5 phần tử)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/signals?days=30",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "items": [
+    {
+     "id": "SV-20261224-VNM-mua_tham_do-pullback",
+     "ticker": "VNM",
+     "signal_type": "mua_tham_do",
+     "signal_name": "Mua thăm dò",
+     "strategy": "pullback",
+     "strategy_name": "Pullback – Điều chỉnh trong xu hướng tăng",
+     "bar_date": "2026-12-24",
+     "created_at": "2026-12-23T17:48:40.773668",
+     "price": 80700.0,
+     "buy_zone": [
+      79096.0,
+      81507.0
+     ],
+     "target1": 87858.0,
+     "target2": 91437.0,
+     "stop_loss": 77121.0,
+     "rr_ratio": 2.0,
+     "expected_return_pct": 8.87,
+     "risk_pct": 4.43,
+     "score": 71.2,
+     "horizon": "5–15 phiên",
+     "explanation": {
+      "strategy_name": "Pullback – Điều chỉnh trong xu hướng tăng",
+      "reasons": [
+       "Xu hướng tăng (MA20 > MA50, MA50 dốc lên)",
+       "Giá điều chỉnh về MA20 với khối lượng cạn kiệt",
+       "Xuất hiện nến tăng xác nhận"
+      ],
+      "warnings": [],
+      "other_strategies": [
+       "Đầu tư tăng trưởng"
+      ],
+      "invalidate": "Tín hiệu mất hiệu lực nếu giá đóng cửa dưới 77,121 đồng.",
+      "market_ok": true,
+      "sector_score": 62.0
+     },
+     "algo_version": "sv-rules-0.1",
+     "status": "open",
+     "closed_at": null,
+     "close_price": null,
+     "result_pct": null,
+     "outcome": null,
+     "history": [
+      {
+       "date": "2026-12-24",
+       "event": "created",
+       "version": "sv-rules-0.1"
+      }
+     ],
+     "name": "Vinamilk",
+     "sector": "Thực phẩm",
+     "close": 80700.0,
+     "change_pct": 1.89,
+     "ai_score": 71.2,
+     "grade": "B+",
+     "sector_score": 62.0
+    },
+    {
+     "id": "SV-20261224-IDC-mua_xac_nhan-breakout",
+     "ticker": "IDC",
+     "signal_type": "mua_xac_nhan",
+     "signal_name": "Mua xác nhận",
+     "strategy": "breakout",
+     "strategy_name": "Breakout – Vượt nền",
+     "bar_date": "2026-12-24",
+     "created_at": "2026-12-23T17:47:50.165617",
+     "price": 46900.0,
+     "buy_zone": [
+      46850.0,
+      47603.0
+     ],
+     "target1": 53102.09194107054,
+     "target2": 57753.66089687344,
+     "stop_loss": 43798.95402946473,
+     "rr_ratio": 2.0,
+     "expected_return_pct": 13.22,
+     "risk_pct": 6.61,
+     "score": 66.3,
+     "horizon": "5–20 phiên",
+     "explanation": {
+      "strategy_name": "Breakout – Vượt nền",
+      "reasons": [
+       "Đóng cửa vượt đỉnh 20 phiên 46,850 sau nền tích lũy chặt",
+       "Khối lượng cao hơn 235% so với trung bình 20 phiên",
+       "Giá nằm trên MA50"
+      ],
+      "warnings": [],
+      "other_strategies": [],
+      "invalidate": "Tín hiệu mất hiệu lực nếu giá đóng cửa dưới 43,799 đồng.",
+      "market_ok": true,
+      "sector_score": 41.0
+     },
+     "algo_version": "sv-rules-0.1",
+     "status": "open",
+     "closed_at": null,
+     "close_price": null,
+     "result_pct": null,
+     "outcome": null,
+     "history": [
+      {
+       "date": "2026-12-24",
+       "event": "created",
+       "version": "sv-rules-0.1"
+      }
+     ],
+     "name": "IDICO",
+     "sector": "BĐS khu công nghiệp",
+     "close": 46900.0,
+     "change_pct": 4.34,
+     "ai_score": 66.3,
+     "grade": "B",
+     "sector_score": 41.0
+    },
+    {
+     "id": "SV-20261224-SZC-mua_xac_nhan-breakout",
+     "ticker": "SZC",
+     "signal_type": "mua_xac_nhan",
+     "signal_name": "Mua xác nhận",
+     "strategy": "breakout",
+     "strategy_name": "Breakout – Vượt nền",
+     "bar_date": "2026-12-24",
+     "created_at": "2026-12-23T17:48:40.773668",
+     "price": 28100.0,
+     "buy_zone": [
+      27200.0,
+      28521.0
+     ],
+     "target1": 31811.321308180908,
+     "target2": 34594.812289316586,
+     "stop_loss": 26244.339345909546,
+     "rr_ratio": 2.0,
+     "expected_return_pct": 13.21,
+     "risk_pct": 6.6,
+     "score": 61.9,
+     "horizon": "5–20 phiên",
+     "explanation": {
+      "strategy_name": "Breakout – Vượt nền",
+      "reasons": [
+       "Đóng cửa vượt đỉnh 20 phiên 27,200 sau nền tích lũy chặt",
+       "Khối lượng cao hơn 548% so với trung bình 20 phiên",
+       "Giá nằm trên MA50"
+      ],
+      "warnings": [],
+      "other_strategies": [
+       "Momentum – Động lượng"
+      ],
+      "invalidate": "Tín hiệu mất hiệu lực nếu giá đóng cửa dưới 26,244 đồng.",
+      "market_ok": true,
+      "sector_score": 41.0
+     },
+     "algo_version": "sv-rules-0.1",
+     "status": "open",
+     "closed_at": null,
+     "close_price": null,
+     "result_pct": null,
+     "outcome": null,
+     "history": [
+      {
+       "date": "2026-12-24",
+       "event": "created",
+       "version": "sv-rules-0.1"
+      }
+     ],
+     "name": "Sonadezi Châu Đức",
+     "sector": "BĐS khu công nghiệp",
+     "close": 28100.0,
+     "change_pct": 4.07,
+     "ai_score": 61.9,
+     "grade": "B",
+     "sector_score": 41.0
+    },
+    "... (176 phần tử)"
+   ],
+   "types": [
+    {
+     "key": "theo_doi",
+     "name": "Theo dõi",
+     "meaning": "Bắt đầu có dấu hiệu tích cực"
+    },
+    {
+     "key": "chuan_bi_mua",
+     "name": "Chuẩn bị mua",
+     "meaning": "Gần đạt điều kiện kích hoạt"
+    },
+    {
+     "key": "mua_tham_do",
+     "name": "Mua thăm dò",
+     "meaning": "Đạt điều kiện chiến lược thăm dò"
+    },
+    "... (11 phần tử)"
+   ],
+   "strategies": [
+    {
+     "key": "breakout",
+     "name": "Breakout – Vượt nền"
+    },
+    {
+     "key": "pullback",
+     "name": "Pullback – Điều chỉnh trong xu hướng tăng"
+    },
+    {
+     "key": "retest",
+     "name": "Retest – Kiểm định lại vùng phá vỡ"
+    },
+    "... (14 phần tử)"
+   ],
+   "summary": {
+    "theo_doi": 0,
+    "chuan_bi_mua": 3,
+    "mua_tham_do": 32,
+    "mua_xac_nhan": 34,
+    "mua_gia_tang": 0,
+    "nam_giu": 0,
+    "canh_bao_rui_ro": 107,
+    "chot_loi_mot_phan": 0,
+    "chot_loi": 0,
+    "cat_lo": 0,
+    "dung_ngoai": 0
+   },
+   "market_ok": true
+  }
+ }
+}

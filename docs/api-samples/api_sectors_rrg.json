@@ -1,0 +1,106 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/sectors/rrg",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "benchmark": "VN-Index",
+   "items": [
+    {
+     "sector": "Ngân hàng",
+     "x": 80.86,
+     "y": 63.23,
+     "quadrant": "Lagging",
+     "trail": [
+      {
+       "date": "2026-10-01",
+       "x": 108.22,
+       "y": 124.96
+      },
+      {
+       "date": "2026-10-08",
+       "x": 114.06,
+       "y": 152.04
+      },
+      {
+       "date": "2026-10-15",
+       "x": 113.1,
+       "y": 118.03
+      },
+      "... (13 phần tử)"
+     ],
+     "n": 7
+    },
+    {
+     "sector": "Chứng khoán",
+     "x": 88.23,
+     "y": 21.9,
+     "quadrant": "Lagging",
+     "trail": [
+      {
+       "date": "2026-10-01",
+       "x": 112.9,
+       "y": 3.06
+      },
+      {
+       "date": "2026-10-08",
+       "x": 106.53,
+       "y": 5.51
+      },
+      {
+       "date": "2026-10-15",
+       "x": 86.88,
+       "y": 7.84
+      },
+      "... (13 phần tử)"
+     ],
+     "n": 5
+    },
+    {
+     "sector": "Bất động sản",
+     "x": 144.99,
+     "y": 129.89,
+     "quadrant": "Leading",
+     "trail": [
+      {
+       "date": "2026-10-01",
+       "x": 98.71,
+       "y": 96.58
+      },
+      {
+       "date": "2026-10-08",
+       "x": 97.3,
+       "y": 76.16
+      },
+      {
+       "date": "2026-10-15",
+       "x": 83.33,
+       "y": 37.68
+      },
+      "... (13 phần tử)"
+     ],
+     "n": 5
+    },
+    "... (24 phần tử)"
+   ],
+   "quadrants": {
+    "Leading": "Dẫn dắt",
+    "Weakening": "Suy yếu",
+    "Lagging": "Tụt hậu",
+    "Improving": "Cải thiện"
+   }
+  }
+ }
+}

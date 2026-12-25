@@ -1,0 +1,4 @@
+# Lưu mã trong kho với xuống dòng kiểu LF để build trên Linux (GitHub Actions, Docker) không lệch.
+* text=auto
+*.png binary
+*.ico binary

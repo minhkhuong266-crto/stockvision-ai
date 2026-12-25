@@ -1,0 +1,84 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/health",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "current": {
+    "score": 71.5,
+    "label": "Tăng trưởng mạnh",
+    "color": "#00C878",
+    "weights": {
+     "trend": 25,
+     "breadth": 20,
+     "money_flow": 20,
+     "liquidity": 15,
+     "sector": 10,
+     "risk": 10
+    },
+    "components": [
+     {
+      "key": "trend",
+      "name": "Xu hướng chỉ số",
+      "score": 86.3,
+      "weight": 25
+     },
+     {
+      "key": "breadth",
+      "name": "Độ rộng thị trường",
+      "score": 67.7,
+      "weight": 20
+     },
+     {
+      "key": "money_flow",
+      "name": "Sức mạnh dòng tiền",
+      "score": 70.8,
+      "weight": 20
+     },
+     "... (6 phần tử)"
+    ],
+    "breadth": {
+     "advancers": 41,
+     "decliners": 19,
+     "unchanged": 2,
+     "total": 62,
+     "pct_above_ma20": 53.2258064516129,
+     "pct_above_ma50": 64.51612903225806,
+     "pct_above_ma200": 80.64516129032258,
+     "new_52w_high": 3,
+     "new_52w_low": 0
+    },
+    "liquidity_vs_avg20": -7.8,
+    "overheated": false,
+    "date": "2026-12-24"
+   },
+   "history": [
+    {
+     "date": "2026-10-02",
+     "score": 47.3
+    },
+    {
+     "date": "2026-10-05",
+     "score": 39.2
+    },
+    {
+     "date": "2026-10-06",
+     "score": 80.1
+    },
+    "... (60 phần tử)"
+   ]
+  }
+ }
+}

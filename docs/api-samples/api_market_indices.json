@@ -1,0 +1,119 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/indices",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true,
+   "freshness": null
+  },
+  "data": [
+   {
+    "code": "VNINDEX",
+    "name": "VN-Index",
+    "value": 1330.77,
+    "change": 10.89,
+    "change_pct": 0.83,
+    "volume": 629988400.0,
+    "turnover": 24060993507343.94,
+    "liquidity_vs_avg20_pct": -8.9,
+    "sparkline": [
+     1255.9,
+     1279.26,
+     1283.7,
+     "... (30 phần tử)"
+    ],
+    "intraday": [
+     {
+      "t": "09:00",
+      "c": 1319.71
+     },
+     {
+      "t": "09:03",
+      "c": 1321.92
+     },
+     {
+      "t": "09:06",
+      "c": 1320.31
+     },
+     "... (86 phần tử)"
+    ],
+    "updated_at": "2026-12-24"
+   },
+   {
+    "code": "VN30",
+    "name": "VN30",
+    "value": 1390.36,
+    "change": 11.39,
+    "change_pct": 0.83,
+    "volume": 567299100.0,
+    "turnover": 22408240173194.793,
+    "liquidity_vs_avg20_pct": -9.4,
+    "sparkline": [
+     1314.88,
+     1339.12,
+     1343.75,
+     "... (30 phần tử)"
+    ],
+    "intraday": [
+     {
+      "t": "09:00",
+      "c": 1378.84
+     },
+     {
+      "t": "09:03",
+      "c": 1379.77
+     },
+     {
+      "t": "09:06",
+      "c": 1378.86
+     },
+     "... (86 phần tử)"
+    ],
+    "updated_at": "2026-12-24"
+   },
+   {
+    "code": "HNXINDEX",
+    "name": "HNX-Index",
+    "value": 153.11,
+    "change": 4.28,
+    "change_pct": 2.88,
+    "volume": 19518200.0,
+    "turnover": 728682931775.5427,
+    "liquidity_vs_avg20_pct": 185.7,
+    "sparkline": [
+     140.75,
+     144.48,
+     146.05,
+     "... (30 phần tử)"
+    ],
+    "intraday": [
+     {
+      "t": "09:00",
+      "c": 148.52
+     },
+     {
+      "t": "09:03",
+      "c": 149.04
+     },
+     {
+      "t": "09:06",
+      "c": 149.46
+     },
+     "... (86 phần tử)"
+    ],
+    "updated_at": "2026-12-24"
+   },
+   "... (8 phần tử)"
+  ]
+ }
+}

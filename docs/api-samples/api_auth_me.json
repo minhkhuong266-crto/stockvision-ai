@@ -1,0 +1,17 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/auth/me",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "id": 2,
+  "email": "demo@stockvision.local",
+  "full_name": "Nhà đầu tư demo",
+  "role": "user",
+  "mode": "beginner",
+  "risk_per_trade": 0.01
+ }
+}

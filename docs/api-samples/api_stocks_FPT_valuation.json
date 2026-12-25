@@ -1,0 +1,218 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/valuation",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "ticker": "FPT",
+   "assumptions": {
+    "growth_5y": 0.238,
+    "terminal_growth": 0.03,
+    "discount_rate": 0.13,
+    "target_pe": 7.0,
+    "target_pb": 0.51,
+    "payout_ratio": 0.4,
+    "cost_of_equity": 0.14,
+    "ev_ebitda_multiple": 8.0,
+    "fcf_margin_adj": 1.0
+   },
+   "scenarios": {
+    "than_trong": {
+     "name": "Thận trọng",
+     "assumptions": {
+      "growth_5y": 0.119,
+      "terminal_growth": 0.03,
+      "discount_rate": 0.14500000000000002,
+      "target_pe": 5.95,
+      "target_pb": 0.4335,
+      "payout_ratio": 0.4,
+      "cost_of_equity": 0.14,
+      "ev_ebitda_multiple": 6.8,
+      "fcf_margin_adj": 1.0
+     },
+     "methods": [
+      {
+       "key": "pe",
+       "name": "P/E mục tiêu",
+       "value": 41517.0,
+       "inputs": {
+        "EPS dự phóng": 6977.6166014381415,
+        "P/E mục tiêu": 5.95
+       }
+      },
+      {
+       "key": "pb",
+       "name": "P/B mục tiêu",
+       "value": 11539.0,
+       "inputs": {
+        "BVPS": 26617.851092841975,
+        "P/B mục tiêu": 0.4335
+       }
+      },
+      {
+       "key": "peg",
+       "name": "PEG = 1",
+       "value": 74203.0,
+       "inputs": {
+        "EPS": 6235.582306915229,
+        "Tăng trưởng %": 11.899999999999999
+       }
+      },
+      "... (8 phần tử)"
+     ],
+     "fair_value": 31363.0,
+     "price": 87400.0,
+     "upside_pct": -64.1,
+     "margin_of_safety_pct": -178.7
+    },
+    "co_so": {
+     "name": "Cơ sở",
+     "assumptions": {
+      "growth_5y": 0.238,
+      "terminal_growth": 0.03,
+      "discount_rate": 0.13,
+      "target_pe": 7.0,
+      "target_pb": 0.51,
+      "payout_ratio": 0.4,
+      "cost_of_equity": 0.14,
+      "ev_ebitda_multiple": 8.0,
+      "fcf_margin_adj": 1.0
+     },
+     "methods": [
+      {
+       "key": "pe",
+       "name": "P/E mục tiêu",
+       "value": 54038.0,
+       "inputs": {
+        "EPS dự phóng": 7719.650895961054,
+        "P/E mục tiêu": 7.0
+       }
+      },
+      {
+       "key": "pb",
+       "name": "P/B mục tiêu",
+       "value": 13575.0,
+       "inputs": {
+        "BVPS": 26617.851092841975,
+        "P/B mục tiêu": 0.51
+       }
+      },
+      {
+       "key": "peg",
+       "name": "PEG = 1",
+       "value": 148407.0,
+       "inputs": {
+        "EPS": 6235.582306915229,
+        "Tăng trưởng %": 23.799999999999997
+       }
+      },
+      "... (8 phần tử)"
+     ],
+     "fair_value": 54826.0,
+     "price": 87400.0,
+     "upside_pct": -37.3,
+     "margin_of_safety_pct": -59.4
+    },
+    "tich_cuc": {
+     "name": "Tích cực",
+     "assumptions": {
+      "growth_5y": 0.3094,
+      "terminal_growth": 0.03,
+      "discount_rate": 0.12000000000000001,
+      "target_pe": 8.049999999999999,
+      "target_pb": 0.5864999999999999,
+      "payout_ratio": 0.4,
+      "cost_of_equity": 0.14,
+      "ev_ebitda_multiple": 9.2,
+      "fcf_margin_adj": 1.0
+     },
+     "methods": [
+      {
+       "key": "pe",
+       "name": "P/E mục tiêu",
+       "value": 65727.0,
+       "inputs": {
+        "EPS dự phóng": 8164.871472674802,
+        "P/E mục tiêu": 8.049999999999999
+       }
+      },
+      {
+       "key": "pb",
+       "name": "P/B mục tiêu",
+       "value": 15611.0,
+       "inputs": {
+        "BVPS": 26617.851092841975,
+        "P/B mục tiêu": 0.5864999999999999
+       }
+      },
+      {
+       "key": "peg",
+       "name": "PEG = 1",
+       "value": 192929.0,
+       "inputs": {
+        "EPS": 6235.582306915229,
+        "Tăng trưởng %": 30.94
+       }
+      },
+      "... (8 phần tử)"
+     ],
+     "fair_value": 70005.0,
+     "price": 87400.0,
+     "upside_pct": -19.9,
+     "margin_of_safety_pct": -24.8
+    }
+   },
+   "sensitivity": {
+    "discount_deltas": [
+     -0.02,
+     -0.01,
+     0,
+     "... (5 phần tử)"
+    ],
+    "rows": [
+     {
+      "growth_delta": -0.04,
+      "values": [
+       55664.0,
+       52472.0,
+       47448.0,
+       "... (5 phần tử)"
+      ]
+     },
+     {
+      "growth_delta": -0.02,
+      "values": [
+       58695.0,
+       55197.0,
+       51467.0,
+       "... (5 phần tử)"
+      ]
+     },
+     {
+      "growth_delta": 0,
+      "values": [
+       60993.0,
+       58092.0,
+       54826.0,
+       "... (5 phần tử)"
+      ]
+     },
+     "... (5 phần tử)"
+    ]
+   },
+   "note": "Giá trị hợp lý là trung vị các phương pháp áp dụng được. Giả định có thể chỉnh; kết quả là ước tính, không phải khuyến nghị."
+  }
+ }
+}

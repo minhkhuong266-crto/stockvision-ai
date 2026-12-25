@@ -1,0 +1,53 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/candles?tf=15m",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "ticker": "FPT",
+   "tf": "15m",
+   "candles": [
+    {
+     "time": 1798102800,
+     "open": 86600.0,
+     "high": 87006.42005306302,
+     "low": 86421.60437757387,
+     "close": 86983.16905296294,
+     "volume": 482500.0
+    },
+    {
+     "time": 1798103700,
+     "open": 86983.16905296294,
+     "high": 87117.21354053853,
+     "low": 86745.30766208208,
+     "close": 87050.05756769262,
+     "volume": 236000.0
+    },
+    {
+     "time": 1798104600,
+     "open": 87050.05756769262,
+     "high": 87523.96130435627,
+     "low": 86970.47450210972,
+     "close": 87431.28324903385,
+     "volume": 186900.0
+    },
+    "... (19 phần tử)"
+   ],
+   "indicators": {},
+   "session": "2026-12-24",
+   "note": "Dữ liệu trong phiên chỉ có cho phiên gần nhất (DEMO: mô phỏng từ nến ngày)."
+  }
+ }
+}

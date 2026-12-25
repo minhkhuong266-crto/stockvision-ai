@@ -1,0 +1,54 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/copilot/status",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "provider": "none",
+   "configured": false,
+   "model": null,
+   "base_url": null,
+   "note": "Khi chưa cấu hình, trợ lý dùng câu trả lời dựa trên quy tắc và dữ liệu trong hệ thống.",
+   "sample_questions": [
+    "Hôm nay thị trường có gì đáng chú ý?",
+    "Dòng tiền đang chuyển sang ngành nào?",
+    "Phân tích toàn diện cổ phiếu FPT",
+    "... (11 phần tử)"
+   ],
+   "glossary": {
+    "rsi": "RSI (Relative Strength Index): chỉ báo động lượng 0–100; trên 70 thường là quá mua, dưới 30 là quá bán.",
+    "macd": "MACD: hiệu hai đường EMA (12 và 26); histogram dương mở rộng cho thấy động lượng tăng.",
+    "ma20": "MA20: giá trung bình 20 phiên, thường dùng làm xu hướng ngắn hạn và vùng hỗ trợ động.",
+    "ma50": "MA50: giá trung bình 50 phiên, đại diện xu hướng trung hạn.",
+    "vượt nền": "Vượt nền (breakout): giá đóng cửa vượt đỉnh của vùng tích lũy với khối lượng tăng mạnh.",
+    "tích lũy": "Tích lũy: giai đoạn giá dao động trong biên hẹp, khối lượng thấp, trước khi có xu hướng mới.",
+    "phân phối": "Phân phối: giai đoạn lực bán lớn trao tay cổ phiếu ở vùng giá cao; thường đi kèm khối lượng cao mà giá không tăng.",
+    "p/e": "P/E: giá chia lợi nhuận trên mỗi cổ phiếu (EPS); càng thấp so với ngành càng rẻ tương đối.",
+    "p/b": "P/B: giá chia giá trị sổ sách mỗi cổ phiếu.",
+    "roe": "ROE: lợi nhuận sau thuế / vốn chủ sở hữu, đo hiệu quả sử dụng vốn.",
+    "atr": "ATR: biên độ dao động trung bình, dùng để đặt dừng lỗ và đo biến động.",
+    "cmf": "CMF (Chaikin Money Flow): dòng tiền theo vị trí đóng cửa và khối lượng, dương là tiền vào.",
+    "rrg": "RRG (Relative Rotation Graph): bản đồ sức mạnh tương đối và động lượng của ngành so với chỉ số, 4 góc Leading/Weakening/Lagging/Improving.",
+    "drawdown": "Drawdown: mức sụt giảm từ đỉnh tài sản gần nhất.",
+    "sharpe": "Sharpe: lợi nhuận vượt lãi suất phi rủi ro chia độ lệch chuẩn; càng cao càng tốt.",
+    "bull trap": "Bull trap: bẫy tăng giá, giá vượt kháng cự rồi quay đầu giảm nhanh.",
+    "t+2": "T+2: cổ phiếu mua ngày T về tài khoản và bán được từ phiên chiều T+2.",
+    "margin": "Margin: vay ký quỹ từ công ty chứng khoán để mua cổ phiếu, khuếch đại cả lãi lẫn lỗ.",
+    "canslim": "CANSLIM: phương pháp của W. O'Neil kết hợp tăng trưởng lợi nhuận, cổ phiếu dẫn dắt, điểm mua vượt nền và xu hướng thị trường.",
+    "vcp": "VCP: mẫu hình co hẹp biến động của Minervini, các nhịp điều chỉnh nhỏ dần trước khi bứt phá."
+   }
+  }
+ }
+}

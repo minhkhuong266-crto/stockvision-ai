@@ -1,0 +1,66 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/screener/presets",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "presets": [
+    {
+     "id": 1,
+     "name": "Mới xuất hiện tín hiệu mua",
+     "group": "signal",
+     "count": 18
+    },
+    {
+     "id": 2,
+     "name": "Chuẩn bị vượt nền",
+     "group": "technical",
+     "count": 14
+    },
+    {
+     "id": 3,
+     "name": "Vừa vượt đỉnh 52 tuần",
+     "group": "technical",
+     "count": 8
+    },
+    "... (30 phần tử)"
+   ],
+   "fields": [
+    {
+     "key": "close",
+     "label": "Giá",
+     "type": "number"
+    },
+    {
+     "key": "change_pct",
+     "label": "% thay đổi",
+     "type": "number"
+    },
+    {
+     "key": "volume",
+     "label": "Khối lượng",
+     "type": "number"
+    },
+    "... (42 phần tử)"
+   ],
+   "sectors": [
+    "Bán lẻ",
+    "BĐS khu công nghiệp",
+    "Bảo hiểm",
+    "... (24 phần tử)"
+   ]
+  }
+ }
+}

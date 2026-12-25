@@ -1,0 +1,84 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/risk/position-size",
+  "body": {
+   "total_equity": 100000000,
+   "risk_pct": 0.01,
+   "entry": 25000,
+   "stop": 23000,
+   "ticker": "HPG"
+  },
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "risk_amount": 1000000.0,
+   "risk_per_share_raw": 2000.0,
+   "cost_per_share": 170.0,
+   "risk_per_share": 2170.0,
+   "quantity_raw": 461.0,
+   "quantity": 400,
+   "capital": 10000000.0,
+   "capital_pct": 10.0,
+   "max_loss_if_stop": 868000.0,
+   "gap_risk_note": "Nếu giá mở cửa giảm sàn vượt ngưỡng cắt lỗ, mức lỗ thực tế có thể lớn hơn tính toán.",
+   "constraints": [],
+   "stages": [
+    {
+     "stage": "Mua thăm dò",
+     "pct": 0.4,
+     "qty": 100,
+     "condition": "Khi tín hiệu kích hoạt"
+    },
+    {
+     "stage": "Mua xác nhận",
+     "pct": 0.4,
+     "qty": 100,
+     "condition": "Khi giá giữ trên vùng mua 2–3 phiên hoặc kiểm định thành công"
+    },
+    {
+     "stage": "Mua gia tăng",
+     "pct": 0.2,
+     "qty": 200,
+     "condition": "Khi vượt đỉnh gần nhất với khối lượng tăng, lãi > 3%"
+    }
+   ],
+   "formula": "Số lượng = (Tổng tài sản × Tỷ lệ rủi ro) / (Giá mua − Giá cắt lỗ + phí, thuế, trượt giá), làm tròn theo lô 100.",
+   "stop_plans": {
+    "atr": 779.0,
+    "atr_stop_2x": 23442.0,
+    "atr_stop_3x": 22663.0,
+    "ma20_stop": 18983.0,
+    "swing_low_stop": 18760.0,
+    "trailing": [
+     {
+      "profit_pct": 5,
+      "action": "Dời dừng lỗ về giá vào (hòa vốn)"
+     },
+     {
+      "profit_pct": 10,
+      "action": "Chốt 1/3, trailing 2×ATR"
+     },
+     {
+      "profit_pct": 20,
+      "action": "Chốt thêm 1/3, trailing theo MA20"
+     }
+    ]
+   },
+   "exposure_guide": {
+    "max_exposure_pct": 90,
+    "note": "Tăng trưởng mạnh: có thể giải ngân gần tối đa, giữ kỷ luật cắt lỗ."
+   }
+  }
+ }
+}

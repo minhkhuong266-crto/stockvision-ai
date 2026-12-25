@@ -1,0 +1,244 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/VCB/fundamentals",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "ticker": "VCB",
+   "kind": "bank",
+   "ttm": {
+    "revenue": 570347044604699.5,
+    "net_profit": 79545552754927.8,
+    "eps": 14232.519727129682,
+    "operating_cash_flow": 89155466471939.3,
+    "free_cash_flow": 34896656392083.977,
+    "dividend_per_share": 3356.4900998041567,
+    "equity": 389706453471718.44,
+    "total_assets": 3549217224792289.0,
+    "roe": 0.22634574278302602,
+    "roa": 0.024852915753432674,
+    "roic": null,
+    "debt_to_equity": null,
+    "current_ratio": null,
+    "net_margin": 0.13563062362378442,
+    "gross_margin": null,
+    "shares_outstanding": 5589000000.0,
+    "yoy_profit_growth": 0.2728721229854456,
+    "yoy_revenue_growth": 0.28415499107789827,
+    "nim": 0.0322169449889642,
+    "npl_ratio": 0.02618484382365148,
+    "casa": 0.16457016968722893,
+    "ttm_profit_growth": 0.37432455537866116
+   },
+   "quarters": [
+    {
+     "period": "2023Q4",
+     "published_at": "2024-01-20",
+     "revenue": 67190469296181.08,
+     "net_profit": 8421162359644.984,
+     "gross_margin": null,
+     "net_margin": 0.1253326914941435,
+     "eps": 1506.7386580148477,
+     "equity": 220756886192760.97,
+     "total_assets": 2010523910976801.5,
+     "roe": 0.15258708355383807,
+     "roa": 0.01675416504855913,
+     "roic": null,
+     "debt_to_equity": null,
+     "operating_cash_flow": 11382471191262.41,
+     "free_cash_flow": 1839835365223.2568,
+     "current_ratio": null,
+     "inventory": null,
+     "receivables": 7477810397718.001,
+     "dividend_per_share": 839.1225249510392,
+     "shares_outstanding": 5589000000.0,
+     "yoy_profit_growth": 0.35091641697051257,
+     "yoy_revenue_growth": 0.2784085643167431,
+     "nim": 0.02807352831286847,
+     "npl_ratio": 0.03051583030599289,
+     "casa": 0.21352210413133227,
+     "credit_growth": 0.16807099089998934,
+     "llr_coverage": 1.239626799233032
+    },
+    {
+     "period": "2024Q1",
+     "published_at": "2024-04-20",
+     "revenue": 60805835646045.91,
+     "net_profit": 9196595235310.115,
+     "gross_margin": null,
+     "net_margin": 0.1512452733787592,
+     "eps": 1645.4813446609617,
+     "equity": 232462414811788.47,
+     "total_assets": 2117130982606849.5,
+     "roe": 0.1582465749184628,
+     "roa": 0.017375581030865145,
+     "roic": null,
+     "debt_to_equity": null,
+     "operating_cash_flow": 12358864845680.766,
+     "free_cash_flow": 6904389852553.444,
+     "current_ratio": null,
+     "inventory": null,
+     "receivables": 26266456096731.465,
+     "dividend_per_share": 839.1225249510392,
+     "shares_outstanding": 5589000000.0,
+     "yoy_profit_growth": 0.40669672308499044,
+     "yoy_revenue_growth": 0.3219378046219498,
+     "nim": 0.033416126634943435,
+     "npl_ratio": 0.018133262806531415,
+     "casa": 0.22185793847967927,
+     "credit_growth": 0.1715318051948192,
+     "llr_coverage": 0.918803731066189
+    },
+    {
+     "period": "2024Q2",
+     "published_at": "2024-07-20",
+     "revenue": 80152608724925.62,
+     "net_profit": 10914379284878.432,
+     "gross_margin": null,
+     "net_margin": 0.1361699819694616,
+     "eps": 1952.8322213058564,
+     "equity": 244788623503877.06,
+     "total_assets": 2229390843372845.5,
+     "roe": 0.1783478190881786,
+     "roa": 0.019582711245671156,
+     "roic": null,
+     "debt_to_equity": null,
+     "operating_cash_flow": 12409783462395.885,
+     "free_cash_flow": 12014535213731.555,
+     "current_ratio": null,
+     "inventory": null,
+     "receivables": 14408497142366.297,
+     "dividend_per_share": 839.1225249510392,
+     "shares_outstanding": 5589000000.0,
+     "yoy_profit_growth": 0.3217675650926959,
+     "yoy_revenue_growth": 0.26247915184947795,
+     "nim": 0.05010525920158071,
+     "npl_ratio": 0.005934443856643009,
+     "casa": 0.28759299113192244,
+     "credit_growth": 0.11513134817182406,
+     "llr_coverage": 1.9030756558300643
+    },
+    "... (12 phần tử)"
+   ],
+   "yoy": [
+    {
+     "period": "2024Q4",
+     "revenue_yoy": 0.562172207439585,
+     "profit_yoy": 0.8004739353280239
+    },
+    {
+     "period": "2025Q1",
+     "revenue_yoy": 0.47235650444863486,
+     "profit_yoy": 0.30613311006501
+    },
+    {
+     "period": "2025Q2",
+     "revenue_yoy": 0.230313179742909,
+     "profit_yoy": 0.41321570997030754
+    },
+    "... (8 phần tử)"
+   ],
+   "annual": [
+    {
+     "year": "2023",
+     "revenue": 67190469296181.08,
+     "net_profit": 8421162359644.984,
+     "quarters": 1
+    },
+    {
+     "year": "2024",
+     "revenue": 333407018831389.1,
+     "net_profit": 48493652808950.03,
+     "quarters": 4
+    },
+    {
+     "year": "2025",
+     "revenue": 435455191286676.1,
+     "net_profit": 63814838297821.82,
+     "quarters": 4
+    },
+    "... (4 phần tử)"
+   ],
+   "shareholders": {
+    "nha_nuoc": 0.22753313556609753,
+    "khoi_ngoai": 0.10556724123808786,
+    "noi_bo": 0.21007936997137389,
+    "khac": 0.45682025322444075
+   },
+   "dividend_history": [
+    {
+     "year": 2025,
+     "cash_per_share": 4377.0,
+     "stock_pct": 10
+    },
+    {
+     "year": 2024,
+     "cash_per_share": 3354.0,
+     "stock_pct": 0
+    },
+    {
+     "year": 2023,
+     "cash_per_share": 4693.0,
+     "stock_pct": 10
+    },
+    "... (5 phần tử)"
+   ],
+   "peers": [
+    {
+     "ticker": "VCB",
+     "name": "Ngân hàng Ngoại thương",
+     "pe": 5.6,
+     "pb": 1.15,
+     "roe": 22.6,
+     "profit_growth": 37.4,
+     "net_margin": 13.6,
+     "market_cap": 447678900000000.0,
+     "ai_score": 56.8,
+     "dividend_yield": 4.19
+    },
+    {
+     "ticker": "BID",
+     "name": "Ngân hàng Đầu tư và Phát triển",
+     "pe": 18.2,
+     "pb": 4.2,
+     "roe": 22.2,
+     "profit_growth": 9.1,
+     "net_margin": 5.5,
+     "market_cap": 424080000000000.0,
+     "ai_score": 29.8,
+     "dividend_yield": 0.0
+    },
+    {
+     "ticker": "TCB",
+     "name": "Ngân hàng Kỹ thương",
+     "pe": 14.6,
+     "pb": 2.31,
+     "roe": 14.3,
+     "profit_growth": 27.2,
+     "net_margin": 7.3,
+     "market_cap": 281295000000000.0,
+     "ai_score": 71.3,
+     "dividend_yield": 1.74
+    },
+    "... (7 phần tử)"
+   ],
+   "sector_median": {
+    "pe": 11.2,
+    "pb": 1.33,
+    "roe": 15.5
+   }
+  }
+ }
+}

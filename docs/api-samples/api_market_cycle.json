@@ -1,0 +1,49 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/cycle",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "phase": 5,
+   "name": "Xác nhận xu hướng tăng",
+   "phases": {
+    "1": "Giảm mạnh",
+    "2": "Tìm đáy",
+    "3": "Tích lũy",
+    "4": "Hồi phục",
+    "5": "Xác nhận xu hướng tăng",
+    "6": "Tăng tốc",
+    "7": "Có dấu hiệu phân phối",
+    "8": "Suy yếu",
+    "9": "Xác nhận xu hướng giảm"
+   },
+   "reasons": [
+    "Giá > MA20 > MA50 và MA50 dốc lên: xu hướng tăng được xác nhận"
+   ],
+   "metrics": {
+    "close": 1330.77,
+    "ma20": 1310.94,
+    "ma50": 1282.27,
+    "ma200": 1170.71,
+    "ret20": 1.14,
+    "ret60": 12.75,
+    "rsi": 60.5,
+    "drawdown_from_52w_high": -3.75,
+    "distribution_days_25": 4,
+    "pct_above_ma20": 53.2
+   }
+  }
+ }
+}

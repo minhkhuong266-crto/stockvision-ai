@@ -1,0 +1,284 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/overview",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "instrument": {
+    "ticker": "FPT",
+    "name": "FPT",
+    "sector": "Công nghệ",
+    "exchange": "HOSE",
+    "shares_outstanding": 1470000000.0
+   },
+   "quote": {
+    "close": 87400.0,
+    "ref": 86900.0,
+    "ceiling": 92980.0,
+    "floor": 80820.0,
+    "change": 500.0,
+    "change_pct": 0.58,
+    "volume": 4153100.0,
+    "value": 361312538022.0,
+    "market_cap": 128478000000000.0,
+    "val_ma20": 1256390927918.0
+   },
+   "rating": {
+    "score": 44.0,
+    "grade": "D",
+    "label": "Yếu",
+    "components": [
+     {
+      "key": "quality",
+      "name": "Chất lượng doanh nghiệp",
+      "points": 11.7,
+      "max": 15,
+      "why": "ROE 23.2%, biên ròng 8.0%, dòng tiền KD dương"
+     },
+     {
+      "key": "growth",
+      "name": "Khả năng tăng trưởng",
+      "points": 10.9,
+      "max": 15,
+      "why": "LNST tăng 29.7%, doanh thu tăng 14.4% (TTM)"
+     },
+     {
+      "key": "valuation",
+      "name": "Định giá",
+      "points": 2.0,
+      "max": 10,
+      "why": "P/E 14.0 (47.4% so với trung vị ngành), P/B 3.28, PEG 0.47"
+     },
+     "... (8 phần tử)"
+    ],
+    "prev_score": null,
+    "delta": null
+   },
+   "rating_history": [
+    {
+     "date": "2026-12-24",
+     "score": 44.0,
+     "grade": "D"
+    }
+   ],
+   "trend": {
+    "short": "Giảm",
+    "mid": "Giảm",
+    "long": "Giảm"
+   },
+   "sector_score": 48.0,
+   "sector_phase": "Tích lũy",
+   "smart_money": {
+    "score": 46.3,
+    "state": "Trung tính",
+    "components": [
+     {
+      "key": "vi_tri_dong_cua",
+      "name": "Vị trí đóng cửa trong nến",
+      "points": 10.6
+     },
+     {
+      "key": "obv",
+      "name": "OBV",
+      "points": 6.9
+     },
+     {
+      "key": "mfi",
+      "name": "MFI",
+      "points": 6.5
+     },
+     "... (7 phần tử)"
+    ],
+    "note": "Suy luận từ giá, khối lượng và khối ngoại (dữ liệu công bố); chưa có dữ liệu lệnh chi tiết."
+   },
+   "radar": {
+    "score": 51.0,
+    "label": "Theo dõi",
+    "resistance": 90900.0,
+    "dist_to_resistance_pct": 4.0,
+    "components": [
+     {
+      "key": "thoi_gian_tich_luy",
+      "name": "Thời gian tích lũy",
+      "points": 4.8
+     },
+     {
+      "key": "do_chat_nen",
+      "name": "Độ chặt nền giá",
+      "points": 10.3
+     },
+     {
+      "key": "co_hep_bien_dong",
+      "name": "Mức co hẹp biến động",
+      "points": 6.4
+     },
+     "... (9 phần tử)"
+    ]
+   },
+   "traps": [
+    {
+     "type": "bear_trap",
+     "severity": "info",
+     "title": "Bẫy giảm giá (Bear Trap)",
+     "evidence": "Phiên 2026-12-18 thủng đáy 84,900 rồi hồi phục trở lại trên mức đó.",
+     "note": "Chỉ dựa trên bằng chứng giá/khối lượng quan sát được; không kết luận hành vi thao túng."
+    }
+   ],
+   "risk_level": "Cao",
+   "signal": {
+    "id": "SV-20261222-FPT-mua_tham_do-mean_reversi",
+    "ticker": "FPT",
+    "signal_type": "mua_tham_do",
+    "signal_name": "Mua thăm dò",
+    "strategy": "mean_reversion",
+    "strategy_name": "Mean Reversion – Hồi quy về trung bình",
+    "bar_date": "2026-12-22",
+    "created_at": "2026-12-23T17:47:50.165617",
+    "price": 85600.0,
+    "buy_zone": [
+     84316.0,
+     86028.0
+    ],
+    "target1": 89880.0,
+    "target2": 93304.0,
+    "stop_loss": 81634.0,
+    "rr_ratio": 1.08,
+    "expected_return_pct": 5.0,
+    "risk_pct": 4.63,
+    "score": 44.0,
+    "horizon": "3–10 phiên",
+    "explanation": {
+     "strategy_name": "Mean Reversion – Hồi quy về trung bình",
+     "reasons": [
+      "RSI 35 / chạm dải Bollinger dưới",
+      "Nến đảo chiều vượt đỉnh phiên trước",
+      "Mục tiêu hồi về MA20"
+     ],
+     "warnings": [],
+     "other_strategies": [],
+     "invalidate": "Tín hiệu mất hiệu lực nếu giá đóng cửa dưới 81,634 đồng.",
+     "market_ok": true,
+     "sector_score": 48.0
+    },
+    "algo_version": "sv-rules-0.1",
+    "status": "open",
+    "closed_at": null,
+    "close_price": null,
+    "result_pct": null,
+    "outcome": null,
+    "history": [
+     {
+      "date": "2026-12-22",
+      "event": "created",
+      "version": "sv-rules-0.1"
+     },
+     {
+      "date": "2026-12-24",
+      "event": "canh_bao_rui_ro",
+      "price": 87400.0,
+      "pnl_pct": 2.1
+     }
+    ]
+   },
+   "features": {
+    "ticker": "FPT",
+    "name": "FPT",
+    "sector": "Công nghệ",
+    "exchange": "HOSE",
+    "close": 87400.0,
+    "ref": 86900.0,
+    "ceiling": 92980.0,
+    "floor": 80820.0,
+    "change": 500.0,
+    "change_pct": 0.58,
+    "volume": 4153100.0,
+    "value": 361312538022.0,
+    "market_cap": 128478000000000.0,
+    "ma20": 87490.0,
+    "ma50": 89770.0,
+    "ma200": 93641.0,
+    "above_ma20": false,
+    "above_ma50": false,
+    "above_ma200": false,
+    "ma20_gt_ma50": false,
+    "rsi": 48.3,
+    "macd_hist": 14.42,
+    "macd_cross_up": true,
+    "adx": 21.5,
+    "atr_pct": 2.44,
+    "vol_ratio": 0.29,
+    "val_ma20": 1256390927918.0,
+    "ret1": 0.58,
+    "ret5": 2.7,
+    "ret20": -0.68,
+    "ret60": -2.02,
+    "ret120": 3.68,
+    "rs20": -1.82,
+    "rs60": -14.77,
+    "dd_from_high": -29.86,
+    "range20": 8.7,
+    "consolidation_days": 19,
+    "bb_width_pct": 0.39,
+    "new_52w_high": false,
+    "all_time_high": false,
+    "cmf": 0.022,
+    "mfi": 46.5,
+    "obv_slope": -0.028,
+    "foreign_net_5d": 198221101137.0,
+    "foreign_net_20d": 789066652021.0,
+    "golden_cross": false,
+    "rsi_bull_div": true,
+    "above_ichimoku": false,
+    "near_ma20": false,
+    "near_ma50": false,
+    "roe": 23.2,
+    "roa": 19.9,
+    "profit_growth": 29.7,
+    "revenue_growth": 14.4,
+    "net_margin": 8.0,
+    "pe": 14.0,
+    "pb": 3.28,
+    "ev_ebitda": 10.2,
+    "eps": 6236.0,
+    "dividend_yield": 1.26,
+    "debt_to_equity": 0.16,
+    "ocf_positive": true,
+    "fcf_positive": true,
+    "current_ratio": 2.51,
+    "dist_to_resistance": 4.0,
+    "pe_vs_sector": 47.4,
+    "pb_vs_sector": 368.6,
+    "sector_score": 48.0,
+    "sector_phase": "Tích lũy",
+    "sector_quadrant": "Improving",
+    "ai_score": 44.0,
+    "grade": "D",
+    "quality_points": 11.7,
+    "safety": 6.5,
+    "radar_score": 51.0,
+    "radar_label": "Theo dõi",
+    "smart_money_score": 46.3,
+    "smart_money_state": "Trung tính",
+    "trap_count": 1,
+    "dist_to_hi20": -3.85,
+    "prop_net_5d": 0.0,
+    "sector_rank": 1,
+    "signal_type": "mua_tham_do",
+    "signal_age": 2,
+    "rr_ratio": 1.08
+   }
+  }
+ }
+}

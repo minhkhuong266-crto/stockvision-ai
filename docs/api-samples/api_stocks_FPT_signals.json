@@ -1,0 +1,171 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/signals",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "id": "SV-20261222-FPT-mua_tham_do-mean_reversi",
+    "ticker": "FPT",
+    "signal_type": "mua_tham_do",
+    "signal_name": "Mua thăm dò",
+    "strategy": "mean_reversion",
+    "strategy_name": "Mean Reversion – Hồi quy về trung bình",
+    "bar_date": "2026-12-22",
+    "created_at": "2026-12-23T17:47:50.165617",
+    "price": 85600.0,
+    "buy_zone": [
+     84316.0,
+     86028.0
+    ],
+    "target1": 89880.0,
+    "target2": 93304.0,
+    "stop_loss": 81634.0,
+    "rr_ratio": 1.08,
+    "expected_return_pct": 5.0,
+    "risk_pct": 4.63,
+    "score": 44.0,
+    "horizon": "3–10 phiên",
+    "explanation": {
+     "strategy_name": "Mean Reversion – Hồi quy về trung bình",
+     "reasons": [
+      "RSI 35 / chạm dải Bollinger dưới",
+      "Nến đảo chiều vượt đỉnh phiên trước",
+      "Mục tiêu hồi về MA20"
+     ],
+     "warnings": [],
+     "other_strategies": [],
+     "invalidate": "Tín hiệu mất hiệu lực nếu giá đóng cửa dưới 81,634 đồng.",
+     "market_ok": true,
+     "sector_score": 48.0
+    },
+    "algo_version": "sv-rules-0.1",
+    "status": "open",
+    "closed_at": null,
+    "close_price": null,
+    "result_pct": null,
+    "outcome": null,
+    "history": [
+     {
+      "date": "2026-12-22",
+      "event": "created",
+      "version": "sv-rules-0.1"
+     },
+     {
+      "date": "2026-12-24",
+      "event": "canh_bao_rui_ro",
+      "price": 87400.0,
+      "pnl_pct": 2.1
+     }
+    ]
+   },
+   {
+    "id": "SV-20261125-FPT-canh_bao_rui_ro-risk",
+    "ticker": "FPT",
+    "signal_type": "canh_bao_rui_ro",
+    "signal_name": "Cảnh báo rủi ro",
+    "strategy": "risk",
+    "strategy_name": "Quản trị rủi ro",
+    "bar_date": "2026-11-25",
+    "created_at": "2026-12-23T17:47:50.165617",
+    "price": 87400.0,
+    "buy_zone": [
+     null,
+     null
+    ],
+    "target1": null,
+    "target2": null,
+    "stop_loss": null,
+    "rr_ratio": null,
+    "expected_return_pct": null,
+    "risk_pct": null,
+    "score": 44.0,
+    "horizon": "1–5 phiên",
+    "explanation": {
+     "strategy_name": "Quản trị rủi ro",
+     "reasons": [
+      "CMF -0.17: dòng tiền rút ra mạnh"
+     ],
+     "warnings": [],
+     "other_strategies": [],
+     "invalidate": "Hết cảnh báo khi giá lấy lại MA20 với khối lượng tăng.",
+     "market_ok": true,
+     "sector_score": 48.0
+    },
+    "algo_version": "sv-rules-0.1",
+    "status": "closed",
+    "closed_at": "2026-11-25",
+    "close_price": null,
+    "result_pct": null,
+    "outcome": null,
+    "history": [
+     {
+      "date": "2026-11-25",
+      "event": "created",
+      "version": "sv-rules-0.1"
+     }
+    ]
+   },
+   {
+    "id": "SV-20261117-FPT-canh_bao_rui_ro-risk",
+    "ticker": "FPT",
+    "signal_type": "canh_bao_rui_ro",
+    "signal_name": "Cảnh báo rủi ro",
+    "strategy": "risk",
+    "strategy_name": "Quản trị rủi ro",
+    "bar_date": "2026-11-17",
+    "created_at": "2026-12-23T17:47:50.165617",
+    "price": 88300.0,
+    "buy_zone": [
+     null,
+     null
+    ],
+    "target1": null,
+    "target2": null,
+    "stop_loss": null,
+    "rr_ratio": null,
+    "expected_return_pct": null,
+    "risk_pct": null,
+    "score": 44.0,
+    "horizon": "1–5 phiên",
+    "explanation": {
+     "strategy_name": "Quản trị rủi ro",
+     "reasons": [
+      "CMF -0.16: dòng tiền rút ra mạnh"
+     ],
+     "warnings": [],
+     "other_strategies": [],
+     "invalidate": "Hết cảnh báo khi giá lấy lại MA20 với khối lượng tăng.",
+     "market_ok": true,
+     "sector_score": 48.0
+    },
+    "algo_version": "sv-rules-0.1",
+    "status": "closed",
+    "closed_at": "2026-11-17",
+    "close_price": null,
+    "result_pct": null,
+    "outcome": null,
+    "history": [
+     {
+      "date": "2026-11-17",
+      "event": "created",
+      "version": "sv-rules-0.1"
+     }
+    ]
+   },
+   "... (25 phần tử)"
+  ]
+ }
+}

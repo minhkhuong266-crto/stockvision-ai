@@ -1,0 +1,31 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/paper/orders",
+  "body": {
+   "ticker": "HPG",
+   "side": "buy",
+   "quantity": 100
+  },
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "id": 3,
+   "status": "filled",
+   "reason": "",
+   "fill_price": 20600.0,
+   "fee": 3090.0,
+   "tax": 0.0
+  }
+ }
+}

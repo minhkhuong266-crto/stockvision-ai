@@ -1,0 +1,68 @@
+# StockVision AI – chạy toàn bộ hệ thống: docker compose up -d --build
+# Sao chép .env.example thành .env ở thư mục này trước khi chạy (các biến có giá trị mặc định an toàn cho máy cá nhân).
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: svai-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stockvision}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stockvision}
+      POSTGRES_DB: ${POSTGRES_DB:-stockvision}
+    volumes:
+      - svai_pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stockvision} -d ${POSTGRES_DB:-stockvision}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: svai-redis
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - svai_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: svai-backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-stockvision}:${POSTGRES_PASSWORD:-stockvision}@db:5432/${POSTGRES_DB:-stockvision}
+      REDIS_URL: redis://redis:6379/0
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - svai_backups:/backups
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    container_name: svai-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  svai_pgdata:
+  svai_redis:
+  svai_backups:

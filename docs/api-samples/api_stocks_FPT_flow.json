@@ -1,0 +1,96 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/FPT/flow",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "ticker": "FPT",
+   "series": [
+    {
+     "date": "2026-10-02",
+     "close": 89300.0,
+     "volume": 2963100.0,
+     "value": 265190549137.74942,
+     "foreign_net": 9074613814.372192,
+     "vol_ratio": 0.2,
+     "cmf": -0.369,
+     "mfi": 11.6,
+     "obv": 986193200.0,
+     "abnormal": false
+    },
+    {
+     "date": "2026-10-05",
+     "close": 89200.0,
+     "volume": 6645600.0,
+     "value": 594122415254.2466,
+     "foreign_net": 18789040411.463543,
+     "vol_ratio": 0.45,
+     "cmf": -0.39,
+     "mfi": 9.9,
+     "obv": 979547600.0,
+     "abnormal": false
+    },
+    {
+     "date": "2026-10-06",
+     "close": 91800.0,
+     "volume": 62562500.0,
+     "value": 5659026264660.593,
+     "foreign_net": 177281803137.08142,
+     "vol_ratio": 3.66,
+     "cmf": -0.21,
+     "mfi": 29.5,
+     "obv": 1042110100.0,
+     "abnormal": true
+    },
+    "... (60 phần tử)"
+   ],
+   "smart_money": {
+    "score": 46.3,
+    "state": "Trung tính",
+    "components": [
+     {
+      "key": "vi_tri_dong_cua",
+      "name": "Vị trí đóng cửa trong nến",
+      "points": 10.6
+     },
+     {
+      "key": "obv",
+      "name": "OBV",
+      "points": 6.9
+     },
+     {
+      "key": "mfi",
+      "name": "MFI",
+      "points": 6.5
+     },
+     "... (7 phần tử)"
+    ],
+    "note": "Suy luận từ giá, khối lượng và khối ngoại (dữ liệu công bố); chưa có dữ liệu lệnh chi tiết."
+   },
+   "published": {
+    "foreign_net_5d": 198221101136.96295,
+    "foreign_net_20d": 789066652020.7435,
+    "proprietary": null,
+    "insider_and_major_holders": [],
+    "note": "Khối ngoại: dữ liệu công bố (DEMO mô phỏng). Tự doanh: chưa có nguồn. Cổ đông lớn/nội bộ: từ tin công bố."
+   },
+   "inferred": {
+    "buy_pressure_10d": 0.537,
+    "state": "Trung tính",
+    "note": "Suy luận từ giá và khối lượng, không phải dữ liệu công bố."
+   }
+  }
+ }
+}

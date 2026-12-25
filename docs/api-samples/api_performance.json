@@ -1,0 +1,431 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/performance",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "overall": {
+    "n": 431,
+    "win_rate": 40.4,
+    "avg_return": 0.12,
+    "avg_win": 7.09,
+    "avg_loss": -4.59,
+    "profit_factor": 1.05,
+    "expectancy": 0.12,
+    "best": 30.0,
+    "worst": -15.34
+   },
+   "open": 50,
+   "total": 481,
+   "by_strategy": {
+    "breakout": {
+     "n": 38,
+     "win_rate": 44.7,
+     "avg_return": 0.15,
+     "avg_win": 7.27,
+     "avg_loss": -5.62,
+     "profit_factor": 1.05,
+     "expectancy": 0.15,
+     "best": 17.98,
+     "worst": -7.14
+    },
+    "canslim": {
+     "n": 1,
+     "win_rate": 0.0,
+     "avg_return": -7.5,
+     "avg_win": 0,
+     "avg_loss": -7.5,
+     "profit_factor": null,
+     "expectancy": -7.5,
+     "best": -7.5,
+     "worst": -7.5
+    },
+    "growth": {
+     "n": 3,
+     "win_rate": 33.3,
+     "avg_return": 1.15,
+     "avg_win": 23.44,
+     "avg_loss": -10.0,
+     "profit_factor": 1.17,
+     "expectancy": 1.15,
+     "best": 23.44,
+     "worst": -10.0
+    },
+    "mean_reversion": {
+     "n": 66,
+     "win_rate": 40.9,
+     "avg_return": 0.94,
+     "avg_win": 6.08,
+     "avg_loss": -2.63,
+     "profit_factor": 1.6,
+     "expectancy": 0.94,
+     "best": 9.27,
+     "worst": -7.42
+    },
+    "momentum": {
+     "n": 51,
+     "win_rate": 52.9,
+     "avg_return": 1.2,
+     "avg_win": 6.5,
+     "avg_loss": -4.77,
+     "profit_factor": 1.53,
+     "expectancy": 1.2,
+     "best": 17.25,
+     "worst": -8.13
+    },
+    "pullback": {
+     "n": 154,
+     "win_rate": 42.2,
+     "avg_return": -0.44,
+     "avg_win": 4.98,
+     "avg_loss": -4.4,
+     "profit_factor": 0.83,
+     "expectancy": -0.44,
+     "best": 14.11,
+     "worst": -10.94
+    },
+    "retest": {
+     "n": 61,
+     "win_rate": 29.5,
+     "avg_return": -0.93,
+     "avg_win": 7.47,
+     "avg_loss": -4.45,
+     "profit_factor": 0.7,
+     "expectancy": -0.93,
+     "best": 14.01,
+     "worst": -7.65
+    },
+    "sector_wave": {
+     "n": 23,
+     "win_rate": 39.1,
+     "avg_return": -0.44,
+     "avg_win": 8.62,
+     "avg_loss": -6.26,
+     "profit_factor": 0.89,
+     "expectancy": -0.44,
+     "best": 22.32,
+     "worst": -9.7
+    },
+    "trend_following": {
+     "n": 5,
+     "win_rate": 40.0,
+     "avg_return": -0.92,
+     "avg_win": 11.58,
+     "avg_loss": -9.26,
+     "profit_factor": 0.83,
+     "expectancy": -0.92,
+     "best": 16.47,
+     "worst": -12.59
+    },
+    "value": {
+     "n": 22,
+     "win_rate": 18.2,
+     "avg_return": 0.34,
+     "avg_win": 30.0,
+     "avg_loss": -6.26,
+     "profit_factor": 1.07,
+     "expectancy": 0.34,
+     "best": 30.0,
+     "worst": -15.34
+    },
+    "wyckoff": {
+     "n": 7,
+     "win_rate": 57.1,
+     "avg_return": 8.84,
+     "avg_win": 16.87,
+     "avg_loss": -1.88,
+     "profit_factor": 11.99,
+     "expectancy": 8.84,
+     "best": 26.65,
+     "worst": -5.63
+    }
+   },
+   "by_month": [
+    {
+     "month": "2026-01",
+     "n": 55,
+     "win_rate": 40.0,
+     "avg_return": -0.7,
+     "avg_win": 5.51,
+     "avg_loss": -4.85,
+     "profit_factor": 0.76,
+     "expectancy": -0.7,
+     "best": 12.45,
+     "worst": -10.94
+    },
+    {
+     "month": "2026-02",
+     "n": 40,
+     "win_rate": 7.5,
+     "avg_return": -4.52,
+     "avg_win": 3.03,
+     "avg_loss": -5.14,
+     "profit_factor": 0.05,
+     "expectancy": -4.52,
+     "best": 6.47,
+     "worst": -12.15
+    },
+    {
+     "month": "2026-05",
+     "n": 25,
+     "win_rate": 28.0,
+     "avg_return": 0.08,
+     "avg_win": 15.25,
+     "avg_loss": -5.82,
+     "profit_factor": 1.02,
+     "expectancy": 0.08,
+     "best": 30.0,
+     "worst": -15.34
+    },
+    "... (10 phần tử)"
+   ],
+   "by_status": {
+    "open": 50,
+    "target1": 0,
+    "target2": 24,
+    "stopped": 203,
+    "expired": 204
+   },
+   "note": "Kết quả tính theo giá mục tiêu/dừng lỗ lý thuyết, chưa gồm phí, thuế, trượt giá; là kết quả mô phỏng trên dữ liệu lịch sử, không phải giao dịch thật.",
+   "forecast": {
+    "available": true,
+    "model": "LogisticRegression (walk-forward, cửa sổ mở rộng, bước 60 phiên)",
+    "horizons": [
+     {
+      "horizon": 1,
+      "threshold_pct": 0.41,
+      "calibrated": false,
+      "scenarios": [
+       {
+        "name": "Tăng điểm",
+        "prob": null,
+        "key": "up",
+        "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+        "range": [
+         1336.2,
+         1355.7
+        ],
+        "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+        "invalidate": "Đóng cửa dưới 1,273"
+       },
+       {
+        "name": "Đi ngang",
+        "prob": null,
+        "key": "flat",
+        "condition": "Dao động trong biên ±0.4% quanh 1,331",
+        "range": [
+         1325.3,
+         1336.2
+        ],
+        "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+        "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+       },
+       {
+        "name": "Giảm điểm",
+        "prob": null,
+        "key": "down",
+        "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+        "range": [
+         1305.9,
+         1325.3
+        ],
+        "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+        "invalidate": "Lấy lại 1,331 trong 2 phiên"
+       }
+      ],
+      "support": 1272.6,
+      "resistance": 1339.4,
+      "oos": {
+       "samples": 494,
+       "accuracy": 0.35,
+       "baseline_accuracy": 0.364,
+       "gain": -0.014,
+       "reliability": [
+        {
+         "conf_from": 0.3,
+         "conf_to": 0.4,
+         "n": 90,
+         "accuracy": 0.3
+        },
+        {
+         "conf_from": 0.4,
+         "conf_to": 0.5,
+         "n": 206,
+         "accuracy": 0.354
+        },
+        {
+         "conf_from": 0.5,
+         "conf_to": 0.6,
+         "n": 116,
+         "accuracy": 0.328
+        },
+        "... (6 phần tử)"
+       ]
+      },
+      "reason": "Độ chính xác ngoài mẫu 35.0% chưa vượt mức cơ sở 36.4% + 2 điểm, nên không hiển thị xác suất."
+     },
+     {
+      "horizon": 2,
+      "threshold_pct": 0.6,
+      "calibrated": false,
+      "scenarios": [
+       {
+        "name": "Tăng điểm",
+        "prob": null,
+        "key": "up",
+        "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+        "range": [
+         1338.7,
+         1366.2
+        ],
+        "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+        "invalidate": "Đóng cửa dưới 1,273"
+       },
+       {
+        "name": "Đi ngang",
+        "prob": null,
+        "key": "flat",
+        "condition": "Dao động trong biên ±0.6% quanh 1,331",
+        "range": [
+         1322.8,
+         1338.7
+        ],
+        "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+        "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+       },
+       {
+        "name": "Giảm điểm",
+        "prob": null,
+        "key": "down",
+        "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+        "range": [
+         1295.4,
+         1322.8
+        ],
+        "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+        "invalidate": "Lấy lại 1,331 trong 2 phiên"
+       }
+      ],
+      "support": 1272.6,
+      "resistance": 1339.4,
+      "oos": {
+       "samples": 493,
+       "accuracy": 0.391,
+       "baseline_accuracy": 0.373,
+       "gain": 0.018,
+       "reliability": [
+        {
+         "conf_from": 0.3,
+         "conf_to": 0.4,
+         "n": 76,
+         "accuracy": 0.355
+        },
+        {
+         "conf_from": 0.4,
+         "conf_to": 0.5,
+         "n": 182,
+         "accuracy": 0.429
+        },
+        {
+         "conf_from": 0.5,
+         "conf_to": 0.6,
+         "n": 91,
+         "accuracy": 0.341
+        },
+        "... (7 phần tử)"
+       ]
+      },
+      "reason": "Độ chính xác ngoài mẫu 39.1% chưa vượt mức cơ sở 37.3% + 2 điểm, nên không hiển thị xác suất."
+     },
+     {
+      "horizon": 3,
+      "threshold_pct": 0.72,
+      "calibrated": false,
+      "scenarios": [
+       {
+        "name": "Tăng điểm",
+        "prob": null,
+        "key": "up",
+        "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+        "range": [
+         1340.3,
+         1374.0
+        ],
+        "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+        "invalidate": "Đóng cửa dưới 1,273"
+       },
+       {
+        "name": "Đi ngang",
+        "prob": null,
+        "key": "flat",
+        "condition": "Dao động trong biên ±0.7% quanh 1,331",
+        "range": [
+         1321.2,
+         1340.3
+        ],
+        "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+        "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+       },
+       {
+        "name": "Giảm điểm",
+        "prob": null,
+        "key": "down",
+        "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+        "range": [
+         1287.6,
+         1321.2
+        ],
+        "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+        "invalidate": "Lấy lại 1,331 trong 2 phiên"
+       }
+      ],
+      "support": 1272.6,
+      "resistance": 1339.4,
+      "oos": {
+       "samples": 492,
+       "accuracy": 0.374,
+       "baseline_accuracy": 0.372,
+       "gain": 0.002,
+       "reliability": [
+        {
+         "conf_from": 0.3,
+         "conf_to": 0.4,
+         "n": 72,
+         "accuracy": 0.361
+        },
+        {
+         "conf_from": 0.4,
+         "conf_to": 0.5,
+         "n": 170,
+         "accuracy": 0.335
+        },
+        {
+         "conf_from": 0.5,
+         "conf_to": 0.6,
+         "n": 96,
+         "accuracy": 0.312
+        },
+        "... (7 phần tử)"
+       ]
+      },
+      "reason": "Độ chính xác ngoài mẫu 37.4% chưa vượt mức cơ sở 37.2% + 2 điểm, nên không hiển thị xác suất."
+     },
+     "... (6 phần tử)"
+    ],
+    "note": "Xác suất chỉ hiển thị cho kỳ hạn đã vượt kiểm định ngoài mẫu. Dự báo là kết quả thống kê, không phải khuyến nghị."
+   }
+  }
+ }
+}

@@ -1,0 +1,48 @@
+# Render Blueprint – dựng máy chủ API StockVision AI (miễn phí) cho bản cài trên điện thoại.
+# Cách dùng: https://dashboard.render.com -> New -> Blueprint -> chọn kho GitHub này. Chi tiết: docs/trien-khai-may-chu.md
+#
+# Cần 1 cơ sở dữ liệu PostgreSQL bền vững để tài khoản không mất khi máy chủ khởi động lại
+# (gợi ý: Neon – https://neon.tech, gói miễn phí không hết hạn). Dán chuỗi kết nối vào DATABASE_URL khi Render hỏi.
+services:
+  - type: web
+    name: stockvision-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: JWT_SECRET
+        generateValue: true          # Render tự sinh khóa ngẫu nhiên – không dùng khóa mặc định
+      - key: DATABASE_URL
+        sync: false                  # postgresql://USER:PASSWORD@HOST/DB?sslmode=require
+      - key: ADMIN_EMAILS
+        sync: false                  # email của bạn -> tự thành quản trị viên sau khi đăng ký
+      - key: CORS_ORIGINS
+        value: "*"                   # an toàn vì xác thực bằng header Bearer; có thể thu hẹp thành https://<tai-khoan>.github.io
+      - key: TRUST_PROXY
+        value: "true"                # lấy IP thật của người dùng từ X-Forwarded-For
+      - key: STARTUP_BLOCKING
+        value: "false"               # mở cổng ngay, đồng bộ + tính toán chạy nền
+      - key: DATA_PROVIDER
+        value: demo                  # dữ liệu mô phỏng (nhãn DEMO) cho tới khi nối nguồn thật
+      - key: DEMO_YEARS
+        value: "2"                   # gói miễn phí 512 MB RAM: giữ 2 năm dữ liệu
+      # --- Tùy chọn: gửi email (mã xác thực, đặt lại mật khẩu). Bỏ trống = đăng ký không cần xác thực email.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      # --- Tùy chọn: bật nút "Đăng nhập với Google"
+      - key: GOOGLE_CLIENT_ID
+        sync: false

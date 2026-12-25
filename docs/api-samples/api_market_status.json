@@ -1,0 +1,30 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/status",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "freshness": {
+    "last_bar_date": "2026-12-24",
+    "expected_latest": "2026-12-24",
+    "lag_days": 0,
+    "stale": false
+   },
+   "computed_at": 1798048124.864077,
+   "stocks": 62,
+   "indices": 8
+  }
+ }
+}

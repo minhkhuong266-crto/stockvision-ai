@@ -1,0 +1,244 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/radar",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "items": [
+    {
+     "ticker": "NT2",
+     "name": "Điện lực Dầu khí Nhơn Trạch 2",
+     "sector": "Điện",
+     "exchange": "HOSE",
+     "close": 19450.0,
+     "ref": 19300.0,
+     "ceiling": 20650.0,
+     "floor": 17950.0,
+     "change": 150.0,
+     "change_pct": 0.78,
+     "volume": 774800.0,
+     "value": 15048910663.0,
+     "market_cap": 5601600000000.0,
+     "ai_score": 68.1,
+     "grade": "B",
+     "radar_score": 72.2,
+     "smart_money_score": 72.3,
+     "smart_money_state": "Có dấu hiệu tích lũy",
+     "signal_type": "mua_tham_do",
+     "signal_age": 12,
+     "rs20": 6.32,
+     "pe": 8.2,
+     "pb": 1.22,
+     "roe": 16.9,
+     "vol_ratio": 0.57,
+     "foreign_net_5d": -2927174306.0,
+     "sector_score": 62.0,
+     "above_ma20": true,
+     "above_ma50": true,
+     "rsi": 63.7,
+     "consolidation_days": 64,
+     "range20": 10.03,
+     "cmf": 0.241,
+     "dist_to_resistance": null,
+     "bb_width_pct": 0.61,
+     "radar_label": "Đang hình thành",
+     "components": [
+      {
+       "key": "thoi_gian_tich_luy",
+       "name": "Thời gian tích lũy",
+       "points": 12.0
+      },
+      {
+       "key": "do_chat_nen",
+       "name": "Độ chặt nền giá",
+       "points": 9.5
+      },
+      {
+       "key": "co_hep_bien_dong",
+       "name": "Mức co hẹp biến động",
+       "points": 4.8
+      },
+      "... (9 phần tử)"
+     ],
+     "traps": []
+    },
+    {
+     "ticker": "VHC",
+     "name": "Vĩnh Hoàn",
+     "sector": "Thủy sản",
+     "exchange": "HOSE",
+     "close": 45250.0,
+     "ref": 44900.0,
+     "ceiling": 48040.0,
+     "floor": 41760.0,
+     "change": 350.0,
+     "change_pct": 0.78,
+     "volume": 3323300.0,
+     "value": 149208568776.0,
+     "market_cap": 10136000000000.0,
+     "ai_score": 81.6,
+     "grade": "A",
+     "radar_score": 71.7,
+     "smart_money_score": 80.8,
+     "smart_money_state": "Có dấu hiệu tích lũy",
+     "signal_type": "mua_xac_nhan",
+     "signal_age": 10,
+     "rs20": 8.29,
+     "pe": 9.1,
+     "pb": 1.57,
+     "roe": 20.2,
+     "vol_ratio": 1.37,
+     "foreign_net_5d": -3791042345.0,
+     "sector_score": 78.0,
+     "above_ma20": true,
+     "above_ma50": true,
+     "rsi": 71.9,
+     "consolidation_days": 5,
+     "range20": 11.6,
+     "cmf": 0.309,
+     "dist_to_resistance": null,
+     "bb_width_pct": 1.0,
+     "radar_label": "Đang hình thành",
+     "components": [
+      {
+       "key": "thoi_gian_tich_luy",
+       "name": "Thời gian tích lũy",
+       "points": 0.0
+      },
+      {
+       "key": "do_chat_nen",
+       "name": "Độ chặt nền giá",
+       "points": 8.5
+      },
+      {
+       "key": "co_hep_bien_dong",
+       "name": "Mức co hẹp biến động",
+       "points": 7.3
+      },
+      "... (9 phần tử)"
+     ],
+     "traps": []
+    },
+    {
+     "ticker": "GEG",
+     "name": "Điện Gia Lai",
+     "sector": "Năng lượng",
+     "exchange": "HOSE",
+     "close": 14000.0,
+     "ref": 14100.0,
+     "ceiling": 15080.0,
+     "floor": 13120.0,
+     "change": -100.0,
+     "change_pct": -0.71,
+     "volume": 1775900.0,
+     "value": 24929452064.0,
+     "market_cap": 4760000000000.0,
+     "ai_score": 67.0,
+     "grade": "B",
+     "radar_score": 71.6,
+     "smart_money_score": 84.3,
+     "smart_money_state": "Trung tính",
+     "signal_type": "mua_xac_nhan",
+     "signal_age": 2,
+     "rs20": 10.41,
+     "pe": 16.6,
+     "pb": 2.38,
+     "roe": 16.6,
+     "vol_ratio": 0.59,
+     "foreign_net_5d": -3395069808.0,
+     "sector_score": 82.0,
+     "above_ma20": true,
+     "above_ma50": true,
+     "rsi": 68.9,
+     "consolidation_days": 0,
+     "range20": 13.93,
+     "cmf": 0.309,
+     "dist_to_resistance": 2.14,
+     "bb_width_pct": 0.84,
+     "radar_label": "Đang hình thành",
+     "components": [
+      {
+       "key": "thoi_gian_tich_luy",
+       "name": "Thời gian tích lũy",
+       "points": 0.0
+      },
+      {
+       "key": "do_chat_nen",
+       "name": "Độ chặt nền giá",
+       "points": 7.0
+      },
+      {
+       "key": "co_hep_bien_dong",
+       "name": "Mức co hẹp biến động",
+       "points": 5.3
+      },
+      "... (9 phần tử)"
+     ],
+     "traps": []
+    },
+    "... (40 phần tử)"
+   ],
+   "bands": [
+    {
+     "range": "0–39",
+     "label": "Chưa đủ điều kiện"
+    },
+    {
+     "range": "40–59",
+     "label": "Theo dõi"
+    },
+    {
+     "range": "60–79",
+     "label": "Đang hình thành"
+    },
+    "... (5 phần tử)"
+   ],
+   "traps": [
+    {
+     "ticker": "CTG",
+     "type": "price_up_flow_down",
+     "severity": "medium",
+     "title": "Giá tăng nhưng dòng tiền suy yếu",
+     "evidence": "Tăng 4.8% trong 5 phiên nhưng CMF -0.14 âm và khối lượng dưới trung bình.",
+     "note": "Chỉ dựa trên bằng chứng giá/khối lượng quan sát được; không kết luận hành vi thao túng."
+    },
+    {
+     "ticker": "STB",
+     "type": "bear_trap",
+     "severity": "info",
+     "title": "Bẫy giảm giá (Bear Trap)",
+     "evidence": "Phiên 2026-12-18 thủng đáy 25,150 rồi hồi phục trở lại trên mức đó.",
+     "note": "Chỉ dựa trên bằng chứng giá/khối lượng quan sát được; không kết luận hành vi thao túng."
+    },
+    {
+     "ticker": "SSI",
+     "type": "bear_trap",
+     "severity": "info",
+     "title": "Bẫy giảm giá (Bear Trap)",
+     "evidence": "Phiên 2026-12-18 thủng đáy 26,400 rồi hồi phục trở lại trên mức đó.",
+     "note": "Chỉ dựa trên bằng chứng giá/khối lượng quan sát được; không kết luận hành vi thao túng."
+    },
+    "... (11 phần tử)"
+   ],
+   "distribution": {
+    "Chưa đủ điều kiện": 22,
+    "Theo dõi": 20,
+    "Đang hình thành": 20,
+    "Gần đạt điều kiện": 0,
+    "Ưu tiên theo dõi": 0
+   }
+  }
+ }
+}

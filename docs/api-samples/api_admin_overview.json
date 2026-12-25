@@ -1,0 +1,87 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/admin/overview",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "users": [
+    {
+     "id": 1,
+     "email": "admin@stockvision.local",
+     "full_name": "Quản trị viên",
+     "role": "admin",
+     "mode": "pro",
+     "created_at": "2026-12-23T17:47:44.730068",
+     "is_active": true
+    },
+    {
+     "id": 2,
+     "email": "demo@stockvision.local",
+     "full_name": "Nhà đầu tư demo",
+     "role": "user",
+     "mode": "beginner",
+     "created_at": "2026-12-23T17:47:44.883560",
+     "is_active": true
+    }
+   ],
+   "counts": {
+    "signals": 1711,
+    "bars": 56280,
+    "news": 142,
+    "alerts": 15
+   },
+   "audit": [
+    {
+     "id": 4,
+     "user_id": 1,
+     "action": "login",
+     "detail": {},
+     "created_at": "2026-12-23T17:49:30.038238"
+    },
+    {
+     "id": 3,
+     "user_id": 2,
+     "action": "login",
+     "detail": {},
+     "created_at": "2026-12-23T17:49:29.926464"
+    },
+    {
+     "id": 2,
+     "user_id": 1,
+     "action": "login",
+     "detail": {},
+     "created_at": "2026-12-23T17:48:48.510124"
+    },
+    "... (4 phần tử)"
+   ],
+   "data_source": {
+    "provider": "demo",
+    "mode": "DEMO",
+    "seed": 99,
+    "synced_at": "2026-12-23T17:48:35.690564",
+    "as_of": "2026-12-24T15:00:00",
+    "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật."
+   },
+   "llm": {
+    "provider": "none",
+    "configured": false,
+    "model": null,
+    "base_url": null,
+    "note": "Khi chưa cấu hình, trợ lý dùng câu trả lời dựa trên quy tắc và dữ liệu trong hệ thống."
+   },
+   "api_cost_note": "Chi phí LLM phụ thuộc nhà cung cấp; xem docs/chi-phi-van-hanh.md"
+  }
+ }
+}

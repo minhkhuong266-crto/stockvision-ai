@@ -1,0 +1,143 @@
+{
+ "request": {
+  "method": "POST",
+  "path": "/api/risk/allocate",
+  "body": {
+   "amount": 100000000
+  },
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "name": "Thận trọng",
+    "invest_pct": 45.0,
+    "cash_pct": 66.7,
+    "lines": [
+     {
+      "ticker": "VHC",
+      "sector": "Thủy sản",
+      "price": 45250.0,
+      "weight_pct": 11.2,
+      "quantity": 200,
+      "amount": 9050000.0,
+      "ai_score": 81.6,
+      "stop_suggest": 42082.0
+     },
+     {
+      "ticker": "MSN",
+      "sector": "Thực phẩm",
+      "price": 95400.0,
+      "weight_pct": 11.2,
+      "quantity": 100,
+      "amount": 9540000.0,
+      "ai_score": 74.7,
+      "stop_suggest": 88722.0
+     },
+     {
+      "ticker": "NLG",
+      "sector": "Bất động sản",
+      "price": 66200.0,
+      "weight_pct": 11.2,
+      "quantity": 100,
+      "amount": 6620000.0,
+      "ai_score": 72.6,
+      "stop_suggest": 61566.0
+     },
+     "... (4 phần tử)"
+    ],
+    "max_loss_at_stop": 2329600.0,
+    "note": "Tỷ trọng tối đa theo sức khỏe thị trường 72/100: 90%."
+   },
+   {
+    "name": "Cân bằng",
+    "invest_pct": 67.5,
+    "cash_pct": 44.5,
+    "lines": [
+     {
+      "ticker": "VHC",
+      "sector": "Thủy sản",
+      "price": 45250.0,
+      "weight_pct": 13.5,
+      "quantity": 200,
+      "amount": 9050000.0,
+      "ai_score": 81.6,
+      "stop_suggest": 42082.0
+     },
+     {
+      "ticker": "BVH",
+      "sector": "Bảo hiểm",
+      "price": 40150.0,
+      "weight_pct": 13.5,
+      "quantity": 300,
+      "amount": 12045000.0,
+      "ai_score": 78.6,
+      "stop_suggest": 37340.0
+     },
+     {
+      "ticker": "NVL",
+      "sector": "Bất động sản",
+      "price": 8320.0,
+      "weight_pct": 13.5,
+      "quantity": 1600,
+      "amount": 13312000.0,
+      "ai_score": 78.3,
+      "stop_suggest": 7738.0
+     },
+     "... (5 phần tử)"
+    ],
+    "max_loss_at_stop": 3885770.0,
+    "note": "Tỷ trọng tối đa theo sức khỏe thị trường 72/100: 90%."
+   },
+   {
+    "name": "Tăng trưởng",
+    "invest_pct": 90.0,
+    "cash_pct": 28.8,
+    "lines": [
+     {
+      "ticker": "NT2",
+      "sector": "Điện",
+      "price": 19450.0,
+      "weight_pct": 15.0,
+      "quantity": 700,
+      "amount": 13615000.0,
+      "ai_score": 68.1,
+      "stop_suggest": 18088.0
+     },
+     {
+      "ticker": "VHC",
+      "sector": "Thủy sản",
+      "price": 45250.0,
+      "weight_pct": 15.0,
+      "quantity": 300,
+      "amount": 13575000.0,
+      "ai_score": 81.6,
+      "stop_suggest": 42082.0
+     },
+     {
+      "ticker": "GEG",
+      "sector": "Năng lượng",
+      "price": 14000.0,
+      "weight_pct": 15.0,
+      "quantity": 1000,
+      "amount": 14000000.0,
+      "ai_score": 67.0,
+      "stop_suggest": 13020.0
+     },
+     "... (6 phần tử)"
+    ],
+    "max_loss_at_stop": 4983300.0,
+    "note": "Tỷ trọng tối đa theo sức khỏe thị trường 72/100: 90%."
+   }
+  ]
+ }
+}

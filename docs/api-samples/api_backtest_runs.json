@@ -1,0 +1,63 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/backtest/runs",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "id": 2,
+    "created_at": "2026-12-23T17:49:31.603501",
+    "params": {
+     "tickers": null,
+     "strategies": [
+      "breakout"
+     ],
+     "initial_capital": 500000000,
+     "start": "2026-01-01",
+     "end": null,
+     "fee_rate": 0.0015,
+     "sell_tax_rate": 0.001,
+     "slippage_pct": 0.003,
+     "position_pct": 0.15,
+     "max_positions": 6,
+     "stop_atr_mult": null,
+     "trailing_atr_mult": null,
+     "max_hold_days": 30,
+     "max_volume_share": 0.05,
+     "require_market_ok": true,
+     "settlement_days": 2
+    },
+    "summary": {
+     "total_return_pct": -0.95,
+     "cagr_pct": -0.93,
+     "vnindex_return_pct": -1.01,
+     "max_drawdown_pct": -14.22,
+     "sharpe": -0.4,
+     "trades": 59,
+     "wins": 26,
+     "losses": 33,
+     "win_rate_pct": 44.1,
+     "profit_factor": 0.96,
+     "expectancy": -99610.0,
+     "avg_win": 5219395.0,
+     "avg_loss": -4290341.0,
+     "max_losing_streak": 11,
+     "final_equity": 495226833.0,
+     "total_pnl": -4773167.0
+    }
+   }
+  ]
+ }
+}

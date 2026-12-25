@@ -1,0 +1,49 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/briefing",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "session": "truoc_gio_giao_dich",
+   "session_name": "Trước giờ giao dịch",
+   "generated_at": "2026-12-24T00:49:30.122199",
+   "as_of": "2026-12-24",
+   "is_demo": true,
+   "paragraphs": [
+    "Sức khỏe thị trường đạt 72/100 điểm (Tăng trưởng mạnh), giảm 10 điểm so với phiên trước. VN-Index 1,330.77 (+0.83%). Thị trường đang ở giai đoạn 5: Xác nhận xu hướng tăng.",
+    "Dòng tiền đang tập trung vào nhóm cao su, bất động sản, năng lượng. Thanh khoản thấp hơn 8% so với trung bình 20 phiên. Độ rộng: 41 mã tăng / 19 mã giảm, 53% cổ phiếu trên MA20.",
+    "Nhóm ngành có dấu hiệu khởi động sóng mới: bđs khu công nghiệp.",
+    "... (4 phần tử)"
+   ],
+   "facts": {
+    "health": 71.5,
+    "health_delta": -10.2,
+    "vnindex": 1330.77,
+    "vnindex_change_pct": 0.83,
+    "leaders": [
+     "Cao su",
+     "Bất động sản",
+     "Năng lượng"
+    ],
+    "improving": [
+     "BĐS khu công nghiệp"
+    ],
+    "breakouts": 3,
+    "preparing": 18,
+    "warnings": 1
+   }
+  }
+ }
+}

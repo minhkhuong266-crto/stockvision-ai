@@ -1,0 +1,56 @@
+# Mẫu phản hồi API (rút gọn: mảng chỉ giữ 3 phần tử đầu)
+
+Mọi phản hồi dạng `{meta: {source, mode, as_of, is_demo,...}, data: ...}` trừ auth.
+
+- `GET /api/market/indices` → `api_market_indices.json`
+- `GET /api/market/health` → `api_market_health.json`
+- `GET /api/market/cycle` → `api_market_cycle.json`
+- `GET /api/market/forecast` → `api_market_forecast.json`
+- `GET /api/market/reversal` → `api_market_reversal.json`
+- `GET /api/market/heatmap?period=1d` → `api_market_heatmap.json`
+- `GET /api/market/briefing` → `api_market_briefing.json`
+- `GET /api/market/today` → `api_market_today.json` (cần đăng nhập)
+- `GET /api/market/status` → `api_market_status.json`
+- `GET /api/sectors` → `api_sectors.json`
+- `GET /api/sectors/rrg` → `api_sectors_rrg.json`
+- `GET /api/sectors/waves` → `api_sectors_waves.json`
+- `GET /api/sectors/Ngân hàng` → `api_sectors_Ngân_hàng.json`
+- `GET /api/stocks?limit=3` → `api_stocks.json`
+- `GET /api/stocks/search?q=fp` → `api_stocks_search.json`
+- `GET /api/stocks/FPT/candles?tf=1D&limit=5` → `api_stocks_FPT_candles.json`
+- `GET /api/stocks/FPT/candles?tf=15m` → `api_stocks_FPT_candles.json`
+- `GET /api/stocks/FPT/overview` → `api_stocks_FPT_overview.json`
+- `GET /api/stocks/VCB/fundamentals` → `api_stocks_VCB_fundamentals.json`
+- `GET /api/stocks/FPT/valuation` → `api_stocks_FPT_valuation.json`
+- `GET /api/stocks/FPT/flow` → `api_stocks_FPT_flow.json`
+- `GET /api/stocks/FPT/news` → `api_stocks_FPT_news.json`
+- `GET /api/stocks/FPT/signals` → `api_stocks_FPT_signals.json`
+- `GET /api/signals?days=30` → `api_signals.json`
+- `GET /api/signals/open` → `api_signals_open.json`
+- `GET /api/performance` → `api_performance.json`
+- `GET /api/screener/presets` → `api_screener_presets.json`
+- `GET /api/screener/presets/5` → `api_screener_presets_5.json`
+- `POST /api/screener/custom` → `api_screener_custom_POST.json`
+- `POST /api/screener/natural` → `api_screener_natural_POST.json`
+- `GET /api/radar` → `api_radar.json`
+- `GET /api/news` → `api_news.json`
+- `GET /api/copilot/status` → `api_copilot_status.json`
+- `POST /api/copilot/ask` → `api_copilot_ask_POST.json` (cần đăng nhập)
+- `GET /api/copilot/history` → `api_copilot_history.json` (cần đăng nhập)
+- `GET /api/backtest/strategies` → `api_backtest_strategies.json`
+- `POST /api/backtest/run` → `api_backtest_run_POST.json` (cần đăng nhập)
+- `GET /api/backtest/runs` → `api_backtest_runs.json` (cần đăng nhập)
+- `GET /api/paper` → `api_paper.json` (cần đăng nhập)
+- `POST /api/paper/orders` → `api_paper_orders_POST.json` (cần đăng nhập)
+- `GET /api/journal` → `api_journal.json` (cần đăng nhập)
+- `GET /api/alerts` → `api_alerts.json` (cần đăng nhập)
+- `GET /api/screens` → `api_screens.json` (cần đăng nhập)
+- `GET /api/system` → `api_system.json`
+- `GET /api/portfolios` → `api_portfolios.json` (cần đăng nhập)
+- `GET /api/portfolios/1` → `api_portfolios_1.json` (cần đăng nhập)
+- `POST /api/risk/position-size` → `api_risk_position-size_POST.json`
+- `POST /api/risk/stress` → `api_risk_stress_POST.json`
+- `POST /api/risk/allocate` → `api_risk_allocate_POST.json`
+- `GET /api/auth/me` → `api_auth_me.json` (cần đăng nhập)
+- `GET /api/stocks/watchlist/mine` → `api_stocks_watchlist_mine.json` (cần đăng nhập)
+- `GET /api/admin/overview` → `api_admin_overview.json` (cần đăng nhập)

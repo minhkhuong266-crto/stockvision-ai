@@ -1,0 +1,33 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/stocks/search?q=fp",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "ticker": "FRT",
+    "name": "FPT Retail",
+    "sector": "Bán lẻ",
+    "is_index": false
+   },
+   {
+    "ticker": "FPT",
+    "name": "FPT",
+    "sector": "Công nghệ",
+    "is_index": false
+   }
+  ]
+ }
+}

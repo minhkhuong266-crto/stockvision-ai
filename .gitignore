@@ -1,0 +1,13 @@
+.env
+*.db
+*.db-journal
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/.venv/
+frontend/node_modules/
+frontend/.next/
+frontend/.next-build/
+frontend/out/
+backups/
+.DS_Store

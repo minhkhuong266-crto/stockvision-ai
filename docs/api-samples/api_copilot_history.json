@@ -1,0 +1,43 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/copilot/history",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "role": "user",
+    "content": "Danh mục của tôi đang có rủi ro gì?",
+    "meta": {},
+    "created_at": "2026-12-23T17:48:46.250863"
+   },
+   {
+    "role": "assistant",
+    "content": "[DEMO – dữ liệu mô phỏng] Dữ liệu cập nhật đến phiên 2026-12-24.\n\n**[Dữ kiện]**\n- Portfolio Health Score 96.8/100; tiền mặt 41.0%; tương quan trung bình 0.3\n- Các mã dưới MA50: FPT, SSI\n\n**[Nhận định]...",
+    "meta": {
+     "kind": "portfolio",
+     "llm_used": false
+    },
+    "created_at": "2026-12-23T17:48:46.252842"
+   },
+   {
+    "role": "user",
+    "content": "Nếu VN-Index giảm 5% thì danh mục của tôi có thể bị ảnh hưởng như thế nào?",
+    "meta": {},
+    "created_at": "2026-12-23T17:48:46.268528"
+   },
+   "... (6 phần tử)"
+  ]
+ }
+}

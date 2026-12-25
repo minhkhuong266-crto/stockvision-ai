@@ -1,0 +1,246 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/market/forecast",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "available": true,
+   "model": "LogisticRegression (walk-forward, cửa sổ mở rộng, bước 60 phiên)",
+   "horizons": [
+    {
+     "horizon": 1,
+     "threshold_pct": 0.41,
+     "calibrated": false,
+     "scenarios": [
+      {
+       "name": "Tăng điểm",
+       "prob": null,
+       "key": "up",
+       "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+       "range": [
+        1336.2,
+        1355.7
+       ],
+       "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+       "invalidate": "Đóng cửa dưới 1,273"
+      },
+      {
+       "name": "Đi ngang",
+       "prob": null,
+       "key": "flat",
+       "condition": "Dao động trong biên ±0.4% quanh 1,331",
+       "range": [
+        1325.3,
+        1336.2
+       ],
+       "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+       "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+      },
+      {
+       "name": "Giảm điểm",
+       "prob": null,
+       "key": "down",
+       "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+       "range": [
+        1305.9,
+        1325.3
+       ],
+       "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+       "invalidate": "Lấy lại 1,331 trong 2 phiên"
+      }
+     ],
+     "support": 1272.6,
+     "resistance": 1339.4,
+     "oos": {
+      "samples": 494,
+      "accuracy": 0.35,
+      "baseline_accuracy": 0.364,
+      "gain": -0.014,
+      "reliability": [
+       {
+        "conf_from": 0.3,
+        "conf_to": 0.4,
+        "n": 90,
+        "accuracy": 0.3
+       },
+       {
+        "conf_from": 0.4,
+        "conf_to": 0.5,
+        "n": 206,
+        "accuracy": 0.354
+       },
+       {
+        "conf_from": 0.5,
+        "conf_to": 0.6,
+        "n": 116,
+        "accuracy": 0.328
+       },
+       "... (6 phần tử)"
+      ]
+     },
+     "reason": "Độ chính xác ngoài mẫu 35.0% chưa vượt mức cơ sở 36.4% + 2 điểm, nên không hiển thị xác suất."
+    },
+    {
+     "horizon": 2,
+     "threshold_pct": 0.6,
+     "calibrated": false,
+     "scenarios": [
+      {
+       "name": "Tăng điểm",
+       "prob": null,
+       "key": "up",
+       "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+       "range": [
+        1338.7,
+        1366.2
+       ],
+       "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+       "invalidate": "Đóng cửa dưới 1,273"
+      },
+      {
+       "name": "Đi ngang",
+       "prob": null,
+       "key": "flat",
+       "condition": "Dao động trong biên ±0.6% quanh 1,331",
+       "range": [
+        1322.8,
+        1338.7
+       ],
+       "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+       "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+      },
+      {
+       "name": "Giảm điểm",
+       "prob": null,
+       "key": "down",
+       "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+       "range": [
+        1295.4,
+        1322.8
+       ],
+       "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+       "invalidate": "Lấy lại 1,331 trong 2 phiên"
+      }
+     ],
+     "support": 1272.6,
+     "resistance": 1339.4,
+     "oos": {
+      "samples": 493,
+      "accuracy": 0.391,
+      "baseline_accuracy": 0.373,
+      "gain": 0.018,
+      "reliability": [
+       {
+        "conf_from": 0.3,
+        "conf_to": 0.4,
+        "n": 76,
+        "accuracy": 0.355
+       },
+       {
+        "conf_from": 0.4,
+        "conf_to": 0.5,
+        "n": 182,
+        "accuracy": 0.429
+       },
+       {
+        "conf_from": 0.5,
+        "conf_to": 0.6,
+        "n": 91,
+        "accuracy": 0.341
+       },
+       "... (7 phần tử)"
+      ]
+     },
+     "reason": "Độ chính xác ngoài mẫu 39.1% chưa vượt mức cơ sở 37.3% + 2 điểm, nên không hiển thị xác suất."
+    },
+    {
+     "horizon": 3,
+     "threshold_pct": 0.72,
+     "calibrated": false,
+     "scenarios": [
+      {
+       "name": "Tăng điểm",
+       "prob": null,
+       "key": "up",
+       "condition": "Giữ trên hỗ trợ 1,273 và thanh khoản duy trì trên trung bình 20 phiên",
+       "range": [
+        1340.3,
+        1374.0
+       ],
+       "confirm": "Đóng cửa trên 1,339 với khối lượng tăng",
+       "invalidate": "Đóng cửa dưới 1,273"
+      },
+      {
+       "name": "Đi ngang",
+       "prob": null,
+       "key": "flat",
+       "condition": "Dao động trong biên ±0.7% quanh 1,331",
+       "range": [
+        1321.2,
+        1340.3
+       ],
+       "confirm": "Biên độ phiên thu hẹp, khối lượng giảm",
+       "invalidate": "Phá vỡ một trong hai biên với khối lượng lớn"
+      },
+      {
+       "name": "Giảm điểm",
+       "prob": null,
+       "key": "down",
+       "condition": "Thủng hỗ trợ 1,273, số mã giảm áp đảo",
+       "range": [
+        1287.6,
+        1321.2
+       ],
+       "confirm": "Đóng cửa dưới 1,273 với khối lượng tăng",
+       "invalidate": "Lấy lại 1,331 trong 2 phiên"
+      }
+     ],
+     "support": 1272.6,
+     "resistance": 1339.4,
+     "oos": {
+      "samples": 492,
+      "accuracy": 0.374,
+      "baseline_accuracy": 0.372,
+      "gain": 0.002,
+      "reliability": [
+       {
+        "conf_from": 0.3,
+        "conf_to": 0.4,
+        "n": 72,
+        "accuracy": 0.361
+       },
+       {
+        "conf_from": 0.4,
+        "conf_to": 0.5,
+        "n": 170,
+        "accuracy": 0.335
+       },
+       {
+        "conf_from": 0.5,
+        "conf_to": 0.6,
+        "n": 96,
+        "accuracy": 0.312
+       },
+       "... (7 phần tử)"
+      ]
+     },
+     "reason": "Độ chính xác ngoài mẫu 37.4% chưa vượt mức cơ sở 37.2% + 2 điểm, nên không hiển thị xác suất."
+    },
+    "... (6 phần tử)"
+   ],
+   "note": "Xác suất chỉ hiển thị cho kỳ hạn đã vượt kiểm định ngoài mẫu. Dự báo là kết quả thống kê, không phải khuyến nghị."
+  }
+ }
+}

@@ -1,0 +1,309 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/news",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "items": [
+    {
+     "id": 1,
+     "title": "[DEMO] NVL tăng 5.4% với thanh khoản đột biến",
+     "summary": "Cổ phiếu Novaland (NVL) đóng cửa tăng 5.4% trong phiên 24/12/2026. Khối lượng khớp 43,528,700 đơn vị. Đây là tin mô phỏng sinh từ dữ liệu DEMO.",
+     "source": "DEMO Newsroom",
+     "url": null,
+     "published_at": "2026-12-24T15:30:00",
+     "tickers": [
+      "NVL"
+     ],
+     "sectors": [
+      "Bất động sản"
+     ],
+     "sentiment": "positive",
+     "impact": 2,
+     "category": "thi_truong",
+     "analysis": {
+      "sentiment": "positive",
+      "impact": 2,
+      "sectors": [
+       "Bất động sản"
+      ],
+      "tickers": [
+       "NVL"
+      ],
+      "policy_impact": [],
+      "short_term": "Tích cực ngắn hạn: giá có thể phản ứng ngay trong 1–3 phiên.",
+      "long_term": "Ít tác động dài hạn.",
+      "loai": "du_kien",
+      "ghi_chu": "Phân loại bằng từ điển quy tắc; kết quả là nhận định tự động, không phải khuyến nghị."
+     },
+     "is_demo": true
+    },
+    {
+     "id": 3,
+     "title": "[DEMO] HSG tăng 5.0% với thanh khoản đột biến",
+     "summary": "Cổ phiếu Hoa Sen (HSG) đóng cửa tăng 5.0% trong phiên 23/12/2026. Khối lượng khớp 63,924,200 đơn vị. Đây là tin mô phỏng sinh từ dữ liệu DEMO.",
+     "source": "DEMO Newsroom",
+     "url": null,
+     "published_at": "2026-12-23T15:30:00",
+     "tickers": [
+      "HSG"
+     ],
+     "sectors": [
+      "Thép"
+     ],
+     "sentiment": "positive",
+     "impact": 2,
+     "category": "thi_truong",
+     "analysis": {
+      "sentiment": "positive",
+      "impact": 2,
+      "sectors": [
+       "Thép"
+      ],
+      "tickers": [
+       "HSG"
+      ],
+      "policy_impact": [],
+      "short_term": "Tích cực ngắn hạn: giá có thể phản ứng ngay trong 1–3 phiên.",
+      "long_term": "Ít tác động dài hạn.",
+      "loai": "du_kien",
+      "ghi_chu": "Phân loại bằng từ điển quy tắc; kết quả là nhận định tự động, không phải khuyến nghị."
+     },
+     "is_demo": true
+    },
+    {
+     "id": 2,
+     "title": "[DEMO] NVL tăng 5.9% với thanh khoản đột biến",
+     "summary": "Cổ phiếu Novaland (NVL) đóng cửa tăng 5.9% trong phiên 23/12/2026. Khối lượng khớp 31,825,300 đơn vị. Đây là tin mô phỏng sinh từ dữ liệu DEMO.",
+     "source": "DEMO Newsroom",
+     "url": null,
+     "published_at": "2026-12-23T15:30:00",
+     "tickers": [
+      "NVL"
+     ],
+     "sectors": [
+      "Bất động sản"
+     ],
+     "sentiment": "positive",
+     "impact": 2,
+     "category": "thi_truong",
+     "analysis": {
+      "sentiment": "positive",
+      "impact": 2,
+      "sectors": [
+       "Bất động sản"
+      ],
+      "tickers": [
+       "NVL"
+      ],
+      "policy_impact": [],
+      "short_term": "Tích cực ngắn hạn: giá có thể phản ứng ngay trong 1–3 phiên.",
+      "long_term": "Ít tác động dài hạn.",
+      "loai": "du_kien",
+      "ghi_chu": "Phân loại bằng từ điển quy tắc; kết quả là nhận định tự động, không phải khuyến nghị."
+     },
+     "is_demo": true
+    },
+    "... (80 phần tử)"
+   ],
+   "policy": [
+    {
+     "title": "[DEMO] Mỹ công bố thuế đối ứng mới với một số mặt hàng dệt may, gỗ",
+     "published_at": "2026-12-21T12:15:00",
+     "impact": [
+      {
+       "chu_de": "thuế đối ứng",
+       "huong_loi": [],
+       "bat_loi": [
+        "Dệt may",
+        "Gỗ và lâm sản",
+        "Thủy sản",
+        "... (4 phần tử)"
+       ],
+       "co_che": "Thuế nhập khẩu cao hơn làm giảm biên lợi nhuận xuất khẩu và dòng vốn FDI.",
+       "muc_chac_chan": "trung bình"
+      },
+      {
+       "chu_de": "thuế",
+       "huong_loi": [],
+       "bat_loi": [
+        "Dệt may",
+        "Thủy sản",
+        "Gỗ và lâm sản"
+       ],
+       "co_che": "Thay đổi thuế ảnh hưởng chi phí đầu vào hoặc giá bán.",
+       "muc_chac_chan": "trung bình"
+      },
+      {
+       "chu_de": "xuất khẩu",
+       "huong_loi": [
+        "Thủy sản",
+        "Dệt may",
+        "Gỗ và lâm sản",
+        "... (5 phần tử)"
+       ],
+       "bat_loi": [],
+       "co_che": "Đơn hàng xuất khẩu tăng kéo theo sản lượng và hoạt động cảng, vận tải.",
+       "muc_chac_chan": "trung bình"
+      }
+     ]
+    },
+    {
+     "title": "[DEMO] Luật Đất đai sửa đổi có hiệu lực, tháo gỡ pháp lý dự án",
+     "published_at": "2026-12-15T14:15:00",
+     "impact": [
+      {
+       "chu_de": "đất đai",
+       "huong_loi": [
+        "Bất động sản",
+        "BĐS khu công nghiệp"
+       ],
+       "bat_loi": [],
+       "co_che": "Pháp lý rõ ràng giúp mở khóa nguồn cung dự án và dòng tiền bán hàng.",
+       "muc_chac_chan": "trung bình"
+      }
+     ]
+    },
+    {
+     "title": "[DEMO] Giải ngân đầu tư công 11 tháng đạt 68% kế hoạch, cao hơn cùng kỳ",
+     "published_at": "2026-12-14T09:15:00",
+     "impact": [
+      {
+       "chu_de": "đầu tư công",
+       "huong_loi": [
+        "Đầu tư công",
+        "Xây dựng",
+        "Vật liệu xây dựng",
+        "... (4 phần tử)"
+       ],
+       "bat_loi": [],
+       "co_che": "Giải ngân hạ tầng tạo đơn hàng trực tiếp cho nhà thầu và vật liệu.",
+       "muc_chac_chan": "trung bình"
+      }
+     ]
+    },
+    "... (8 phần tử)"
+   ],
+   "policy_map": {
+    "lãi suất": {
+     "huong_loi": [
+      "Ngân hàng",
+      "Chứng khoán",
+      "Bất động sản"
+     ],
+     "bat_loi": [],
+     "co_che": "Lãi suất thấp làm giảm chi phí vốn, tăng định giá tài sản rủi ro và cải thiện cầu tín dụng."
+    },
+    "tín dụng": {
+     "huong_loi": [
+      "Ngân hàng",
+      "Bất động sản",
+      "Xây dựng"
+     ],
+     "bat_loi": [],
+     "co_che": "Room tín dụng cao hơn giúp ngân hàng tăng thu nhập lãi và doanh nghiệp BĐS tiếp cận vốn."
+    },
+    "đầu tư công": {
+     "huong_loi": [
+      "Đầu tư công",
+      "Xây dựng",
+      "Vật liệu xây dựng",
+      "... (4 phần tử)"
+     ],
+     "bat_loi": [],
+     "co_che": "Giải ngân hạ tầng tạo đơn hàng trực tiếp cho nhà thầu và vật liệu."
+    },
+    "thuế đối ứng": {
+     "huong_loi": [],
+     "bat_loi": [
+      "Dệt may",
+      "Gỗ và lâm sản",
+      "Thủy sản",
+      "... (4 phần tử)"
+     ],
+     "co_che": "Thuế nhập khẩu cao hơn làm giảm biên lợi nhuận xuất khẩu và dòng vốn FDI."
+    },
+    "thuế": {
+     "huong_loi": [],
+     "bat_loi": [
+      "Dệt may",
+      "Thủy sản",
+      "Gỗ và lâm sản"
+     ],
+     "co_che": "Thay đổi thuế ảnh hưởng chi phí đầu vào hoặc giá bán."
+    },
+    "đất đai": {
+     "huong_loi": [
+      "Bất động sản",
+      "BĐS khu công nghiệp"
+     ],
+     "bat_loi": [],
+     "co_che": "Pháp lý rõ ràng giúp mở khóa nguồn cung dự án và dòng tiền bán hàng."
+    },
+    "giá dầu": {
+     "huong_loi": [
+      "Dầu khí"
+     ],
+     "bat_loi": [
+      "Hàng không",
+      "Điện",
+      "Phân bón"
+     ],
+     "co_che": "Giá dầu tăng cải thiện doanh thu thượng nguồn nhưng tăng chi phí nhiên liệu."
+    },
+    "giá thép": {
+     "huong_loi": [
+      "Thép"
+     ],
+     "bat_loi": [
+      "Xây dựng"
+     ],
+     "co_che": "Giá bán tăng cải thiện biên lợi nhuận nhà sản xuất thép, tăng chi phí nhà thầu."
+    },
+    "nâng hạng": {
+     "huong_loi": [
+      "Chứng khoán",
+      "Ngân hàng"
+     ],
+     "bat_loi": [],
+     "co_che": "Dòng vốn ngoại thụ động vào thị trường làm tăng thanh khoản và phí môi giới."
+    },
+    "krx": {
+     "huong_loi": [
+      "Chứng khoán"
+     ],
+     "bat_loi": [],
+     "co_che": "Hệ thống mới mở đường cho sản phẩm mới và thanh khoản cao hơn."
+    },
+    "xuất khẩu": {
+     "huong_loi": [
+      "Thủy sản",
+      "Dệt may",
+      "Gỗ và lâm sản",
+      "... (5 phần tử)"
+     ],
+     "bat_loi": [],
+     "co_che": "Đơn hàng xuất khẩu tăng kéo theo sản lượng và hoạt động cảng, vận tải."
+    }
+   },
+   "categories": [
+    "doanh_nghiep",
+    "bao_cao_tai_chinh",
+    "co_tuc",
+    "... (7 phần tử)"
+   ]
+  }
+ }
+}

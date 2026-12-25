@@ -1,0 +1,5 @@
+# Thư viện dữ liệu thật (vnstock thế hệ 6) – phát hành qua kho riêng của Vnstock, KHÔNG có trên PyPI.
+# Cài:  pip install -r requirements-vnstock.txt
+--extra-index-url https://vnstocks.com/api/packages
+vnstock>=6.0.0,<7
+vnstock-oapi>=0.1.0,<1

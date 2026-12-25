@@ -1,0 +1,41 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/backtest/strategies",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "strategies": [
+    {
+     "key": "breakout",
+     "name": "Breakout – Vượt nền",
+     "doc": "Vượt nền: đóng cửa vượt đỉnh 20 phiên sau nền ≥15 phiên, KL > 1.5x TB20."
+    },
+    {
+     "key": "pullback",
+     "name": "Pullback – Điều chỉnh trong xu hướng tăng",
+     "doc": "Điều chỉnh trong xu hướng tăng: MA20>MA50, giá chạm MA20 (±2%), KL cạn khi điều chỉnh rồi nến tăng."
+    },
+    {
+     "key": "retest",
+     "name": "Retest – Kiểm định lại vùng phá vỡ",
+     "doc": "Kiểm định lại vùng phá vỡ: có breakout trong 3–12 phiên trước, giá quay về kiểm định đỉnh cũ rồi bật lên."
+    },
+    "... (14 phần tử)"
+   ],
+   "data_from": "2023-11-27",
+   "data_to": "2026-12-24"
+  }
+ }
+}

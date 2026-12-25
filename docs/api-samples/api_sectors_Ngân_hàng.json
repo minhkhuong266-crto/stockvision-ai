@@ -1,0 +1,136 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/sectors/Ngân hàng",
+  "body": null,
+  "auth": false
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "sector": {
+    "sector": "Ngân hàng",
+    "n": 7,
+    "ret5": 3.23,
+    "ret20": -5.47,
+    "ret60": 8.06,
+    "rs20": -6.61,
+    "rs60": -4.69,
+    "above_ma20": 42.86,
+    "above_ma50": 57.14,
+    "val_change": -39.21,
+    "value_share": 44.21,
+    "share_change": 0.67,
+    "foreign_net_10d": 3931293327450.3013,
+    "trend_up": false,
+    "ma20_slope": -2.0,
+    "breakout_count": 1,
+    "consolidating": 1,
+    "avg_rsi": 51.41428571428571,
+    "score": 39.0,
+    "flow": "Phục hồi",
+    "trend": "Giảm",
+    "phase": "Đi ngang",
+    "rank": 17
+   },
+   "members": [
+    {
+     "ticker": "TCB",
+     "name": "Ngân hàng Kỹ thương",
+     "close": 39900.0,
+     "change_pct": 3.64,
+     "volume": 142545500.0,
+     "value": 5580418278159.0,
+     "market_cap": 281295000000000.0,
+     "ai_score": 71.3,
+     "grade": "B+",
+     "rs20": 9.54,
+     "rs60": 18.29,
+     "vol_ratio": 2.36,
+     "radar_score": 60.5,
+     "smart_money_score": 77.9,
+     "smart_money_state": "Dòng tiền tăng tốc",
+     "signal_type": "mua_xac_nhan",
+     "pe": 14.6,
+     "roe": 14.3,
+     "above_ma20": true,
+     "above_ma50": true,
+     "consolidation_days": 0
+    },
+    {
+     "ticker": "ACB",
+     "name": "Ngân hàng Á Châu",
+     "close": 17800.0,
+     "change_pct": 2.01,
+     "volume": 15625800.0,
+     "value": 275667486416.0,
+     "market_cap": 79566000000000.0,
+     "ai_score": 62.9,
+     "grade": "B",
+     "rs20": 7.07,
+     "rs60": 15.31,
+     "vol_ratio": 0.64,
+     "radar_score": 65.3,
+     "smart_money_score": 75.6,
+     "smart_money_state": "Dòng tiền tăng tốc",
+     "signal_type": "mua_tham_do",
+     "pe": 6.8,
+     "roe": 18.6,
+     "above_ma20": true,
+     "above_ma50": true,
+     "consolidation_days": 18
+    },
+    {
+     "ticker": "VCB",
+     "name": "Ngân hàng Ngoại thương",
+     "close": 80100.0,
+     "change_pct": 0.25,
+     "volume": 13918500.0,
+     "value": 1114239474804.0,
+     "market_cap": 447678900000000.0,
+     "ai_score": 56.8,
+     "grade": "C",
+     "rs20": -8.22,
+     "rs60": -9.39,
+     "vol_ratio": 0.3,
+     "radar_score": 30.0,
+     "smart_money_score": 31.2,
+     "smart_money_state": "Dòng tiền suy yếu",
+     "signal_type": "mua_tham_do",
+     "pe": 5.6,
+     "roe": 22.6,
+     "above_ma20": false,
+     "above_ma50": true,
+     "consolidation_days": 0
+    },
+    "... (7 phần tử)"
+   ],
+   "history": [
+    {
+     "date": "2026-01-09",
+     "close": 122.15,
+     "value": 14350507212483.742
+    },
+    {
+     "date": "2026-01-12",
+     "close": 121.74,
+     "value": 11903229299586.19
+    },
+    {
+     "date": "2026-01-13",
+     "close": 121.8,
+     "value": 7358049158545.186
+    },
+    "... (250 phần tử)"
+   ]
+  }
+ }
+}

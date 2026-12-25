@@ -1,0 +1,270 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/portfolios/1",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "portfolio": {
+    "id": 1,
+    "name": "Danh mục thực tế (mẫu)",
+    "kind": "real",
+    "cash_adjust": 0.0,
+    "margin_debt": 0.0,
+    "created_at": "2026-12-23T17:47:44.884645"
+   },
+   "positions": [
+    {
+     "ticker": "VCB",
+     "name": "Ngân hàng Ngoại thương",
+     "sector": "Ngân hàng",
+     "quantity": 600.0,
+     "avg_cost": 71908.0,
+     "price": 80100.0,
+     "market_value": 48060000.0,
+     "unrealized": 4915380.0,
+     "unrealized_pct": 11.39,
+     "realized": 0.0,
+     "ai_score": 56.8,
+     "signal_type": "mua_tham_do",
+     "above_ma20": false,
+     "change_pct": 0.25,
+     "weight_pct": 16.02
+    },
+    {
+     "ticker": "FPT",
+     "name": "FPT",
+     "sector": "Công nghệ",
+     "quantity": 500.0,
+     "avg_cost": 89334.0,
+     "price": 87400.0,
+     "market_value": 43700000.0,
+     "unrealized": -966900.0,
+     "unrealized_pct": -2.16,
+     "realized": 0.0,
+     "ai_score": 44.0,
+     "signal_type": "mua_tham_do",
+     "above_ma20": false,
+     "change_pct": 0.58,
+     "weight_pct": 14.57
+    },
+    {
+     "ticker": "HPG",
+     "name": "Hòa Phát",
+     "sector": "Thép",
+     "quantity": 2000.0,
+     "avg_cost": 18978.0,
+     "price": 20600.0,
+     "market_value": 41200000.0,
+     "unrealized": 3243150.0,
+     "unrealized_pct": 8.54,
+     "realized": 0.0,
+     "ai_score": 65.3,
+     "signal_type": "mua_tham_do",
+     "above_ma20": true,
+     "change_pct": 2.23,
+     "weight_pct": 13.73
+    },
+    "... (5 phần tử)"
+   ],
+   "cash": 123130092.5,
+   "stock_value": 176880000.0,
+   "equity": 300010092.5,
+   "invested": 176869300.0,
+   "unrealized": 10700.0,
+   "realized": 0.0,
+   "dividends": 0.0,
+   "fees": 264907.5,
+   "cash_pct": 41.0,
+   "trades": [],
+   "metrics": {},
+   "health": {
+    "score": 96.8,
+    "components": [
+     {
+      "key": "tap_trung_co_phieu",
+      "name": "Tập trung cổ phiếu",
+      "points": 21.0
+     },
+     {
+      "key": "tap_trung_nganh",
+      "name": "Tập trung ngành",
+      "points": 15
+     },
+     {
+      "key": "tuong_quan",
+      "name": "Tương quan",
+      "points": 15
+     },
+     "... (7 phần tử)"
+    ],
+    "risks": [
+     "Các mã dưới MA50: FPT, SSI"
+    ],
+    "weights": {
+     "FPT": 14.6,
+     "HPG": 13.7,
+     "VCB": 16.0,
+     "SSI": 13.4,
+     "MWG": 1.2
+    },
+    "sector_weights": {
+     "Công nghệ": 14.6,
+     "Thép": 13.7,
+     "Ngân hàng": 16.0,
+     "Chứng khoán": 13.4,
+     "Bán lẻ": 1.2
+    },
+    "cash_pct": 41.0,
+    "avg_correlation": 0.3
+   },
+   "transactions": [
+    {
+     "id": 6,
+     "ticker": "MWG",
+     "side": "buy",
+     "quantity": 200.0,
+     "price": 50000.0,
+     "fee": 0.0,
+     "tax": 0.0,
+     "trade_date": "2026-12-01",
+     "note": ""
+    },
+    {
+     "id": 5,
+     "ticker": "SSI",
+     "side": "buy",
+     "quantity": 1500.0,
+     "price": 27350.0,
+     "fee": 0.0,
+     "tax": 0.0,
+     "trade_date": "2026-11-24",
+     "note": "Giao dịch mẫu"
+    },
+    {
+     "id": 4,
+     "ticker": "VCB",
+     "side": "buy",
+     "quantity": 600.0,
+     "price": 71800.0,
+     "fee": 0.0,
+     "tax": 0.0,
+     "trade_date": "2026-10-26",
+     "note": "Giao dịch mẫu"
+    },
+    "... (6 phần tử)"
+   ],
+   "equity_curve": [
+    {
+     "date": "2026-01-09",
+     "equity": 0.0,
+     "cash": 0.0,
+     "vnindex": 1348.86
+    },
+    {
+     "date": "2026-01-12",
+     "equity": 0.0,
+     "cash": 0.0,
+     "vnindex": 1345.59
+    },
+    {
+     "date": "2026-01-13",
+     "equity": 0.0,
+     "cash": 0.0,
+     "vnindex": 1347.18
+    },
+    "... (250 phần tử)"
+   ],
+   "stress": [
+    {
+     "shock_pct": -3,
+     "portfolio_pnl": -4925574.0,
+     "portfolio_pct": -1.64,
+     "equity_after": 295084518.0,
+     "detail": [
+      {
+       "ticker": "VCB",
+       "beta": 0.9,
+       "pnl": -1290665.0
+      },
+      {
+       "ticker": "FPT",
+       "beta": 0.65,
+       "pnl": -858305.0
+      },
+      {
+       "ticker": "HPG",
+       "beta": 1.15,
+       "pnl": -1425663.0
+      },
+      "... (5 phần tử)"
+     ]
+    },
+    {
+     "shock_pct": -5,
+     "portfolio_pnl": -8209290.0,
+     "portfolio_pct": -2.74,
+     "equity_after": 291800802.0,
+     "detail": [
+      {
+       "ticker": "VCB",
+       "beta": 0.9,
+       "pnl": -2151109.0
+      },
+      {
+       "ticker": "FPT",
+       "beta": 0.65,
+       "pnl": -1430509.0
+      },
+      {
+       "ticker": "HPG",
+       "beta": 1.15,
+       "pnl": -2376105.0
+      },
+      "... (5 phần tử)"
+     ]
+    },
+    {
+     "shock_pct": -10,
+     "portfolio_pnl": -16418581.0,
+     "portfolio_pct": -5.47,
+     "equity_after": 283591512.0,
+     "detail": [
+      {
+       "ticker": "VCB",
+       "beta": 0.9,
+       "pnl": -4302217.0
+      },
+      {
+       "ticker": "FPT",
+       "beta": 0.65,
+       "pnl": -2861017.0
+      },
+      {
+       "ticker": "HPG",
+       "beta": 1.15,
+       "pnl": -4752210.0
+      },
+      "... (5 phần tử)"
+     ]
+    },
+    "... (4 phần tử)"
+   ],
+   "exposure_guide": {
+    "max_exposure_pct": 90,
+    "note": "Tăng trưởng mạnh: có thể giải ngân gần tối đa, giữ kỷ luật cắt lỗ."
+   }
+  }
+ }
+}

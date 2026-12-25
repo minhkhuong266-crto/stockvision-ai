@@ -1,0 +1,39 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/screens",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": [
+   {
+    "id": 1,
+    "name": "Lọc của tôi",
+    "conditions": {
+     "op": "and",
+     "children": [
+      {
+       "field": "ai_score",
+       "op": ">",
+       "value": 70
+      }
+     ]
+    },
+    "alert_enabled": true,
+    "shared": false,
+    "mine": true,
+    "last_matches": []
+   }
+  ]
+ }
+}

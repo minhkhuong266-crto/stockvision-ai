@@ -1,0 +1,119 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/api/journal",
+  "body": null,
+  "auth": true
+ },
+ "status": 200,
+ "response_truncated": {
+  "meta": {
+   "source": "demo",
+   "mode": "DEMO",
+   "description": "Dữ liệu MÔ PHỎNG sinh bằng thuật toán theo seed, không phải dữ liệu thị trường thật.",
+   "as_of": "2026-12-24",
+   "loaded_at": "2026-12-23T17:48:36.390065",
+   "is_demo": true
+  },
+  "data": {
+   "entries": [
+    {
+     "id": 1,
+     "ticker": "FPT",
+     "side": "buy",
+     "price": 100000.0,
+     "quantity": 100.0,
+     "reason": "vượt nền",
+     "plan": "cắt lỗ 95",
+     "planned_stop": 95000.0,
+     "planned_target": 115000.0,
+     "emotion_before": "hưng phấn",
+     "emotion_after": "",
+     "mistakes": "",
+     "outcome_pct": null,
+     "strategy": "breakout",
+     "trade_date": "2026-12-10"
+    }
+   ],
+   "analysis": {
+    "discipline_score": 100,
+    "findings": [],
+    "stats": {
+     "entries": 1,
+     "with_plan": 1,
+     "avg_outcome_pct": null,
+     "win_rate_pct": null,
+     "emotions": {
+      "hưng phấn": 1
+     }
+    }
+   },
+   "weekly": {
+    "period": "week",
+    "from": "2026-12-03",
+    "to": "2026-12-10",
+    "current": {
+     "discipline_score": 100,
+     "findings": [],
+     "stats": {
+      "entries": 1,
+      "with_plan": 1,
+      "avg_outcome_pct": null,
+      "win_rate_pct": null,
+      "emotions": {
+       "hưng phấn": 1
+      }
+     }
+    },
+    "previous": {
+     "discipline_score": 100,
+     "findings": [],
+     "stats": {
+      "entries": 0,
+      "with_plan": 0,
+      "avg_outcome_pct": null,
+      "win_rate_pct": null,
+      "emotions": {}
+     }
+    },
+    "delta_discipline": 0,
+    "advice": [
+     "Duy trì kỷ luật hiện tại."
+    ]
+   },
+   "monthly": {
+    "period": "month",
+    "from": "2026-11-10",
+    "to": "2026-12-10",
+    "current": {
+     "discipline_score": 100,
+     "findings": [],
+     "stats": {
+      "entries": 1,
+      "with_plan": 1,
+      "avg_outcome_pct": null,
+      "win_rate_pct": null,
+      "emotions": {
+       "hưng phấn": 1
+      }
+     }
+    },
+    "previous": {
+     "discipline_score": 100,
+     "findings": [],
+     "stats": {
+      "entries": 0,
+      "with_plan": 0,
+      "avg_outcome_pct": null,
+      "win_rate_pct": null,
+      "emotions": {}
+     }
+    },
+    "delta_discipline": 0,
+    "advice": [
+     "Duy trì kỷ luật hiện tại."
+    ]
+   }
+  }
+ }
+}
