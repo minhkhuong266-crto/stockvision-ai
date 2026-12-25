@@ -11,6 +11,8 @@ Hệ thống gồm **backend FastAPI** (thu thập dữ liệu, 14 chiến lư�
 
 ## Cài trên iPhone qua link GitHub
 
+**Link cài: <https://minhkhuong266-crto.github.io/stockvision-ai/>** (phát hành từ kho này, cập nhật tự động mỗi lần đẩy mã).
+
 Ứng dụng là PWA: đưa giao diện lên **GitHub Pages**, mở link bằng Safari → *Chia sẻ* → *Thêm vào MH chính*.
 
 1. Đẩy kho này lên GitHub (kho **Public**), bật *Settings → Pages → Source: GitHub Actions* – workflow `.github/workflows/deploy-pages.yml` tự build và phát hành tại `https://<tai-khoan>.github.io/<ten-kho>/`.

@@ -2,6 +2,8 @@
 
 Tài liệu này mô tả cách biến StockVision AI thành ứng dụng cài được trên iPhone (và Android, máy tính) chỉ bằng một đường link GitHub.
 
+> **Link đang chạy:** <https://minhkhuong266-crto.github.io/stockvision-ai/> – phát hành từ kho <https://github.com/minhkhuong266-crto/stockvision-ai> ngày 25/12/2026. Mục 2 bên dưới đã làm xong cho kho này; chỉ cần làm lại nếu tạo kho khác.
+
 ## 1. Cách hoạt động
 
 ```
@@ -78,7 +80,12 @@ Khác biệt của bản tĩnh so với bản chạy `npm run dev`: trang cổ p
 - Build tĩnh 34 trang với tiền tố `/stockvision-ai`; manifest, 3 biểu tượng, 11 ảnh khởi động, service worker đều tải đúng đường dẫn; không còn yêu cầu 404.
 - Chạy thử ở khung 375×812 (cỡ iPhone) trên trình duyệt máy tính: đăng ký → mã xác thực email → vào ứng dụng → menu *Thêm* → trang Tài khoản (hồ sơ, 2FA có mã QR, danh sách thiết bị) → đăng xuất → đăng nhập bằng số điện thoại → xóa tài khoản.
 
-**Chưa kiểm thử được:** cài thật trên một chiếc iPhone, và workflow GitHub Actions (cần kho GitHub của bạn). Hai việc này chỉ làm được sau khi đẩy mã lên.
+- Ngày 25/12/2026, trên kho GitHub thật: workflow **Phát hành ứng dụng lên GitHub Pages** (build 32 giây, phát hành 11 giây) và workflow **Kiểm thử** đều chạy đạt ngay lần đầu.
+- Link đang chạy: trang chủ, `/login/`, `/install/`, `/stock/`, manifest, biểu tượng và `sw.js` đều trả mã 200. Mở bằng Microsoft Edge (khung cỡ điện thoại): service worker đăng ký và kích hoạt đúng phạm vi `/stockvision-ai/`, đã lưu cache khung giao diện, không có lỗi trên console; ứng dụng hiện màn hình *Kết nối máy chủ* như thiết kế vì chưa gắn `API_URL`.
+
+**Chưa kiểm thử được:**
+- Cài thật trên một chiếc iPhone (Safari dùng nhân trình duyệt khác với Edge).
+- Link đang chạy nối với một máy chủ API công khai – chưa có máy chủ nào, nên trên điện thoại chưa đăng nhập được.
 
 ## 6. Giới hạn hiện tại
 

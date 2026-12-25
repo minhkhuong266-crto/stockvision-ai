@@ -1,6 +1,6 @@
 # PROGRESS.md – Tiến độ StockVision AI
 
-Cập nhật: 2026-12-24 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
+Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 
 ## 1. Đã hoàn thành
 
@@ -58,8 +58,8 @@ Cập nhật: 2026-12-24 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 
 | Hạng mục | Trạng thái | Cần gì để hoàn thành |
 |---|---|---|
-| **Đưa lên GitHub + cài trên iPhone thật** | **Chờ người dùng** | Cần tài khoản GitHub của người dùng (đăng nhập, tạo kho Public, bật Pages). Workflow chưa chạy lần nào; chưa cài thử trên iPhone thật. Xem `docs/cai-tren-iphone.md`. |
-| **Máy chủ API công khai (HTTPS)** | **Chờ người dùng chọn** | Máy tính + Cloudflare Tunnel, hoặc Render + Neon. `render.yaml`/Dockerfile chưa chạy thử trên Render thật. Xem `docs/trien-khai-may-chu.md`. |
+| **Cài trên iPhone thật** | **Chờ người dùng thử** | Giao diện đã phát hành tại <https://minhkhuong266-crto.github.io/stockvision-ai/> (25/12/2026; hai workflow chạy đạt, service worker đã kiểm tra bằng Edge). Chưa cài thử trên iPhone thật. Xem `docs/cai-tren-iphone.md`. |
+| **Máy chủ API công khai (HTTPS)** | **Chờ người dùng chọn** | Chưa có máy chủ nên link trên chỉ hiện màn hình *Kết nối máy chủ*, chưa đăng nhập được. Máy tính + Cloudflare Tunnel, hoặc Render + Neon. `render.yaml`/Dockerfile chưa chạy thử trên Render thật. Xem `docs/trien-khai-may-chu.md`. |
 | Gửi email thật (mã xác thực, quên mật khẩu) | Cần cấu hình | Điền `SMTP_*` trong `backend/.env`. Chưa có SMTP ở production: đăng ký không xác thực email, không dùng được "Quên mật khẩu". |
 | Đăng nhập Google | Mã đã viết, chưa thử với Google thật | Cần `GOOGLE_CLIENT_ID` (xem `docs/tai-khoan.md`). |
 | OTP qua SMS/Zalo, đăng nhập Apple, passkey/Face ID | Chưa làm | Nhà cung cấp SMS/ZNS (có phí); tài khoản Apple Developer; WebAuthn. |
@@ -93,3 +93,4 @@ Cập nhật: 2026-12-24 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - 2026-12-24: frontend 20 màn hình; pytest 34 ca; sửa RSI khi không có phiên giảm, xếp hạng tìm kiếm mã, kiểm tra tổng trọng số admin, `as_of` trong câu trả lời copilot, đường tài sản bắt đầu từ giao dịch đầu, Sortino/lợi suất tháng cho backtest, Supertrend luôn NaN (ATR đầu chuỗi), thang RRG quá rộng (±400 → ±15), kiểu trường chuỗi trong bộ lọc, nhật ký nhận tổng tài sản để phát hiện "tập trung vốn"; Docker/Alembic/tài liệu.
 - 2026-12-24 (chiều): chuyển sang dữ liệu thật – phát hiện vnstock cũ không còn trên PyPI; cài vnstock 6.0.4 từ kho `vnstocks.com/api/packages`; viết lại `vnstock_provider.py` theo API thế hệ 6; thêm `VNSTOCK_SOURCE`, `VNSTOCK_FUNDAMENTAL_SOURCE`, biến khóa `*_API_KEY` vào cấu hình; kiểm tra nguồn trước khi đồng bộ; `meta.error`; cập nhật tài liệu kết nối. Dừng ở bước chờ khóa Open API.
 - 2026-12-24 (tối): hệ thống tài khoản đầy đủ (OTP email, SĐT, refresh token xoay vòng, thiết bị, 2FA, Google, quản trị), PWA cho iPhone, xuất tĩnh GitHub Pages (`/stock/[ticker]` → `/stock?t=`), workflow CI + Pages, `render.yaml`; sửa thanh trên cùng bị chật ở 375 px; thêm bước sửa tên tệp prefetch khi build tĩnh trên Windows (Next ghi `__next.market\__PAGE__.txt` thay vì `__next.market.__PAGE__.txt`); production tự khóa tài khoản thử còn mật khẩu mặc định; xóa tài khoản dọn chi tiết nhật ký kiểm toán. pytest 54/54, tsc + eslint sạch.
+- 2026-12-25: cài Git + GitHub CLI; đưa mã lên kho công khai `minhkhuong266-crto/stockvision-ai`; bật GitHub Pages (nguồn: GitHub Actions); workflow phát hành và kiểm thử chạy đạt lần đầu; link cài <https://minhkhuong266-crto.github.io/stockvision-ai/> hoạt động (kiểm tra bằng Edge: service worker kích hoạt, không lỗi console). Còn lại: máy chủ API công khai và thử trên iPhone thật.
