@@ -404,3 +404,48 @@ def test_production_locks_leftover_test_accounts(tmp_path):
     assert lock_test_accounts(db) == []  # chạy lại không làm gì
     db.close()
     eng.dispose()
+
+
+def test_client_ip_prefers_cloudflare_header(monkeypatch):
+    """Sau Cloudflare: lấy IP từ CF-Connecting-IP (không giả mạo được), không lấy phần đầu X-Forwarded-For do máy khách chèn."""
+    from types import SimpleNamespace
+    from app import security
+    req = SimpleNamespace(headers={"cf-connecting-ip": "203.0.113.9", "x-forwarded-for": "1.2.3.4, 203.0.113.9"}, client=SimpleNamespace(host="127.0.0.1"))
+    monkeypatch.setattr(security, "get_settings", lambda: SimpleNamespace(trust_proxy=True))
+    assert security.client_ip(req) == "203.0.113.9"
+    req.headers = {"x-forwarded-for": "198.51.100.7, 10.0.0.1"}
+    assert security.client_ip(req) == "198.51.100.7"
+    monkeypatch.setattr(security, "get_settings", lambda: SimpleNamespace(trust_proxy=False))
+    assert security.client_ip(req) == "127.0.0.1"
+
+
+def test_grant_admin_cli(tmp_path):
+    """Công cụ dòng lệnh cấp quyền quản trị cho tài khoản đã đăng ký (dùng khi chưa có SMTP để xác thực email)."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+    from app.database import Base
+    from app.manage import grant_admin
+    from app.models import User
+    eng = create_engine(f"sqlite:///{(tmp_path / 'manage.db').as_posix()}")
+    Base.metadata.create_all(bind=eng)
+    db = sessionmaker(bind=eng)()
+    db.add(User(email="chu@example.com", full_name="Chu", password_hash="x", is_verified=False))
+    db.commit()
+    assert grant_admin(db, "khong-co@example.com") is None
+    u = grant_admin(db, " Chu@Example.com ")
+    assert u is not None and u.role == "admin" and u.is_verified is True
+    db.close()
+    eng.dispose()
+
+
+def test_extra_env_file(tmp_path, monkeypatch):
+    """SV_ENV_FILE trỏ tới tệp cấu hình bổ sung (máy chủ công khai dùng backend/.env.production), ghi đè backend/.env."""
+    from app.config import Settings, env_files
+    f = tmp_path / "prod.env"
+    f.write_text("# may chu cong khai\nAPP_NAME=Ban thu\nLOT_SIZE=10\n", encoding="utf-8")
+    monkeypatch.setenv("SV_ENV_FILE", str(f))
+    assert env_files()[-1] == str(f)
+    s = Settings(_env_file=env_files())
+    assert s.app_name == "Ban thu" and s.lot_size == 10
+    monkeypatch.delenv("SV_ENV_FILE")
+    assert str(f) not in env_files()

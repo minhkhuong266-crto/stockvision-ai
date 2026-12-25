@@ -16,7 +16,7 @@ Hệ thống gồm **backend FastAPI** (thu thập dữ liệu, 14 chiến lư�
 Ứng dụng là PWA: đưa giao diện lên **GitHub Pages**, mở link bằng Safari → *Chia sẻ* → *Thêm vào MH chính*.
 
 1. Đẩy kho này lên GitHub (kho **Public**), bật *Settings → Pages → Source: GitHub Actions* – workflow `.github/workflows/deploy-pages.yml` tự build và phát hành tại `https://<tai-khoan>.github.io/<ten-kho>/`.
-2. Chạy máy chủ API ở nơi có HTTPS (máy tính của bạn + Cloudflare Tunnel, hoặc Render + Neon miễn phí với `render.yaml`).
+2. Chạy máy chủ API ở nơi có HTTPS: trên máy tính của bạn bằng cách bấm đúp `scripts\start-public-server.cmd` (tự mở đường hầm Cloudflare và in địa chỉ), hoặc Render + Neon miễn phí với `render.yaml`.
 3. Mở link trên iPhone, cài, nhập địa chỉ máy chủ, đăng ký tài khoản.
 
 Chi tiết: [docs/cai-tren-iphone.md](docs/cai-tren-iphone.md) · [docs/trien-khai-may-chu.md](docs/trien-khai-may-chu.md) · [docs/tai-khoan.md](docs/tai-khoan.md).
@@ -37,7 +37,7 @@ stockvision-ai/
 │   │   ├── models.py     # 20 bảng CSDL
 │   │   └── main.py
 │   ├── alembic/          # migration CSDL
-│   ├── tests/            # pytest (54 kiểm thử)
+│   ├── tests/            # pytest (57 kiểm thử)
 │   ├── requirements.txt
 │   └── .env.example
 ├── frontend/             # Next.js 16 + React 19 + Tailwind 4 + Lightweight Charts + ECharts
@@ -124,7 +124,7 @@ Tài khoản được tạo tự động khi khởi động lần đầu và **c
 ```powershell
 cd backend; .\.venv\Scripts\Activate.ps1; pytest
 ```
-Kết quả gần nhất: **54/54 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
+Kết quả gần nhất: **57/57 đạt** – xem [docs/bao-cao-kiem-thu.md](docs/bao-cao-kiem-thu.md).
 Frontend: `npm run typecheck`, `npx eslint src scripts`, `npm run build` (máy chủ Next) hoặc `npm run build:pages` (bản tĩnh cho GitHub Pages), và kiểm thử thủ công theo kịch bản trong báo cáo.
 
 ## 6. Tài liệu bàn giao

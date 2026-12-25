@@ -50,7 +50,8 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - [x] Migration `0002_accounts` + tự nâng cấp CSDL cũ khi khởi động.
 
 ### Kiểm thử và tài liệu
-- [x] 54 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 20 ca cho tài khoản) – đạt 54/54.
+- [x] 57 kiểm thử pytest (chỉ báo, rủi ro, danh mục, bộ lọc, API tích hợp, 23 ca cho tài khoản) – đạt 57/57.
+- [x] Máy chủ công khai trên máy cá nhân: `scripts\start-public-server.ps1` (production + đường hầm Cloudflare, cấu hình và CSDL riêng), công cụ `python -m app.manage make-admin`, lấy IP thật qua `CF-Connecting-IP`.
 - [x] Kiểm thử thủ công giao diện trên trình duyệt (xem `docs/bao-cao-kiem-thu.md`); luồng tài khoản chạy thử ở khung 375×812.
 - [x] 15 tài liệu trong `docs/` + README cài đặt Windows 11.
 
@@ -59,7 +60,7 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 | Hạng mục | Trạng thái | Cần gì để hoàn thành |
 |---|---|---|
 | **Cài trên iPhone thật** | **Chờ người dùng thử** | Giao diện đã phát hành tại <https://minhkhuong266-crto.github.io/stockvision-ai/> (25/12/2026; hai workflow chạy đạt, service worker đã kiểm tra bằng Edge). Chưa cài thử trên iPhone thật. Xem `docs/cai-tren-iphone.md`. |
-| **Máy chủ API công khai (HTTPS)** | **Chờ người dùng chọn** | Chưa có máy chủ nên link trên chỉ hiện màn hình *Kết nối máy chủ*, chưa đăng nhập được. Máy tính + Cloudflare Tunnel, hoặc Render + Neon. `render.yaml`/Dockerfile chưa chạy thử trên Render thật. Xem `docs/trien-khai-may-chu.md`. |
+| **Máy chủ API công khai (HTTPS)** | **Chạy tạm trên máy người dùng** | Người dùng chọn máy tính + Cloudflare Tunnel: `scripts\start-public-server.cmd` (đã chạy và kiểm thử 25/12/2026). Hạn chế: máy phải bật, **địa chỉ đổi mỗi lần chạy lại** nên phải nhập lại trong ứng dụng (hoặc chạy với `-Publish`). Để chạy 24/7 với địa chỉ cố định: Render + Neon – `render.yaml`/Dockerfile chưa chạy thử trên Render thật. Xem `docs/trien-khai-may-chu.md`. |
 | Gửi email thật (mã xác thực, quên mật khẩu) | Cần cấu hình | Điền `SMTP_*` trong `backend/.env`. Chưa có SMTP ở production: đăng ký không xác thực email, không dùng được "Quên mật khẩu". |
 | Đăng nhập Google | Mã đã viết, chưa thử với Google thật | Cần `GOOGLE_CLIENT_ID` (xem `docs/tai-khoan.md`). |
 | OTP qua SMS/Zalo, đăng nhập Apple, passkey/Face ID | Chưa làm | Nhà cung cấp SMS/ZNS (có phí); tài khoản Apple Developer; WebAuthn. |
@@ -94,3 +95,4 @@ Cập nhật: 2026-12-25 · Phiên bản 0.1.0 · Thuật toán `sv-rules-0.1`
 - 2026-12-24 (chiều): chuyển sang dữ liệu thật – phát hiện vnstock cũ không còn trên PyPI; cài vnstock 6.0.4 từ kho `vnstocks.com/api/packages`; viết lại `vnstock_provider.py` theo API thế hệ 6; thêm `VNSTOCK_SOURCE`, `VNSTOCK_FUNDAMENTAL_SOURCE`, biến khóa `*_API_KEY` vào cấu hình; kiểm tra nguồn trước khi đồng bộ; `meta.error`; cập nhật tài liệu kết nối. Dừng ở bước chờ khóa Open API.
 - 2026-12-24 (tối): hệ thống tài khoản đầy đủ (OTP email, SĐT, refresh token xoay vòng, thiết bị, 2FA, Google, quản trị), PWA cho iPhone, xuất tĩnh GitHub Pages (`/stock/[ticker]` → `/stock?t=`), workflow CI + Pages, `render.yaml`; sửa thanh trên cùng bị chật ở 375 px; thêm bước sửa tên tệp prefetch khi build tĩnh trên Windows (Next ghi `__next.market\__PAGE__.txt` thay vì `__next.market.__PAGE__.txt`); production tự khóa tài khoản thử còn mật khẩu mặc định; xóa tài khoản dọn chi tiết nhật ký kiểm toán. pytest 54/54, tsc + eslint sạch.
 - 2026-12-25: cài Git + GitHub CLI; đưa mã lên kho công khai `minhkhuong266-crto/stockvision-ai`; bật GitHub Pages (nguồn: GitHub Actions); workflow phát hành và kiểm thử chạy đạt lần đầu; link cài <https://minhkhuong266-crto.github.io/stockvision-ai/> hoạt động (kiểm tra bằng Edge: service worker kích hoạt, không lỗi console). Còn lại: máy chủ API công khai và thử trên iPhone thật.
+- 2026-12-25 (sáng): máy chủ API công khai trên máy người dùng – cài cloudflared; thêm `scripts/start-public-server.ps1` + `.cmd` (tạo `backend/.env.production` với khóa ký ngẫu nhiên, CSDL riêng `data/stockvision-prod.db`, chạy uvicorn cổng 8010 chỉ nghe nội bộ, mở quick tunnel, tùy chọn `-Publish`/`-Admin`); backend đọc thêm tệp cấu hình qua `SV_ENV_FILE`; `client_ip` ưu tiên `CF-Connecting-IP` (phần đầu `X-Forwarded-For` giả mạo được); thêm `app/manage.py` (cấp quyền quản trị khi chưa có SMTP); thêm BOM cho các tệp `.ps1` để PowerShell 5.1 hiện đúng tiếng Việt. Kiểm thử qua đường hầm: vòng tài khoản đầy đủ + trang GitHub Pages thật tải dữ liệu, không lỗi CORS. pytest 57/57.

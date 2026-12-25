@@ -1,4 +1,4 @@
-# Sao lưu khi chạy cục bộ bằng SQLite trên Windows. Dùng: .\scripts\backup-windows.ps1 [thư mục đích]
+﻿# Sao lưu khi chạy cục bộ bằng SQLite trên Windows. Dùng: .\scripts\backup-windows.ps1 [thư mục đích]
 param([string]$Dest = ".\backups")
 $root = Split-Path -Parent $PSScriptRoot
 $db = Join-Path $root "backend\stockvision.db"

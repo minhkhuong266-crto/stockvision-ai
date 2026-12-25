@@ -1,6 +1,7 @@
 """Cấu hình ứng dụng StockVision AI (đọc từ biến môi trường / .env)."""
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -120,6 +121,13 @@ class Settings(BaseSettings):
         return bool((self.google_client_id or "").strip())
 
 
+def env_files() -> tuple[str, ...]:
+    """Các tệp cấu hình theo thứ tự đọc (tệp sau ghi đè tệp trước): backend/.env, .env ở thư mục hiện tại,
+    rồi tệp chỉ định bằng biến môi trường SV_ENV_FILE (ví dụ backend/.env.production cho máy chủ công khai)."""
+    extra = os.environ.get("SV_ENV_FILE", "").strip()
+    return tuple(f for f in (str(BACKEND_DIR / ".env"), ".env", extra) if f)
+
+
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    return Settings(_env_file=env_files())

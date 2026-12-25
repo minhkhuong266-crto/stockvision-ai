@@ -170,6 +170,11 @@ def require_admin(user: User = Depends(get_current_user)) -> User:
 # ------------------------------------------------------------------ thông tin thiết bị
 def client_ip(request: Request) -> str:
     if get_settings().trust_proxy:
+        # Cloudflare (đường hầm cloudflared, Render) luôn ghi đè CF-Connecting-IP bằng IP thật của người dùng;
+        # X-Forwarded-For thì máy khách tự chèn được phần đầu, nên ưu tiên header của Cloudflare khi có.
+        cf = request.headers.get("cf-connecting-ip", "").strip()
+        if cf:
+            return cf[:64]
         fwd = request.headers.get("x-forwarded-for", "")
         if fwd:
             return fwd.split(",")[0].strip()[:64]

@@ -1,4 +1,4 @@
-# Khởi động StockVision AI trên Windows (backend + frontend) trong hai cửa sổ PowerShell.
+﻿# Khởi động StockVision AI trên Windows (backend + frontend) trong hai cửa sổ PowerShell.
 # Chạy từ thư mục gốc dự án:  .\scripts\start-windows.ps1
 $root = Split-Path -Parent $PSScriptRoot
 $backend = Join-Path $root "backend"
