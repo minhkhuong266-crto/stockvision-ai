@@ -46,11 +46,12 @@ Tùy chọn của script:
 | Lệnh | Tác dụng |
 |---|---|
 | `start-public-server.cmd -Publish` | Sau khi có địa chỉ, **gắn luôn vào ứng dụng trên GitHub Pages** (đặt biến `API_URL` của kho rồi chạy lại workflow, mất 1–2 phút). Người dùng không phải nhập địa chỉ; nhưng ai mở link ứng dụng cũng kết nối được tới máy chủ trên máy bạn. Cần GitHub CLI (`gh`) đã đăng nhập. |
+| *(tự động)* dòng `PUBLISH_API_URL=true` trong `backend\.env.production` | Lần nào chạy script – kể cả bấm đúp tệp `.cmd` – cũng làm như `-Publish`. |
 | `start-public-server.cmd -Admin ban@example.com` | Cấp quyền quản trị cho tài khoản **đã đăng ký** bằng email đó rồi thoát (chạy được cả khi máy chủ đang mở ở cửa sổ khác). |
 | `start-public-server.cmd -Port 8020` | Đổi cổng. |
 
 Lưu ý:
-- **Địa chỉ đổi mỗi lần chạy lại script** – phải nhập lại trong ứng dụng (hoặc dùng `-Publish`). Muốn địa chỉ cố định cần tài khoản Cloudflare và một tên miền, hoặc dùng cách 2.
+- **Địa chỉ đổi mỗi lần chạy lại script** – phải nhập lại trong ứng dụng (hoặc dùng `-Publish`). Khi dùng `-Publish`, ứng dụng đã cài tự nhận địa chỉ mới ở lần mở kế tiếp sau khi GitHub build xong (1–2 phút); địa chỉ từng nhập tay trước đó tự bị bỏ. Muốn địa chỉ cố định cần tài khoản Cloudflare và một tên miền, hoặc dùng cách 2.
 - Máy tính phải bật và có mạng; gập màn hình laptop vẫn có thể làm máy ngủ.
 - Các biến không có trong `.env.production` (SMTP, Google, nguồn dữ liệu...) lấy từ `backend\.env`.
 - Sao lưu: tài khoản và dữ liệu người dùng nằm trong `data\stockvision-prod.db`.

@@ -68,6 +68,8 @@ if (-not (Test-Path $envFile)) {
 }
 $env:SV_ENV_FILE = $envFile
 $env:PYTHONUTF8 = "1"
+# Ghi PUBLISH_API_URL=true vào backend\.env.production để lần nào chạy (kể cả bấm đúp tệp .cmd) cũng tự gắn địa chỉ như -Publish.
+if (-not $Publish -and (Select-String -Path $envFile -Pattern '^\s*PUBLISH_API_URL\s*=\s*(1|true|yes|on)\s*$' -Quiet)) { $Publish = $true }
 
 if ($Admin) {
     Push-Location $backend

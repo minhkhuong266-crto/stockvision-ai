@@ -2,7 +2,8 @@
  * Cấu hình chạy phía trình duyệt.
  *
  * Bản cài trên iPhone là trang tĩnh (GitHub Pages) nên KHÔNG tự có máy chủ API đi kèm. Địa chỉ API lấy theo thứ tự:
- *   1. người dùng tự nhập (lưu ở localStorage `sv-api-url`, mục "Máy chủ" trên màn hình đăng nhập / Tài khoản);
+ *   1. người dùng tự nhập (lưu ở localStorage `sv-api-url`, mục "Máy chủ" trên màn hình đăng nhập / Tài khoản) –
+ *      tự bị bỏ khi địa chỉ ở mục 2 đổi sau lúc nhập;
  *   2. giá trị lúc build `NEXT_PUBLIC_API_URL` (biến `API_URL` của kho GitHub);
  *   3. khi mở từ máy tính trong mạng nội bộ qua http: cùng máy chủ, cổng 8000.
  */
@@ -14,8 +15,29 @@ export const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$
 export const withBase = (path: string) => `${BASE_PATH}${path}`;
 
 const KEY = "sv-api-url";
+/** Địa chỉ mặc định của bản build tại thời điểm người dùng tự nhập địa chỉ (xem `dropStaleCustomUrl`). */
+const KEY_BASE = "sv-api-url-base";
 const EVENT = "sv-api-url";
 const BUILD_API = (process.env.NEXT_PUBLIC_API_URL || "").trim().replace(/\/+$/, "");
+
+/**
+ * Địa chỉ mặc định của ứng dụng đổi sau khi người dùng đã nhập tay (máy chủ chuyển chỗ – ví dụ đường hầm Cloudflare
+ * được mở lại và bản build mới mang địa chỉ mới) thì địa chỉ nhập tay cũ đã chết: bỏ nó để dùng địa chỉ mặc định mới.
+ * Người dùng vẫn nhập lại được địa chỉ riêng; lần này nó được giữ cho tới khi địa chỉ mặc định đổi lần nữa.
+ */
+function dropStaleCustomUrl() {
+  if (!BUILD_API || typeof window === "undefined") return;
+  try {
+    const ls = window.localStorage;
+    if (ls.getItem(KEY) && (ls.getItem(KEY_BASE) ?? "") !== BUILD_API) {
+      ls.removeItem(KEY);
+      ls.removeItem(KEY_BASE);
+    }
+  } catch {
+    /* chế độ riêng tư có thể chặn localStorage */
+  }
+}
+dropStaleCustomUrl();
 
 function isLocalHost(h: string) {
   return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h.endsWith(".local") || /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h);
@@ -63,8 +85,13 @@ export function normalizeApiUrl(input: string): string | null {
 
 export function setApiUrl(url: string | null) {
   try {
-    if (url) window.localStorage.setItem(KEY, url);
-    else window.localStorage.removeItem(KEY);
+    if (url) {
+      window.localStorage.setItem(KEY, url);
+      window.localStorage.setItem(KEY_BASE, BUILD_API);
+    } else {
+      window.localStorage.removeItem(KEY);
+      window.localStorage.removeItem(KEY_BASE);
+    }
   } catch {
     /* chế độ riêng tư có thể chặn localStorage */
   }
