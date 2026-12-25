@@ -74,7 +74,7 @@ def ensure_test_accounts(db) -> None:
     db.commit()
 
 
-_last_refresh_try = 0.0
+_last_refresh_try: float | None = None  # None = chưa hỏi lần nào (đồng hồ monotonic có thể rất nhỏ trên máy vừa khởi động)
 REFRESH_RETRY_SECONDS = 20 * 60
 
 
@@ -100,7 +100,7 @@ def refresh_if_new_session(force: bool = False) -> dict | None:
         last = db.scalar(select(func.max(PriceBar.date)).where(PriceBar.ticker == "VNINDEX"))
         if last is not None and last >= last_closed_session():
             return None
-        if not force and _time.monotonic() - _last_refresh_try < REFRESH_RETRY_SECONDS:
+        if not force and _last_refresh_try is not None and _time.monotonic() - _last_refresh_try < REFRESH_RETRY_SECONDS:
             return None
         _last_refresh_try = _time.monotonic()
         if last is not None:

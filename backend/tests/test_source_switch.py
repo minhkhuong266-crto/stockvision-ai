@@ -139,7 +139,8 @@ def test_background_refresh_loads_a_new_session_once_the_source_has_it(monkeypat
     monkeypatch.setattr(bootstrap, "SessionLocal", Session)
     monkeypatch.setattr(bootstrap, "store", SimpleNamespace(error=None, state=SimpleNamespace(raw={"VNINDEX": 1}), load_from_db=lambda db: loaded.append(1)))
     monkeypatch.setattr(bootstrap, "recompute_all", lambda db, **kw: computed.append(1) or {"ok": True})
-    monkeypatch.setattr(bootstrap, "_last_refresh_try", 0.0)
+    monkeypatch.setattr(bootstrap, "_last_refresh_try", None)
+    monkeypatch.setattr("time.monotonic", lambda: 5.0)   # máy vừa khởi động: lần hỏi đầu tiên vẫn phải được thực hiện
     with Session() as s:
         data_sync.sync_all(s)                                           # CSDL đang có tới phiên hôm kia
     last = lambda: Session().scalar(select(func.max(PriceBar.date)).where(PriceBar.ticker == "VNINDEX"))  # noqa: E731

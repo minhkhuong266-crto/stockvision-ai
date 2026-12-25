@@ -31,6 +31,8 @@ from .base import DataProvider, InstrumentInfo, NewsRecord, ProviderMeta
 from .universe import DEMO_INDICES, DEMO_UNIVERSE
 
 log = logging.getLogger("stockvision.public")
+# httpx ghi một dòng INFO cho mỗi lượt gọi (khoảng 440 dòng mỗi lần đồng bộ) -> chỉ giữ cảnh báo, để nhật ký máy chủ còn đọc được.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 VN_TZ = timezone(timedelta(hours=7))
 ENTRADE = "https://services.entrade.com.vn/chart-api/v2/ohlcs"
